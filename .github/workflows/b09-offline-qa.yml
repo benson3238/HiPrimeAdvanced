@@ -1,0 +1,79 @@
+name: B09 isolated offline acceptance
+on:
+  push:
+    branches:
+      - v2.3-b09-inquiry
+    paths:
+      - '.github/workflows/b09-offline-qa.yml'
+      - '_build/inquiry/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b09-offline-qa
+  cancel-in-progress: false
+
+jobs:
+  core:
+    name: Core and static regression (no deployment)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact public draft commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/benson3238/HiPrimeAdvanced.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Apps Script, Worker, frontend and real WebCrypto adapter offline tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node _build/inquiry/test.cjs
+          node _build/inquiry/worker/test.mjs
+          node _build/inquiry/frontend/test.mjs
+      - name: Static site regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 _build/check_site.py
+          git diff --exit-code -- . ':!.github/workflows/b09-offline-qa.yml'
+  browser:
+    name: Isolated browser preview and original website regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public draft commit without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/benson3238/HiPrimeAdvanced.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Prepare pinned browser test dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/b09-qa"
+          "$RUNNER_TEMP/b09-qa/bin/python" -m pip install --disable-pip-version-check playwright==1.57.0
+          if [ ! -x /usr/bin/google-chrome ]; then
+            "$RUNNER_TEMP/b09-qa/bin/python" -m playwright install --with-deps chromium
+          fi
+      - name: Isolated noindex preview and mocked three-language submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/b09-qa/bin/python" _build/inquiry/frontend/test_browser.py
+      - name: Existing 24-page website regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/b09-qa/bin/python" _build/check_site.py --browser
+          git diff --exit-code -- . ':!.github/workflows/b09-offline-qa.yml'
