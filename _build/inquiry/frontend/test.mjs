@@ -43,5 +43,6 @@ async function frontendTests_(){
   return out;
 }
 const results=await frontendTests_();
+await import("./test-release.mjs");
 for(const r of results)console.log("PASS "+r);
 console.log("PASS "+results.length+" frontend core cases");

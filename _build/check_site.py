@@ -97,7 +97,7 @@ def check_localization(path, source):
 
 
 def static_checks():
-    pages = sorted(p for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
+    pages = sorted(Path(p).as_posix() for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
     if len(pages) != 24:
         fail("page count", len(pages), "expected 24")
     titles, descs = {}, {}

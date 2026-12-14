@@ -1,6 +1,6 @@
 # CHONEX B09 三語詢價前台｜隔離測試版 V1.0
 
-狀態：原始碼開發；正式網站仍維持 mailto。只允許隔離測試 HTTPS origin，不提供 production 開關，不把測試頁發布至正式網域。
+狀態：正式候選頁使用 inquiry-live.mjs，僅在指定正式 origin 且後端已啟用時顯示。隔離預覽一律排除正式載入器。共用 UI 在 inquiry-ui.mjs。以下說明針對獨立隔離預覽。
 
 ## 檔案
 

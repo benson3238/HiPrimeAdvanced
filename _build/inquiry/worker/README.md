@@ -4,7 +4,7 @@
 
 ## 一、範圍與資料流程
 
-原有 24 頁與 mailto 詢價入口不變。此階段只新增開發用代理與測試，不更動正式網站或既有 DNS。
+正式候選頁保留 mailto，只有在後端允許時顯示線上送出。此階段只新增開發用代理與測試，不更動正式網站或既有 DNS。
 
 瀏覽器（同源 POST /api/inquiry）→ Worker → IP 限流 → 欄位驗證 → Turnstile Siteverify → 收件地址與每節點總量限流 → HMAC-SHA256 簽章 → Apps Script → 私有試算表寫入與回讀 → 安全回應。
 
@@ -12,7 +12,7 @@ Turnstile 必須在伺服器端驗證 success、hostname、action 與 cdata，�
 
 ## 二、前後端契約
 
-- 僅接受指定 HTTPS origin、POST /api/inquiry、JSON；不得接受其他網域、任意目的端點或額外欄位。請求上限 24 KiB。
+- 除了 GET /api/inquiry/config 公開啟用狀態與 sitekey 外，僅接受指定 HTTPS origin、POST /api/inquiry、JSON；不得接受其他網域、任意目的端點或額外欄位。請求上限 24 KiB。
 - JSON 欄位沿用 Apps Script 白名單，另加 turnstileToken。瀏覽器必須以小寫 UUID v4 作為 requestId，Turnstile action 固定 cnx_inquiry、cData 設為同一 requestId。送出後不得將 Turnstile token 轉交 Apps Script。
 - Worker 使用既有 Apps Script 簽章契約（十進位 Unix 毫秒 + LF + JSON body）。HMAC 是完整性及來源驗證，不是內容加密；傳輸依 HTTPS 保護。
 - Google ContentService 若回傳 302 或 303，只允許指定 script.googleusercontent.com/macros/echo 的 HTTPS 回應網址，以 GET 讀取一次性結果，不重送原始 POST 或轉發憑證。
@@ -24,6 +24,8 @@ Turnstile 必須在伺服器端驗證 success、hostname、action 與 cdata，�
 
 | 設定 | 說明 |
 |---|---|
+| CNX_ENABLE_UI | 預設 false，正式核准後才開啟。關閉時正式 POST 也會拒絕 |
+| CNX_PUBLIC_SITE_KEY | 正式 Turnstile 公開 sitekey，禁止填入密鑰 |
 | CNX_RELAY_MODE | 預設 disabled；隔離測試使用 test；核准後才使用 production |
 | CNX_ORIGIN | 先使用核准測試 HTTPS 網域；production 僅 https://cnxpwr.com |
 | CNX_APP_SCRIPT_URL | 私有 Apps Script Web App 端點，保存在 Worker Secret |

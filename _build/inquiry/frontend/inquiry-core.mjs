@@ -1,4 +1,4 @@
-/* CHONEX B09 isolated frontend preview. Test only. No storage, no live production origin. */
+/* CHONEX B09 request validation and retry state. No persistent browser storage. */
 const CNX_LANGS = ["zh-TW","en","ja"];
 const CNX_PRODUCTS = ["generator","microgrid","uav-power","motor","other"];
 const CNX_PURPOSES = ["quote","datasheet","evaluation","partner","other"];
@@ -28,6 +28,7 @@ function normalize_(p,mode){
   const email=textField_(p,"email",254,true,false);
   if(!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(email)||email.split("@")[0].length>64||email.split("@")[0].includes("..")||email.startsWith(".")||email.split("@")[0].endsWith("."))fail_("INVALID_INPUT");
   if(mode==="test"&&!/\.invalid$/i.test(email))fail_("TEST_ONLY");
+  if(mode==="production"&&/\.invalid$/i.test(email))fail_("INVALID_INPUT");
   const path=p.lang==="en"?"/en/contact/":p.lang==="ja"?"/jp/contact/":"/contact/";
   return {requestId:p.requestId.toLowerCase(),lang:p.lang,company:textField_(p,"company",160,true,false),country:textField_(p,"country",100,true,false),name:textField_(p,"name",100,true,false),email:email,product:p.product,purposes:CNX_PURPOSES.filter(x=>p.purposes.includes(x)).join("|"),message:textField_(p,"message",2500,false,true),when:textField_(p,"when",120,false,false),qty:textField_(p,"qty",120,false,false),phone:textField_(p,"phone",80,false,false),source:"https://cnxpwr.com"+path};
 }
@@ -37,9 +38,16 @@ function previewAllowed_(config,actualOrigin){
   return !!config&&config.mode==="test"&&typeof config.origin==="string"&&/^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(config.origin)&&!config.origin.includes("..")&&!["https://cnxpwr.com","https://www.cnxpwr.com"].includes(config.origin)&&config.origin===actualOrigin&&CNX_LANGS.includes(config.lang)&&typeof config.siteKey==="string"&&/^[A-Za-z0-9_-]{1,200}$/.test(config.siteKey);
 }
 
-function preparePreview_(raw,id,lang){
+function productionAllowed_(config,origin){
+  return !!config&&config.mode==="production"&&origin==="https://cnxpwr.com"&&config.origin===origin&&
+    CNX_LANGS.includes(config.lang)&&typeof config.siteKey==="string"&&/^0x[A-Za-z0-9_-]{16,62}$/.test(config.siteKey);
+}
+
+function preparePreview_(raw,id,lang){return prepare_(raw,id,lang,"test")}
+
+function prepare_(raw,id,lang,mode){
   if(!validKeys_(raw,["lang","company","country","name","email","product","purposes","message","when","qty","phone"])||raw.lang!==lang)fail_("INVALID_INPUT");
-  const {source,...normalized}=normalize_({...raw,requestId:id},"test");
+  const {source,...normalized}=normalize_({...raw,requestId:id},mode);
   normalized.purposes=Object.freeze(normalized.purposes.split("|"));
   return Object.freeze(normalized);
 }
@@ -54,7 +62,7 @@ function classifyReceipt_(res){
 }
 
 function createInquiryClient_(config,actualOrigin,io){
-  const enabled=previewAllowed_(config,actualOrigin);
+  const enabled=previewAllowed_(config,actualOrigin)||productionAllowed_(config,actualOrigin);
   let snapshot=null,busy=false,done=false,uncertain=false,conflict=false;
   let state;
   function show(phase,code="",receiptId=""){
@@ -74,7 +82,7 @@ function createInquiryClient_(config,actualOrigin,io){
         try{
           const raw=io.collect();
           if(!raw){show("ready","INVALID_INPUT");return false}
-          snapshot=preparePreview_(raw,io.uuid(),config.lang);
+          snapshot=prepare_(raw,io.uuid(),config.lang,config.mode);
         }catch(e){snapshot=null;show("ready",e&&e.message==="TEST_ONLY"?"TEST_ONLY":"INVALID_INPUT");return false}
       }
       show("verifying");
@@ -104,4 +112,4 @@ function createInquiryClient_(config,actualOrigin,io){
   return Object.freeze({submit,getState:()=>state});
 }
 
-export {previewAllowed_,preparePreview_,classifyReceipt_,createInquiryClient_};
+export {productionAllowed_,previewAllowed_,preparePreview_,classifyReceipt_,createInquiryClient_};

@@ -8,6 +8,8 @@ preview_urls = false
 
 [vars]
 CNX_RELAY_MODE = "disabled"
+CNX_ENABLE_UI = "false"
+CNX_PUBLIC_SITE_KEY = ""
 CNX_ORIGIN = "https://cnxpwr.com"
 
 # Secrets (configure only in private deployment environment):

@@ -19,7 +19,7 @@ WARNING = {
 }
 MARKER = '<button class="btn btn-primary" type="submit" disabled>'
 ROBOTS = '<meta name="robots" content="noindex, nofollow">'
-FILES = ("inquiry-core.mjs", "inquiry-preview.mjs", "inquiry-preview.css")
+FILES = ("inquiry-core.mjs", "inquiry-ui.mjs", "inquiry-preview.mjs", "inquiry-preview.css")
 
 
 def checked_config(origin, site_key):
@@ -45,6 +45,9 @@ def decorate(source, lang, origin, site_key, contact):
         return source
     if source.count('id="inquiry"') != 1 or "cnx-online-preview" in source:
         raise ValueError("Unexpected inquiry source markup.")
+    # Never include the production loader in a test build.
+    source = source.replace('<script type="module" src="/assets/inquiry-live.mjs"></script>', '')
+    source = source.replace('<link rel="stylesheet" href="/assets/inquiry-live.css">', '')
     config = html.escape(json.dumps({"mode": "test", "lang": lang, "origin": origin, "siteKey": site_key}, ensure_ascii=False), quote=True)
     panel = (
         '<p class="cnx-preview-warning" role="note">' + html.escape(WARNING[lang]) + '</p>\n'
@@ -74,7 +77,7 @@ def build_preview(output, origin, site_key):
             raise FileNotFoundError(relative)
     staging = Path(tempfile.mkdtemp(prefix=".cnx-test-", dir=output.parent))
     try:
-        shutil.copytree(ROOT / "assets", staging / "assets")
+        shutil.copytree(ROOT / "assets", staging / "assets", ignore=shutil.ignore_patterns("inquiry-live.*"))
         for name in FILES:
             shutil.copy2(HERE / name, staging / "assets" / name)
         for relative, lang, contact in pages:

@@ -376,17 +376,22 @@ def render(lang, page):
     kind = PAGE_TYPE[page]
     body = {"home": lambda: page_home(lang), "product": lambda: page_product(lang, page), "about": lambda: page_about(lang),
             "contact": lambda: page_contact(lang), "privacy": lambda: page_privacy(lang)}[kind]()
+    if page == "contact":
+        body += '<link rel="stylesheet" href="/assets/inquiry-live.css">\n<script type="module" src="/assets/inquiry-live.mjs"></script>\n'
     return head(lang, page) + header(lang, page) + body + footer(lang)
 
 
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
 
 def build():
+    for name in ("inquiry-core.mjs", "inquiry-ui.mjs", "inquiry-live.mjs", "inquiry-live.css"):
+        with open(os.path.join(ROOT, "_build", "inquiry", "frontend", name), encoding="utf-8") as src:
+            write("assets/" + name, src.read())
     count = 0
     for lang in LANGS:
         for page in PAGES:

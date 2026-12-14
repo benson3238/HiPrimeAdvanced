@@ -185,6 +185,7 @@ T["zh"] = {
    "sections": [
      ("蒐集的資料", "當您透過 Email、LINE 或本網站的詢價頁與我們聯繫時，我們會取得您主動提供的資料，例如公司名稱、國家、聯絡人、Email、電話與需求內容。"),
      ("使用目的", "這些資料僅用於回覆您的詢問、提供產品與技術資訊、報價及後續業務聯繫。"),
+     ("線上詢價", "若您選擇線上送出，我們會透過 Cloudflare Turnstile 驗證瀏覽器及網路資訊，防止濫用。驗證通過後，崇瀚動能使用 Google 服務保存詢價內容及編號，供負責人員處理、回覆與追蹤。您也可以使用電子郵件聯繫我們。"),
      ("網站統計", "本網站使用 Cloudflare 提供的網站流量統計，用於了解整體瀏覽情形，不用於辨識個人。"),
      ("保存與保護", "我們僅在達成上述目的所需期間內保存資料，並限制只有負責人員可以存取。我們不會出售您的個人資料。"),
      ("您的權利", "依中華民國個人資料保護法，您可以要求查詢、閱覽、更正、停止使用或刪除您的個人資料，請來信 " + EMAIL + "。"),
@@ -340,6 +341,7 @@ T["en"] = {
    "sections": [
      ("Data we collect", "When you contact us by email, LINE or the inquiry page of this website, we receive the information you choose to provide, such as company name, country, contact person, email, phone and your requirements."),
      ("How we use it", "We use this information only to answer your inquiry, provide product and technical information, prepare quotations and follow up on business."),
+     ("Online inquiries", "When you submit online, Cloudflare Turnstile checks browser and network information to prevent abuse. After verification, CHONEX uses Google services to store the inquiry and its reference number so authorized staff can respond and follow up. You may also contact us by email."),
      ("Website statistics", "This website uses Cloudflare's traffic statistics to understand overall visits. It is not used to identify individuals."),
      ("Retention and protection", "We keep data only as long as needed for these purposes and limit access to the staff responsible. We do not sell personal data."),
      ("Your rights", "Under Taiwan's Personal Data Protection Act you may request access to, correction of, suspension of use of, or deletion of your personal data by emailing " + EMAIL + "."),
@@ -495,6 +497,7 @@ T["ja"] = {
    "sections": [
      ("取得する情報", "メール、LINE、または本サイトのお問い合わせページからご連絡いただいた際に、会社名、国、ご担当者名、メールアドレス、電話番号、ご要望など、お客様ご自身が提供された情報を取得します。"),
      ("利用目的", "お問い合わせへの回答、製品・技術情報の提供、お見積り、およびその後の業務連絡のためにのみ利用します。"),
+     ("オンラインでのお問い合わせ", "オンライン送信時は、不正利用を防ぐため Cloudflare Turnstile がブラウザとネットワークの情報を確認します。認証後、当社は Google のサービスにお問い合わせ内容と受付番号を保存し、担当者が回答とその後のご連絡に利用します。メールでもお問い合わせいただけます。"),
      ("アクセス統計", "本サイトでは、全体の閲覧状況を把握するためにCloudflareのアクセス統計を利用しています。個人の特定には利用しません。"),
      ("保管と保護", "上記の目的に必要な期間のみ保管し、担当者以外のアクセスを制限します。個人情報を販売することはありません。"),
      ("お客様の権利", "台湾の個人情報保護法に基づき、ご自身の個人情報の照会、閲覧、訂正、利用停止、削除をご請求いただけます。" + EMAIL + " までご連絡ください。"),

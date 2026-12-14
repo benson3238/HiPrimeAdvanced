@@ -34,6 +34,7 @@ function normalize_(p,mode){
   const email=textField_(p,"email",254,true,false);
   if(!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(email)||email.split("@")[0].length>64||email.split("@")[0].includes("..")||email.startsWith(".")||email.split("@")[0].endsWith("."))fail_("INVALID_INPUT");
   if(mode==="test"&&!/\.invalid$/i.test(email))fail_("TEST_ONLY");
+  if(mode==="production"&&/\.invalid$/i.test(email))fail_("INVALID_INPUT");
   const path=p.lang==="en"?"/en/contact/":p.lang==="ja"?"/jp/contact/":"/contact/";
   return {requestId:p.requestId.toLowerCase(),lang:p.lang,company:textField_(p,"company",160,true,false),country:textField_(p,"country",100,true,false),name:textField_(p,"name",100,true,false),email:email,product:p.product,purposes:CNX_PURPOSES.filter(x=>p.purposes.includes(x)).join("|"),message:textField_(p,"message",2500,false,true),when:textField_(p,"when",120,false,false),qty:textField_(p,"qty",120,false,false),phone:textField_(p,"phone",80,false,false),source:"https://cnxpwr.com"+path};
 }
@@ -178,14 +179,34 @@ function storeGas_(cfg){
   };
 }
 
+let heldWriterLock_=null;
 function lockGas_(f){
   const l=LockService.getScriptLock();
   if(!l.tryLock(10000))fail_("BUSY");
-  try{return f()}finally{l.releaseLock()}
+  heldWriterLock_=l;
+  try{return f()}finally{heldWriterLock_=null;l.releaseLock()}
 }
 
+// Called while the single writer holds the project lock. A send attempt consumes
+// quota before handoff, even when the provider's result is uncertain.
+function reserveMail_(props,ms){
+  const limit=props.getProperty("CNX_DAILY_MAIL_LIMIT")||"";
+  if(!/^[1-9][0-9]{0,2}$/.test(limit)||Number(limit)>50)fail_("MAIL_DISABLED");
+  const key=dateKey_(ms);
+  const prior=props.getProperty("CNX_MAIL_USAGE");
+  const entry=prior===null?{day:key,count:0}:parseJson_(prior,"MAIL_QUOTA");
+  if(!entry||typeof entry.day!=="string"||!/^\d{8}$/.test(entry.day)||entry.day>key||
+     !Number.isInteger(entry.count)||entry.count<0)fail_("MAIL_QUOTA");
+  const count=key===entry.day?entry.count:0;
+  if(count>=Number(limit))fail_("MAIL_QUOTA");
+  const next=JSON.stringify({day:key,count:count+1});
+  props.setProperty("CNX_MAIL_USAGE",next);
+  if(props.getProperty("CNX_MAIL_USAGE")!==next)fail_("MAIL_QUOTA");
+}
 function mailGas_(m){
+  if(!heldWriterLock_||!heldWriterLock_.hasLock())fail_("MAIL_LOCK");
   if(MailApp.getRemainingDailyQuota()<1)fail_("MAIL_QUOTA");
+  reserveMail_(PropertiesService.getScriptProperties(),Date.now());
   MailApp.sendEmail(m);
 }
 

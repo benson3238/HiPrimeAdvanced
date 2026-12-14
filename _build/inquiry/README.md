@@ -1,10 +1,18 @@
 # CHONEX B09 詢價後台 V1.0
 
-狀態：原始碼與離線模擬測試；尚未建立／授權／部署 Apps Script 專案，不得宣告正式收件。
+狀態：B09 候選版。實際授權、服務與投遞結果以私有驗收紀錄為準。離線測試不能證明正式收件。
+
+## 候選版操作
+
+1. 隔離驗收使用專用 Apps Script 專案，加入 Code.gs、qa/Smoke.gs 及 qa/appsscript.json。測試 manifest 不含寄信權限。私下設定 CNX_OWNER_EMAIL，核對登入人後執行 runIsolatedQA。它只會建立一份獨立測試試算表，執行實際 RAW 寫入、讀回及去重。若建檔結果不明會停止，須先查明原檔。它不會建立任何網路服務或永久簽章密鑰。
+2. 後續隔離 API 驗收沿用該測試檔，將其 ID 在私有屬性內指定為 CNX_SHEET_ID，另設測試專用密鑰與 test 模式。正式環境另用獨立專案與原正式檔，絕不複製正式主檔或改用整個 Drive 權限。
+3. 三語正式頁只在正確網域向同源 /api/inquiry/config 查詢公開設定。Worker 需在同一網域提供 /api/inquiry 和 /api/inquiry/config。啟用前須核實三個限流綁定、非測試 Turnstile、簽章、主檔與受控收件，並完成公司核准。CNX_PUBLIC_SITE_KEY 只存公開 sitekey。CNX_ENABLE_UI 預設 false，只有 production 且開關為 true 才受理正式申請。未就緒時只使用郵件入口。撤回時先關閉開關，再核對尚未完成的請求。
+4. CNX_DAILY_MAIL_LIMIT 未設定時不寄信，核准後才可設為 1 到 50。兩種通知合計，台灣時間每日歸零，先在鎖內預留次數再交寄。失敗也計次，避免狀態不明時重複寄出。每一筆仍須核對收件匣才能驗收投遞。
+5. 僅部署經驗收的正式頁和 assets 下的程式。測試預覽與 qa/Smoke.gs 不可上正式環境。所有測試版 Web App 及 Worker 使用獨立部署和權限。
 
 ## 01｜範圍
 
-- 延用既有 GitHub Pages 24 頁及 mailto 詢價入口。此階段不修改對外頁面。
+- 延用既有 GitHub Pages 24 頁及 mailto 詢價入口。候選頁加入預設關閉的線上詢價，未合併前不變更正式頁面。
 - 只接收崇瀚獨立詢價主檔，欄位固定為 01 詢價主檔 A:W 的 23 欄。
 - 私有主檔 ID、帳號與所有憑證由管理人於部署環境設定，不放進 GitHub 或網頁。
 - 詢價編號格式 CNX-RFQ-YYYYMMDD-0001（台灣時區）。同一 Apps Script 專案以 ScriptLock 保護取號、去重及寫入；禁止同時運行其他寫入程式或人工改動流水號／請求識別碼。
@@ -16,7 +24,7 @@
 
 網站 → Cloudflare 同源 API → Turnstile Siteverify（包含 hostname、action、請求限制）→ HMAC 簽章 → Apps Script → 獨立 Google Sheets → 回讀 → 經核准的郵件通知。
 
-Cloudflare 代理、Siteverify 與限流原始碼已建立於 [worker/](worker/README.md)，尚未部署或實測。三語前台 AJAX 隔離測試版原始碼已建立於 [frontend/](frontend/README.md)，只接受獨立測試 origin 與 .invalid 測試地址；正式 24 頁與 mailto 不變。不得將測試輸出部署到正式網域，不允許瀏覽器直接呼叫 Apps Script。請勿公開部署未受保護的寫入端點。
+Cloudflare 代理、Siteverify 與限流原始碼已建立於 [worker/](worker/README.md)，尚未部署或實測。[frontend/](frontend/README.md) 含獨立測試版與正式入口。測試只接受 .invalid，正式拒絕 .invalid。不得將測試輸出部署到正式網域，不允許瀏覽器直接呼叫 Apps Script。請勿公開部署未受保護的寫入端點。
 
 Apps Script 只接收已簽署的 JSON envelope：
 ```json

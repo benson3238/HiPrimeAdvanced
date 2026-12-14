@@ -126,6 +126,63 @@ def run():
             assert ".invalid" in page.locator("#cnx-online-preview [role=status]").inner_text()
             print("PASS non-test address refused")
             assert not errors, errors
+            # Same browser, completely intercepted production-origin requests.
+            # No production DNS or API is involved in this test.
+            prod=browser.new_context(viewport={"width":320,"height":900},service_workers="block")
+            live="https://cnxpwr.com"
+            requests=[]
+            conf={"enabled":False}
+            def release_route(r):
+                u=urlsplit(r.request.url)
+                if r.request.url==TS:
+                    requests.append("widget")
+                    r.fulfill(status=200,content_type="application/javascript",body=STUB)
+                    return
+                if u.scheme+"://"+u.netloc!=live:
+                    r.abort()
+                    return
+                if u.path=="/api/inquiry/config":
+                    r.fulfill(status=200,content_type="application/json",body=json.dumps(conf))
+                    return
+                if u.path=="/api/inquiry":
+                    assert r.request.method=="POST" and r.request.headers.get("origin")==live
+                    requests.append(json.loads(r.request.post_data))
+                    r.fulfill(status=200,content_type="application/json",body=json.dumps({"ok":True,"inquiryId":ID,"duplicate":False}))
+                    return
+                f=(ROOT/u.path.lstrip("/")).resolve()
+                assert f.is_relative_to(ROOT)
+                if f.is_dir(): f=f/"index.html"
+                if not f.is_file():
+                    r.fulfill(status=404,body="")
+                    return
+                mime="application/javascript" if f.suffix==".mjs" else mimetypes.guess_type(str(f))[0]
+                r.fulfill(status=200,content_type=mime or "application/octet-stream",body=f.read_bytes())
+            prod.route("**/*",release_route)
+            page=prod.new_page()
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(live+"/contact/",wait_until="networkidle")
+            assert page.locator("#cnx-online").count()==0 and page.locator('form button[type="submit"]').is_enabled()
+            assert requests==[]
+            conf.update(enabled=True,siteKey="0x"+"Q"*20)
+            for i,(prefix,lang) in enumerate(PREFIXES.items()):
+                page.goto(live+"/"+prefix+"contact/?product=generator&purpose=quote")
+                page.wait_for_selector("#cnx-online[data-phase=ready]")
+                assert len(requests)==i*2
+                fields={"company":"Fictional Co.","country":"TW","name":"QA","email":"qa@example.invalid"}
+                for k,v in fields.items(): page.locator('[name="'+k+'"]').fill(v)
+                btn=page.locator("#cnx-online button")
+                btn.click()
+                assert len(requests)==i*2 and page.locator("#cnx-online [role=status]").inner_text()
+                page.locator('[name="email"]').fill("qa@example.org")
+                if i==0: page.locator('[name="email"]').press("Enter")
+                else: btn.click()
+                page.wait_for_selector("#cnx-online[data-phase=received]",timeout=6000)
+                assert requests[-2]=="widget" and requests[-1]["lang"]==lang and len(requests)==2*(i+1)
+                assert ID in page.locator("#cnx-online [role=status]").inner_text()
+                assert not page.locator('form button[type="submit"]').is_visible()
+                assert page.evaluate("document.documentElement.scrollWidth")<=320
+                print("PASS production UI mocked "+lang+" | 320px | same-origin POST | receipt | no mail")
+            assert not errors,errors
             browser.close()
     print("PASS preview source isolation and offline mocked browser cases")
 
