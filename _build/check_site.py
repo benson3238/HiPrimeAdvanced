@@ -80,7 +80,10 @@ def static_checks():
 def browser_checks(pages):
     import asyncio, threading, http.server, functools
     from playwright.async_api import async_playwright
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT))
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 
     async def run():
