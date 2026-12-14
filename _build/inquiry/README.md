@@ -16,7 +16,7 @@
 
 網站 → Cloudflare 同源 API → Turnstile Siteverify（包含 hostname、action、請求限制）→ HMAC 簽章 → Apps Script → 獨立 Google Sheets → 回讀 → 經核准的郵件通知。
 
-Cloudflare 代理、Siteverify 與限流原始碼已建立於 [worker/](worker/README.md)，尚未部署或實測；前台 AJAX 尚未實作。保留 mailto；不允許瀏覽器直接呼叫 Apps Script。請勿公開部署未受保護的寫入端點。
+Cloudflare 代理、Siteverify 與限流原始碼已建立於 [worker/](worker/README.md)，尚未部署或實測。三語前台 AJAX 隔離測試版原始碼已建立於 [frontend/](frontend/README.md)，只接受獨立測試 origin 與 .invalid 測試地址；正式 24 頁與 mailto 不變。不得將測試輸出部署到正式網域，不允許瀏覽器直接呼叫 Apps Script。請勿公開部署未受保護的寫入端點。
 
 Apps Script 只接收已簽署的 JSON envelope：
 ```json
