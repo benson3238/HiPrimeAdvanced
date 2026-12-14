@@ -168,6 +168,8 @@ def jsonld(lang, page):
             graph = [{"@type": "Product", "name": t["products"][page]["name"], "description": p["desc"],
                       "brand": {"@type": "Brand", "name": "CHONEX"}, "manufacturer": {"@id": SITE + "/#org"},
                       "url": url(lang, page)}, bc]
+            if page == "generator":
+                graph[0]["model"] = p["model"][1]
         elif page == "microgrid":
             graph = [{"@type": "Service", "name": t["products"][page]["name"], "description": p["desc"],
                       "provider": {"@id": SITE + "/#org"}, "serviceType": "Hydrogen fuel cell microgrid system integration",
@@ -271,8 +273,9 @@ def page_product(lang, page):
     if page != "microgrid":
         table = ""
         if "power" in p:
+            specs = [p["model"], *p["power"], *p["ac"]]
             rows = "".join(f'<tr><th scope="row">{E(label)}</th><td>{E(value)}</td></tr>'
-                           for label, value in p["power"])
+                           for label, value in specs)
             table = (f'<table class="power-spec" aria-label="{E(x["name"])}">'
                      f'<tbody>{rows}</tbody></table>')
         spec = '<section class="block spec"><h2>%s</h2>%s<p>%s</p><a class="more" href="%s">%s →</a></section>' % (

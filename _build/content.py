@@ -13,8 +13,12 @@ SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
 
 # B03：Benson 於 2026-12-14 確認。系列名稱保留「3 kW」，最大輸出持續時間尚待確認。
+GENERATOR_MODEL = "H-3"
 GENERATOR_CONTINUOUS = "2.6 kW"
 GENERATOR_MAXIMUM = "3.0 kW"
+# B03 第二批，Benson 於 2026-12-14 確認。兩種電壓的供電方式尚未指定。
+GENERATOR_AC_VOLTAGE = "110 V / 220 V"
+GENERATOR_FREQUENCY = "60 Hz"
 
 PAGES = ["home", "generator", "microgrid", "uav-power", "motor", "about", "contact", "privacy"]
 SLUG = {"home": "", "generator": "generator/", "microgrid": "microgrid/", "uav-power": "uav-power/",
@@ -66,7 +70,7 @@ T["zh"] = {
  "export_note": "本產品主要面向民用及工業應用。跨境供應須依適用的出口管制及相關法規進行審查。",
  "h2_note": "海外供應的氫氣儲存設備、供氣介面及交付範圍，將依目的地法規、客戶現場條件及產品相容性進行個別評估。",
  "products": {
-   "generator": {"name": "3 kW 系列可攜式氫燃料電池發電機", "short": "採用 PEM 氫燃料電池，適合需要快速部署的移動式供電與備援用電。", "status": "接受技術諮詢"},
+   "generator": {"name": "3 kW 系列可攜式氫燃料電池發電機", "short": f"{GENERATOR_MODEL} 採用 PEM 氫燃料電池，適用於移動式供電及備援用電。交流輸出為 {GENERATOR_AC_VOLTAGE}，頻率為 {GENERATOR_FREQUENCY}。", "status": "接受技術諮詢"},
    "microgrid": {"name": "氫燃料電池微電網與客製能源整合", "short": "依現場用電、氫源與空間條件，整合燃料電池、儲能與能源管理系統。", "status": "客製整合方案｜接受專案評估"},
    "uav-power": {"name": "無人機氫燃料電池動力模組（HPU）", "short": "為多軸無人機等載具開發的燃料電池動力模組，目標是延長飛行時間。", "status": "接受技術諮詢"},
    "motor": {"name": "無人機馬達系列", "short": "為無人載具開發的無刷馬達，共五款型號，分別為 2810、2812、3115、4006、5008。", "status": "接受技術諮詢"},
@@ -107,8 +111,10 @@ T["zh"] = {
   },
   "generator": {
    "title": "3 kW 系列可攜式氫燃料電池發電機｜崇瀚動能 CHONEX",
-   "desc": f"崇瀚動能 3 kW 系列可攜式氫燃料電池發電機，額定連續輸出功率 {GENERATOR_CONTINUOUS}，最大輸出功率 {GENERATOR_MAXIMUM}，適用於移動式供電與備援電力。",
+   "desc": f"崇瀚動能 3 kW 系列可攜式氫燃料電池發電機 {GENERATOR_MODEL}，額定連續輸出功率 {GENERATOR_CONTINUOUS}，最大輸出功率 {GENERATOR_MAXIMUM}，交流輸出 {GENERATOR_AC_VOLTAGE}，頻率 {GENERATOR_FREQUENCY}。",
+   "model": ("型號", GENERATOR_MODEL),
    "power": [("額定連續輸出功率", GENERATOR_CONTINUOUS), ("最大輸出功率", GENERATOR_MAXIMUM)],
+   "ac": [("交流輸出電壓", GENERATOR_AC_VOLTAGE), ("輸出頻率", GENERATOR_FREQUENCY)],
    "spec_pending": "最大輸出可持續的時間、運轉時間及測試條件仍在確認中。可透過技術詢價索取最新資料。",
    "lead": "以 PEM 燃料電池將氫氣轉換為電力。使用端不燃燒燃料、無直接 CO₂ 排放，主要生成物為水與熱；整體碳排放取決於氫氣來源。適合工地、活動、戶外作業與備援電力等需要快速部署的場合。",
    "diagram": ["氫氣瓶", "減壓供氣", "PEM 燃料電池", "電力轉換", "用電設備"],
@@ -221,7 +227,7 @@ T["en"] = {
  "export_note": "Designed for civilian and industrial applications. International supply is subject to applicable export control and regulatory requirements.",
  "h2_note": "Hydrogen storage equipment, gas supply interfaces and the scope of international delivery are evaluated according to local regulations, site conditions and product compatibility.",
  "products": {
-   "generator": {"name": "3 kW Series Portable Hydrogen Fuel Cell Generator", "short": "A portable PEM fuel cell generator for mobile and backup power where rapid deployment is important.", "status": "Open for technical consultation"},
+   "generator": {"name": "3 kW Series Portable Hydrogen Fuel Cell Generator", "short": f"The {GENERATOR_MODEL} portable PEM fuel cell generator provides {GENERATOR_AC_VOLTAGE} AC at {GENERATOR_FREQUENCY} for mobile and backup power.", "status": "Open for technical consultation"},
    "microgrid": {"name": "Hydrogen Fuel Cell Microgrid & Custom Energy Integration", "short": "Fuel cells, battery storage and energy management integrated around your load, hydrogen source and site.", "status": "Custom integration | Project evaluation available"},
    "uav-power": {"name": "UAV Fuel Cell Power Module (HPU)", "short": "A fuel cell power module developed for multirotor UAVs and other unmanned vehicles, with the goal of extending flight time.", "status": "Open for technical consultation"},
    "motor": {"name": "UAV Motor Series", "short": "Brushless motors developed for unmanned vehicles, in five models: 2810, 2812, 3115, 4006, 5008.", "status": "Open for technical consultation"},
@@ -262,8 +268,10 @@ T["en"] = {
   },
   "generator": {
    "title": "3 kW Series Portable Hydrogen Fuel Cell Generator | CHONEX",
-   "desc": f"The CHONEX 3 kW Series portable hydrogen fuel cell generator has a rated continuous output of {GENERATOR_CONTINUOUS} and a maximum output of {GENERATOR_MAXIMUM} for mobile and backup power.",
+   "desc": f"The CHONEX {GENERATOR_MODEL} portable hydrogen fuel cell generator delivers {GENERATOR_CONTINUOUS} of rated continuous power and a maximum of {GENERATOR_MAXIMUM}. AC output is {GENERATOR_AC_VOLTAGE} at {GENERATOR_FREQUENCY}.",
+   "model": ("Model", GENERATOR_MODEL),
    "power": [("Rated continuous output", GENERATOR_CONTINUOUS), ("Maximum output", GENERATOR_MAXIMUM)],
+   "ac": [("AC output voltage", GENERATOR_AC_VOLTAGE), ("Output frequency", GENERATOR_FREQUENCY)],
    "spec_pending": "Duration at maximum output, run time and test conditions are still under review. Please contact us for the latest technical information.",
    "lead": "A PEM fuel cell converts hydrogen into electricity without combustion or direct CO₂ emissions at the point of use. The main by-products are water and heat. Life cycle emissions depend on the hydrogen source. The generator is designed for rapid deployment at construction sites, events and outdoor work sites, or as a backup power source.",
    "diagram": ["Hydrogen cylinder", "Pressure regulation", "PEM fuel cell", "Power conversion", "Equipment"],
@@ -376,7 +384,7 @@ T["ja"] = {
  "export_note": "民生・産業用途を主な対象としています。海外への供給については、適用される輸出管理法令および関連規制に基づき確認いたします。",
  "h2_note": "海外向けの水素貯蔵設備、ガス供給インターフェースおよび納入範囲については、現地法令、設置条件、製品との適合性に基づき個別に検討いたします。",
  "products": {
-   "generator": {"name": "3 kWシリーズ 可搬型水素燃料電池発電機", "short": "固体高分子形燃料電池（PEFC）で発電。迅速な設置が求められる移動用・非常用電源に。", "status": "技術相談受付中"},
+   "generator": {"name": "3 kWシリーズ 可搬型水素燃料電池発電機", "short": f"{GENERATOR_MODEL} は固体高分子形燃料電池（PEFC）を採用した移動用・非常用電源です。交流出力は {GENERATOR_AC_VOLTAGE}、{GENERATOR_FREQUENCY} です。", "status": "技術相談受付中"},
    "microgrid": {"name": "水素燃料電池マイクログリッド・エネルギーシステム個別設計", "short": "負荷、水素源、設置条件に合わせて、燃料電池・蓄電池・エネルギー管理を統合。", "status": "個別設計｜導入検討受付中"},
    "uav-power": {"name": "ドローン用燃料電池電源ユニット（HPU）", "short": "マルチローター型をはじめとするドローン向けの燃料電池電源ユニット。飛行時間の延長を目指しています。", "status": "技術相談受付中"},
    "motor": {"name": "ドローン用モーターシリーズ", "short": "ドローン用ブラシレスモーター。2810・2812・3115・4006・5008の5機種。", "status": "技術相談受付中"},
@@ -417,8 +425,10 @@ T["ja"] = {
   },
   "generator": {
    "title": "3 kWシリーズ 可搬型水素燃料電池発電機｜崇瀚動能 CHONEX",
-   "desc": f"崇瀚動能の3 kWシリーズ可搬型水素燃料電池発電機は、連続定格出力 {GENERATOR_CONTINUOUS}、最大出力 {GENERATOR_MAXIMUM}。移動用・非常用電源に適しています。",
+   "desc": f"崇瀚動能の3 kWシリーズ可搬型水素燃料電池発電機 {GENERATOR_MODEL} は、連続定格出力 {GENERATOR_CONTINUOUS}、最大出力 {GENERATOR_MAXIMUM}。交流出力は {GENERATOR_AC_VOLTAGE}、{GENERATOR_FREQUENCY} です。",
+   "model": ("型式", GENERATOR_MODEL),
    "power": [("連続定格出力", GENERATOR_CONTINUOUS), ("最大出力", GENERATOR_MAXIMUM)],
+   "ac": [("交流出力電圧", GENERATOR_AC_VOLTAGE), ("出力周波数", GENERATOR_FREQUENCY)],
    "spec_pending": "最大出力の持続時間、運転時間および試験条件は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。",
    "lead": "固体高分子形燃料電池（PEFC）で水素を電力に変換します。燃料を燃やさないため、発電時にCO₂を直接排出せず、主に水と熱が発生します。ライフサイクル全体の排出量は水素の製造方法によって異なります。建設現場やイベント会場、屋外作業での電源や、迅速な設置が求められる非常用電源に適しています。",
    "diagram": ["水素ボンベ", "減圧・供給", "燃料電池（PEFC）", "電力変換", "負荷機器"],
