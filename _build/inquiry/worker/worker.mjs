@@ -63,8 +63,7 @@ function payloadRelay_(raw,mode){
   const {turnstileToken,...p}=data;
   if(typeof p.requestId!=="string"||p.requestId!==p.requestId.toLowerCase())fail_("INVALID_INPUT");
   const {source,...normalized}=normalize_(p,mode);
-  normalized.purposes=normalized.purposes.split("|");
-  return {token,payload:normalized};
+  return {token,payload:{...normalized,purposes:normalized.purposes.split("|")}};
 }
 
 function backendResult_(v){
@@ -156,7 +155,7 @@ async function limitedText_(res,max){
   }finally{reader.releaseLock()}
   const bytes=new Uint8Array(total);let offset=0;
   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
-  return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+  return new TextDecoder("utf-8",{fatal:true,ignoreBOM:false}).decode(bytes);
 }
 
 async function jsonResponse_(res,max){

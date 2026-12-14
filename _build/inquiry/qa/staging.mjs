@@ -38,7 +38,8 @@ function fixture(lang) {
 function webPage(content){
   return response('<!doctype html><html lang="zh-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHONEX B09 · 隔離驗收</title><style>body{background:#102320;color:#e9f1ec;font:16px/1.7 system-ui;margin:8vh auto;max-width:39rem;padding:0 22px}h1{font-size:1.5rem}small{color:#97e3b9;letter-spacing:2px}input,button{font:inherit;padding:10px 14px;border-radius:8px;border:0;margin:6px 6px 6px 0}input{max-width:82%}button{background:#8fe3ad;color:#102320;cursor:pointer}button:disabled{opacity:.5}p{overflow-wrap:anywhere}</style><main><small>CHONEX　/　B09</small><h1>詢價系統隔離驗收</h1><p>限定虛構資料。只寫入測試試算表，不寄信。</p>'+content+'</main></html>',200,{"Content-Type":"text/html; charset=utf-8"});
 }
-function browserTest(){
+// Served to browsers as an external script. This code runs in the DOM only.
+const CLIENT=String.raw`(function browserTest(){
   const status=document.querySelector("[role=status]");
   const key=document.querySelector("main [data-key]").dataset.key;
   function verify(row){
@@ -60,7 +61,7 @@ function browserTest(){
     });
   }
   async function send(lang){
-    const row=fixture(lang);
+    const row=fixtures.find(row=>row.lang===lang);
     const turnstileToken=await verify(row);
     const r=await fetch("/api/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({...row,turnstileToken}),referrerPolicy:"origin",credentials:"same-origin",redirect:"error",cache:"no-store"});
@@ -79,7 +80,7 @@ function browserTest(){
     }catch(_){status.textContent="未確認收件，請以相同語系重試。"}
     finally{buttons.forEach(x=>x.disabled=false)}
   });
-}
+})();`;
 async function runStaging(request,env,host=TEST_HOST,key=PUBLIC_SITEKEY){
   const u=new URL(request.url),secret=env.CNX_RELAY_SECRET;
   const expiry=Number(secret?.split(".")[0]),now=Date.now();
@@ -103,7 +104,7 @@ async function runStaging(request,env,host=TEST_HOST,key=PUBLIC_SITEKEY){
   }
   if(request.method==="GET"&&u.pathname==="/")return webPage('<div id="widget" data-key="'+key+'"></div><button data-lang="zh-TW">繁中驗收</button><button data-lang="en,ja">英文與日文並行驗收</button><p role="status">請選擇語系。重試會沿用原識別碼。</p><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="/qa.js" defer></script>');
   if(request.method==="GET"&&u.pathname==="/qa.js"){
-    return response("const languages="+JSON.stringify(languages)+";\n"+fixture.toString()+"\n("+browserTest.toString()+")();",200,{"Content-Type":"application/javascript; charset=utf-8"});
+    return response("const fixtures="+JSON.stringify(languages.map(fixture))+";\n"+CLIENT,200,{"Content-Type":"application/javascript; charset=utf-8"});
   }
   if(request.method!=="POST"||u.pathname!=="/api/inquiry")return denied();
   let body;
