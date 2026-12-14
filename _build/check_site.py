@@ -38,6 +38,26 @@ PATHS = ("", *PRODUCT_PATHS, "about/", "contact/", "privacy/")
 ANCHORS = ["brand-concept", "products", "tests", "applications", "news", "company", "contact"]
 
 
+def check_generator_power(path, source, lang, slug):
+    # B03, 2026-12-14: independently verify the two approved values in both locations.
+    if slug not in ("", "generator/"):
+        return
+    generator = T[lang.split("-")[0]]["pages"]["generator"]
+    labels = [label for label, _ in generator["power"]]
+    if not slug:
+        card = re.search(r'<a class="card" href="/' + PREFIX[lang] + r'generator/">(.*?)</a>', source, re.S)
+        block = card[1] if card else ""
+        pairs = re.findall(r"<dt>([^<]+)</dt><dd>([^<]+)</dd>", block)
+    else:
+        spec = re.search(r'<section class="block spec">(.*?)</section>', source, re.S)
+        block = spec[1] if spec else ""
+        pairs = re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', block)
+        if not generator.get("spec_pending") or generator["spec_pending"] not in unescape(block):
+            fail(path, "missing generator duration and test conditions notice")
+    if len(labels) != 2 or pairs != list(zip(labels, ("2.6 kW", "3.0 kW"))):
+        fail(path, "incorrect rated continuous or maximum output", pairs)
+
+
 def check_localization(path, source):
     lang = "ja" if path.startswith("jp/") else "en" if path.startswith("en/") else "zh-TW"
     slug = path[len(PREFIX[lang]):-len("index.html")]
@@ -51,6 +71,7 @@ def check_localization(path, source):
     alternate = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', source)
     if sorted(alternate) != sorted((key, ORIGIN + url) for key, url in expected.items()):
         fail(path, "wrong hreflang target")
+    check_generator_power(path, source, lang, slug)
     if not slug:
         heading = re.search(r"<h1>(.*?)</h1>", source, re.S)
         if not heading or unescape(re.sub(r"<[^>]+>", "", heading[1])) != HOME_H1[lang]:

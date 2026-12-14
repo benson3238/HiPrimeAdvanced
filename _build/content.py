@@ -12,6 +12,10 @@ HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
 
+# B03：Benson 於 2026-12-14 確認。系列名稱保留「3 kW」，最大輸出持續時間尚待確認。
+GENERATOR_CONTINUOUS = "2.6 kW"
+GENERATOR_MAXIMUM = "3.0 kW"
+
 PAGES = ["home", "generator", "microgrid", "uav-power", "motor", "about", "contact", "privacy"]
 SLUG = {"home": "", "generator": "generator/", "microgrid": "microgrid/", "uav-power": "uav-power/",
         "motor": "motor/", "about": "about/", "contact": "contact/", "privacy": "privacy/"}
@@ -103,7 +107,9 @@ T["zh"] = {
   },
   "generator": {
    "title": "3 kW 系列可攜式氫燃料電池發電機｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能 3 kW 系列可攜式氫燃料電池發電機，以 PEM 燃料電池發電，適用移動式供電與備援電力。正式規格確認中，歡迎技術詢價。",
+   "desc": f"崇瀚動能 3 kW 系列可攜式氫燃料電池發電機，額定連續輸出功率 {GENERATOR_CONTINUOUS}，最大輸出功率 {GENERATOR_MAXIMUM}，適用於移動式供電與備援電力。",
+   "power": [("額定連續輸出功率", GENERATOR_CONTINUOUS), ("最大輸出功率", GENERATOR_MAXIMUM)],
+   "spec_pending": "最大輸出可持續的時間、運轉時間及測試條件仍在確認中。可透過技術詢價索取最新資料。",
    "lead": "以 PEM 燃料電池將氫氣轉換為電力。使用端不燃燒燃料、無直接 CO₂ 排放，主要生成物為水與熱；整體碳排放取決於氫氣來源。適合工地、活動、戶外作業與備援電力等需要快速部署的場合。",
    "diagram": ["氫氣瓶", "減壓供氣", "PEM 燃料電池", "電力轉換", "用電設備"],
    "sections": [("適用情境", ["工地與戶外作業的移動式供電", "活動與臨時場地用電", "關鍵設備的備援電力"]),
@@ -256,7 +262,9 @@ T["en"] = {
   },
   "generator": {
    "title": "3 kW Series Portable Hydrogen Fuel Cell Generator | CHONEX",
-   "desc": "CHONEX 3 kW Series portable hydrogen fuel cell generator: PEM fuel cell power for mobile and backup use. Official specifications are being confirmed; technical inquiries welcome.",
+   "desc": f"The CHONEX 3 kW Series portable hydrogen fuel cell generator has a rated continuous output of {GENERATOR_CONTINUOUS} and a maximum output of {GENERATOR_MAXIMUM} for mobile and backup power.",
+   "power": [("Rated continuous output", GENERATOR_CONTINUOUS), ("Maximum output", GENERATOR_MAXIMUM)],
+   "spec_pending": "Duration at maximum output, run time and test conditions are still under review. Please contact us for the latest technical information.",
    "lead": "A PEM fuel cell converts hydrogen into electricity without combustion or direct CO₂ emissions at the point of use. The main by-products are water and heat. Life cycle emissions depend on the hydrogen source. The generator is designed for rapid deployment at construction sites, events and outdoor work sites, or as a backup power source.",
    "diagram": ["Hydrogen cylinder", "Pressure regulation", "PEM fuel cell", "Power conversion", "Equipment"],
    "sections": [("Applications", ["Mobile power for construction sites and outdoor work", "Power for events and temporary sites", "Backup power for critical equipment"]),
@@ -409,7 +417,9 @@ T["ja"] = {
   },
   "generator": {
    "title": "3 kWシリーズ 可搬型水素燃料電池発電機｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能の3 kWシリーズ可搬型水素燃料電池発電機。PEFCで発電し、移動用・非常用電源に。正式仕様は確認中です。技術相談を受け付けています。",
+   "desc": f"崇瀚動能の3 kWシリーズ可搬型水素燃料電池発電機は、連続定格出力 {GENERATOR_CONTINUOUS}、最大出力 {GENERATOR_MAXIMUM}。移動用・非常用電源に適しています。",
+   "power": [("連続定格出力", GENERATOR_CONTINUOUS), ("最大出力", GENERATOR_MAXIMUM)],
+   "spec_pending": "最大出力の持続時間、運転時間および試験条件は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。",
    "lead": "固体高分子形燃料電池（PEFC）で水素を電力に変換します。燃料を燃やさないため、発電時にCO₂を直接排出せず、主に水と熱が発生します。ライフサイクル全体の排出量は水素の製造方法によって異なります。建設現場やイベント会場、屋外作業での電源や、迅速な設置が求められる非常用電源に適しています。",
    "diagram": ["水素ボンベ", "減圧・供給", "燃料電池（PEFC）", "電力変換", "負荷機器"],
    "sections": [("用途", ["建設現場・屋外作業の移動用電源", "イベント・仮設会場の電源", "重要設備の非常用電源"]),
