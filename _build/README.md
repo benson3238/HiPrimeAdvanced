@@ -11,7 +11,8 @@
 | `_build/build.py` | 產生器：版型、head、結構化資料、sitemap、robots、404 | 可 |
 | `_build/check_site.py` | 驗收檢查 | 可（只能加嚴，不能放寬） |
 | `assets/site.css` | 全站樣式（取代 Tailwind CDN） | 可 |
-| `assets/site.js` | 詢價表單（第一階段以 Email 送出） | 可 |
+| `assets/site.js` | 手機選單與詢價表單（第一階段在訪客的郵件程式建立草稿） | 可 |
+| `assets/favicon.png` | 以新版頁首電池 O 的 CSS 樣式呈現，尺寸 180 × 180 | 保留品牌樣式 |
 | `assets/og-image.png` | 社群分享圖 | 可替換 |
 | `**/index.html`、`404.html`、`sitemap.xml`、`robots.txt` | 產生結果 | **不可手改**，改來源後重建 |
 | `image/` | 舊站圖片，全為 AI 生成或軍用造型，**新版不引用**，保留待 Benson 決定 | 不可引用 |
@@ -21,10 +22,18 @@
 ```bash
 python3 _build/build.py                 # 重建 24 頁
 python3 _build/check_site.py            # 靜態檢查
-python3 _build/check_site.py --browser  # 加 320~1920 px 溢出檢查
+python3 _build/check_site.py --browser  # 加做各寬度、手機選單及詢價測試
 ```
 
-全部 PASS 才提交。只在自己的分支提交，不推送 `main`、`v2.3-redesign`、`backup/*`。
+全部 PASS 才提交。GPT 只在 `v2.3-gpt` 提交，不推送 `main`、`v2.3-redesign`、`backup/*`。
+
+## 第 14 步驗收（2026-12-14）
+
+- 環境需要 Python 3、Playwright 及 Chromium。瀏覽器測試使用本機 127.0.0.1 的 8799 連接埠，封鎖遠端字型。請在乾淨的工作副本中驗收，因為檢查會重建產物。
+- 靜態檢查涵蓋三語網址、首頁 H1、區塊順序、供應聲明、舊圖路徑、語言切換、各頁 hreflang 及 sitemap。24 頁、404、sitemap 和 robots 均須與重建結果逐位元組一致。
+- 瀏覽器測試保留 320、375、390、768、1024、1280、1920 px 全頁檢查。另測 361 px 頁首及手機選單收合。
+- 詢價測試涵蓋產品頁連結、預選、切換語言、必填與選填、聯絡目的、錯誤焦點、郵件收件者、主旨和內文。測試使用虛構欄位，攔截 mailto 導向，並不寄信。
+- 產品頁連至詢價頁時，只有有效的 product 和 purpose 預選值可帶至另一語言。訪客輸入的其他欄位不寫入網址。郵件須由訪客在郵件程式內確認並寄出。若腳本未載入，按鈕維持停用，訪客可使用頁面上的信箱連結。
 
 ## 規則摘要
 

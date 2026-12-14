@@ -17,8 +17,8 @@
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121413">
-<link rel="icon" type="image/png" href="/image/favicon.png">
-<link rel="apple-touch-icon" href="/image/favicon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&display=swap">
@@ -29,7 +29,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="wrap hdr">
-<a class="logo" href="/en/" aria-label="CHONEX 崇瀚動能"><span class="logo-word" aria-hidden="true">CH<span class="o"><span class="o-in"><span class="o-g"></span><span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span><span class="x">X</span></span><span class="logo-sub" aria-hidden="true">POWER SYSTEMS <b>|</b> 崇瀚動能</span></a>
+<a class="logo" href="/en/"><span class="logo-word" role="img" aria-label="CHONEX">CH<span class="o"><span class="o-in"><span class="o-g"></span><span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span><span class="x">X</span></span><span class="logo-sub">POWER SYSTEMS <b>|</b> 崇瀚動能</span></a>
 <nav class="nav" aria-label="Menu"><a href="/en/#products">Products</a><a href="/en/#tests">Test Records</a><a href="/en/#applications">Applications</a><a href="/en/about/">Company</a><a href="/en/#news">News</a></nav>
 <div class="hdr-right">
 <div class="langs" role="group" aria-label="Language"><a href="/contact/" hreflang="zh-TW" lang="zh-TW">繁中</a><a href="/en/contact/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/jp/contact/" hreflang="ja" lang="ja">日本語</a></div>
@@ -40,29 +40,29 @@
 </div>
 </header>
 <main id="main">
-<nav class="crumbs wrap" aria-label="breadcrumb"><ol><li><a href="/en/">Home</a></li><li aria-current="page">Technical Inquiry</li></ol></nav>
-<section class="phero"><div class="wrap"><h1>Technical Inquiry</h1><p class="lead">Fill in the form below and we will contact you as soon as possible. We respond in 中文, English and 日本語. Our time zone is UTC+8 (Taiwan).</p></div></section>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li aria-current="page">Technical Inquiry</li></ol></nav>
+<section class="phero"><div class="wrap"><h1>Technical Inquiry</h1><p class="lead">Complete the form and send the inquiry from your email app. We will contact you as soon as possible.</p></div></section>
 <div class="wrap pbody contact">
-<form id="inquiry" class="form" novalidate data-cfg='{&quot;email&quot;: &quot;benson@worldwidetw.com&quot;, &quot;subject&quot;: &quot;[Technical Inquiry] {product}&quot;, &quot;err&quot;: &quot;Please select at least one purpose.&quot;, &quot;labels&quot;: {&quot;company&quot;: &quot;Company&quot;, &quot;country&quot;: &quot;Country / Region&quot;, &quot;name&quot;: &quot;Contact person&quot;, &quot;email&quot;: &quot;Email&quot;, &quot;product&quot;: &quot;Product of interest&quot;, &quot;purpose&quot;: &quot;Purpose (select at least one)&quot;, &quot;message&quot;: &quot;Requirements (power, application, timeline, etc.)&quot;, &quot;when&quot;: &quot;Expected purchase timing&quot;, &quot;qty&quot;: &quot;Expected quantity&quot;, &quot;phone&quot;: &quot;Phone&quot;}}'>
+<form id="inquiry" class="form" method="dialog" data-cfg='{&quot;email&quot;: &quot;benson@worldwidetw.com&quot;, &quot;subject&quot;: &quot;[Technical Inquiry] {product}&quot;, &quot;labels&quot;: {&quot;company&quot;: &quot;Company&quot;, &quot;country&quot;: &quot;Country / Region&quot;, &quot;name&quot;: &quot;Contact person&quot;, &quot;email&quot;: &quot;Email&quot;, &quot;product&quot;: &quot;Product of interest&quot;, &quot;purpose&quot;: &quot;Purpose (select at least one)&quot;, &quot;message&quot;: &quot;Requirements (power, application, timeline, etc.)&quot;, &quot;when&quot;: &quot;Planned purchase date&quot;, &quot;qty&quot;: &quot;Expected quantity&quot;, &quot;phone&quot;: &quot;Phone&quot;}}'>
 <div class="grid2">
-<label class="fld"><span>Company <span class="req">Required</span></span><input type="text" name="company" required autocomplete="organization"></label>
-<label class="fld"><span>Country / Region <span class="req">Required</span></span><input type="text" name="country" required autocomplete="country-name"></label>
-<label class="fld"><span>Contact person <span class="req">Required</span></span><input type="text" name="name" required autocomplete="name"></label>
+<label class="fld"><span>Company <span class="req">Required</span></span><input type="text" name="company" required pattern=".*\S.*" autocomplete="organization"></label>
+<label class="fld"><span>Country / Region <span class="req">Required</span></span><input type="text" name="country" required pattern=".*\S.*" autocomplete="country-name"></label>
+<label class="fld"><span>Contact person <span class="req">Required</span></span><input type="text" name="name" required pattern=".*\S.*" autocomplete="name"></label>
 <label class="fld"><span>Email <span class="req">Required</span></span><input type="email" name="email" required autocomplete="email"></label>
 </div>
 <label class="fld"><span>Product of interest <span class="req">Required</span></span>
 <select name="product" required><option value="">Please select</option><option value="generator">3 kW Series Portable Hydrogen Fuel Cell Generator</option><option value="microgrid">Hydrogen Fuel Cell Microgrid &amp; Custom Energy Integration</option><option value="uav-power">UAV Fuel Cell Power Module (HPU)</option><option value="motor">UAV Motor Series</option><option value="other">Other / not decided</option></select></label>
-<fieldset class="fld"><legend>Purpose (select at least one) <span class="req">Required</span></legend><div class="chks"><label class="chk"><input type="checkbox" name="purpose" value="quote"> <span>Request a Quotation</span></label><label class="chk"><input type="checkbox" name="purpose" value="datasheet"> <span>Request Technical Datasheet</span></label><label class="chk"><input type="checkbox" name="purpose" value="evaluation"> <span>Request System Evaluation</span></label><label class="chk"><input type="checkbox" name="purpose" value="partner"> <span>Distribution &amp; Business Partnership</span></label><label class="chk"><input type="checkbox" name="purpose" value="other"> <span>Other Inquiry</span></label></div>
+<fieldset class="fld" aria-describedby="purpose-err"><legend>Purpose (select at least one) <span class="req">Required</span></legend><div class="chks"><label class="chk"><input type="checkbox" name="purpose" value="quote"> <span>Request a Quotation</span></label><label class="chk"><input type="checkbox" name="purpose" value="datasheet"> <span>Request a Technical Datasheet</span></label><label class="chk"><input type="checkbox" name="purpose" value="evaluation"> <span>Request a System Evaluation</span></label><label class="chk"><input type="checkbox" name="purpose" value="partner"> <span>Distribution &amp; Business Partnership</span></label><label class="chk"><input type="checkbox" name="purpose" value="other"> <span>Other Inquiry</span></label></div>
 <p class="err" id="purpose-err" role="alert" hidden>Please select at least one purpose.</p></fieldset>
 <label class="fld"><span>Requirements (power, application, timeline, etc.) <span class="opt">Optional</span></span><textarea name="message" rows="5"></textarea></label>
 <div class="grid2">
-<label class="fld"><span>Expected purchase timing <span class="opt">Optional</span></span><input type="text" name="when"></label>
+<label class="fld"><span>Planned purchase date <span class="opt">Optional</span></span><input type="text" name="when"></label>
 <label class="fld"><span>Expected quantity <span class="opt">Optional</span></span><input type="text" name="qty"></label>
 <label class="fld"><span>Phone <span class="opt">Optional</span></span><input type="tel" name="phone" autocomplete="tel"></label>
 </div>
-<p class="small">Submitting opens your email application with the details above, addressed to benson@worldwidetw.com. If it does not open, please email us directly.</p>
-<p class="small">By submitting, you confirm you have read our <a href="/en/privacy/">Privacy Policy</a></p>
-<button class="btn btn-primary" type="submit">Send by email</button>
+<p class="small">Review the draft in your email app and select Send. If the app does not open, email us directly at benson@worldwidetw.com.</p>
+<p class="small">By sending your inquiry, you confirm that you have read our <a href="/en/privacy/">Privacy Policy</a>.</p>
+<button class="btn btn-primary" type="submit" disabled>Open email app</button>
 </form>
 <aside class="side"><h2>Other ways to reach us</h2><dl>
 <div><dt>Email</dt><dd><a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a></dd></div>
@@ -74,7 +74,7 @@
 </main>
 <footer class="site-footer">
 <div class="wrap foot">
-<div class="foot-brand"><a class="logo" href="/en/" aria-label="CHONEX 崇瀚動能"><span class="logo-word" aria-hidden="true">CH<span class="o"><span class="o-in"><span class="o-g"></span><span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span><span class="x">X</span></span><span class="logo-sub" aria-hidden="true">POWER SYSTEMS <b>|</b> 崇瀚動能</span></a>
+<div class="foot-brand"><a class="logo" href="/en/"><span class="logo-word" role="img" aria-label="CHONEX">CH<span class="o"><span class="o-in"><span class="o-g"></span><span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span><span class="x">X</span></span><span class="logo-sub">POWER SYSTEMS <b>|</b> 崇瀚動能</span></a>
 <p>CHONEX (崇瀚動能科技股份有限公司)<br>Tainan, Taiwan<br><a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a></p></div>
 <div><h2>Products</h2><ul><li><a href="/en/generator/">3 kW Series Portable Hydrogen Fuel Cell Generator</a></li><li><a href="/en/microgrid/">Hydrogen Fuel Cell Microgrid &amp; Custom Energy Integration</a></li><li><a href="/en/uav-power/">UAV Fuel Cell Power Module (HPU)</a></li><li><a href="/en/motor/">UAV Motor Series</a></li></ul></div>
 <div><h2>Company</h2><ul>

@@ -19,9 +19,6 @@ FONTS = {
  "en": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900",
  "ja": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@400;500;700",
 }
-BUS = {"zh": "電力匯流", "en": "Power bus", "ja": "電力バス"}
-EMS_NOTE = {"zh": "EMS 監控並調度燃料電池與儲能", "en": "EMS monitors and dispatches fuel cells and storage",
-            "ja": "EMSが燃料電池と蓄電池を監視・制御"}
 
 
 def url(lang, page):
@@ -33,11 +30,11 @@ def rel(lang, page):
 
 
 def logo(lang):
-    return ('<a class="logo" href="%s" aria-label="CHONEX %s">'
-            '<span class="logo-word" aria-hidden="true">CH<span class="o"><span class="o-in"><span class="o-g"></span>'
+    return ('<a class="logo" href="%s">'
+            '<span class="logo-word" role="img" aria-label="CHONEX">CH<span class="o"><span class="o-in"><span class="o-g"></span>'
             '<span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span>'
             '<span class="x">X</span></span>'
-            '<span class="logo-sub" aria-hidden="true">POWER SYSTEMS <b>|</b> 崇瀚動能</span></a>') % (rel(lang, "home"), E(T[lang]["brand_sub"]))
+            '<span class="logo-sub">POWER SYSTEMS <b>|</b> %s</span></a>') % (rel(lang, "home"), E(T[lang]["brand_sub"]))
 
 
 ICONS = {
@@ -72,8 +69,8 @@ def head(lang, page):
 <meta property="og:locale" content="{LANGS[lang]['og']}">{og_alt}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121413">
-<link rel="icon" type="image/png" href="/image/favicon.png">
-<link rel="apple-touch-icon" href="/image/favicon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap">
@@ -142,7 +139,7 @@ def crumbs(lang, page):
     else:
         items.append((T[lang]["pages"][page]["title"].split("｜")[0].split(" | ")[0], None))
     li = "".join(('<li><a href="%s">%s</a></li>' % (h, E(n))) if h else ('<li aria-current="page">%s</li>' % E(n)) for n, h in items)
-    return '<nav class="crumbs wrap" aria-label="breadcrumb"><ol>%s</ol></nav>' % li
+    return '<nav class="crumbs wrap" aria-label="%s"><ol>%s</ol></nav>' % (E(BREADCRUMB[lang]), li)
 
 
 def jsonld(lang, page):
@@ -161,6 +158,7 @@ def jsonld(lang, page):
         bc = {"@type": "BreadcrumbList", "itemListElement": []}
         chain = [(t["home_crumb"], url(lang, "home"))]
         if page in PRODUCTS:
+            chain.append((t["products_crumb"], url(lang, "home") + "#products"))
             chain.append((t["products"][page]["name"], url(lang, page)))
         else:
             chain.append((p["title"].split("｜")[0].split(" | ")[0], url(lang, page)))
@@ -222,7 +220,7 @@ def page_home(lang):
         news += '<article class="news"><time datetime="%s">%s</time><h3>%s</h3><p>%s</p>%s</article>' % (d, d, E(h), E(b), lk)
     return f"""<section class="hero"><div class="wrap">
 <p class="eyebrow">CHONEX POWER SYSTEMS</p>
-<h1><span class="grad">{E(p['h1a'])}</span>{E(p['h1b'])}</h1>
+<h1><span class="grad">{E(p['h1a'])}</span>{'<wbr>'.join(E(part) for part in p['h1b'])}</h1>
 <p class="tagline">{E(p['tagline'])}</p>
 <p class="lead">{E(p['intro'])}</p>
 <div class="btns"><a class="btn btn-primary" href="#products">{E(p['btn1'])}</a><a class="btn btn-ghost" href="{rel(lang,'contact')}">{E(p['btn2'])}</a></div>
@@ -307,19 +305,22 @@ def page_contact(lang):
     t = T[lang]; c = t["pages"]["contact"]
     def field(name, label, req, typ="text", auto=""):
         r = ' required' if req else ''
+        if req and typ == "text":
+            r += r' pattern=".*\S.*"'
         badge = '<span class="req">%s</span>' % E(c["required"]) if req else '<span class="opt">%s</span>' % E(c["optional"])
         return f'<label class="fld"><span>{E(label)} {badge}</span><input type="{typ}" name="{name}"{r}{auto}></label>'
     opts = "".join('<option value="%s">%s</option>' % (pr, E(t["products"][pr]["name"])) for pr in PRODUCTS)
     opts += '<option value="other">%s</option>' % E(c["product_other"])
     purp = "".join('<label class="chk"><input type="checkbox" name="purpose" value="%s"> <span>%s</span></label>' % (k, E(v)) for k, v in c["purposes"].items())
-    data = {"email": EMAIL, "subject": c["mail_subject"], "err": c["err_purpose"],
+    data = {"email": EMAIL, "subject": c["mail_subject"],
             "labels": {"company": c["f_company"], "country": c["f_country"], "name": c["f_name"], "email": c["f_email"],
                        "product": c["f_product"], "purpose": c["f_purpose"], "message": c["f_message"], "when": c["f_when"],
                        "qty": c["f_qty"], "phone": c["f_phone"]}}
+    policy = f'<a href="{rel(lang, "privacy")}">{E(t["privacy"])}</a>'
     return f"""{crumbs(lang, 'contact')}
 <section class="phero"><div class="wrap"><h1>{E(c['title'].split('｜')[0].split(' | ')[0])}</h1><p class="lead">{E(c['lead'])}</p></div></section>
 <div class="wrap pbody contact">
-<form id="inquiry" class="form" novalidate data-cfg='{E(json.dumps(data, ensure_ascii=False))}'>
+<form id="inquiry" class="form" method="dialog" data-cfg='{E(json.dumps(data, ensure_ascii=False))}'>
 <div class="grid2">
 {field('company', c['f_company'], True, auto=' autocomplete="organization"')}
 {field('country', c['f_country'], True, auto=' autocomplete="country-name"')}
@@ -328,7 +329,7 @@ def page_contact(lang):
 </div>
 <label class="fld"><span>{E(c['f_product'])} <span class="req">{E(c['required'])}</span></span>
 <select name="product" required><option value="">{E(c['choose'])}</option>{opts}</select></label>
-<fieldset class="fld"><legend>{E(c['f_purpose'])} <span class="req">{E(c['required'])}</span></legend><div class="chks">{purp}</div>
+<fieldset class="fld" aria-describedby="purpose-err"><legend>{E(c['f_purpose'])} <span class="req">{E(c['required'])}</span></legend><div class="chks">{purp}</div>
 <p class="err" id="purpose-err" role="alert" hidden>{E(c['err_purpose'])}</p></fieldset>
 <label class="fld"><span>{E(c['f_message'])} <span class="opt">{E(c['optional'])}</span></span><textarea name="message" rows="5"></textarea></label>
 <div class="grid2">
@@ -337,8 +338,8 @@ def page_contact(lang):
 {field('phone', c['f_phone'], False, 'tel', ' autocomplete="tel"')}
 </div>
 <p class="small">{E(c['how'].format(email=EMAIL))}</p>
-<p class="small">{E(c['consent'])} <a href="{rel(lang,'privacy')}">{E(t['privacy'])}</a></p>
-<button class="btn btn-primary" type="submit">{E(c['submit'])}</button>
+<p class="small">{E(c['consent']).format(policy=policy)}</p>
+<button class="btn btn-primary" type="submit" disabled>{E(c['submit'])}</button>
 </form>
 <aside class="side"><h2>{E(c['side_h'])}</h2><dl>
 <div><dt>{E(c['side_email'])}</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
@@ -389,13 +390,13 @@ def build():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
     # 404 (trilingual)
-    write("404.html", """<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/image/favicon.png">
+    write("404.html", f"""<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/site.css"></head><body><main id="main" class="nf"><div class="wrap">
 <p class="eyebrow">404</p>
-<h1>找不到這個頁面</h1><p><a class="btn btn-primary" href="/">回到首頁</a></p>
-<h2 lang="en">Page not found</h2><p lang="en"><a class="more" href="/en/">Back to home →</a></p>
-<h2 lang="ja">ページが見つかりません</h2><p lang="ja"><a class="more" href="/jp/">ホームへ戻る →</a></p>
+<h1>{E(NOT_FOUND['zh'][0])}</h1><p><a class="btn btn-primary" href="/">{E(NOT_FOUND['zh'][1])}</a></p>
+<h2 lang="en">{E(NOT_FOUND['en'][0])}</h2><p lang="en"><a class="more" href="/en/">{E(NOT_FOUND['en'][1])} →</a></p>
+<h2 lang="ja">{E(NOT_FOUND['ja'][0])}</h2><p lang="ja"><a class="more" href="/jp/">{E(NOT_FOUND['ja'][1])} →</a></p>
 </div></main></body></html>
 """)
     print("built", count, "pages")

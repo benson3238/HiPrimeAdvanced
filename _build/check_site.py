@@ -3,22 +3,76 @@
 用法（專案根目錄）：
   python3 _build/build.py          # 先重建
   python3 _build/check_site.py     # 靜態檢查
-  python3 _build/check_site.py --browser   # 加做 7 種寬度溢出檢查（需 playwright + chromium）
+  python3 _build/check_site.py --browser   # 加做 7 種寬度溢出及三語詢價檢查（需 playwright + chromium）
 結果全部 PASS 才可交付驗收。
 """
 import glob, json, os, re, sys, subprocess, xml.dom.minidom
+from html import unescape
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from content import EMAIL, T
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
 BANNED = ["首台", "首創", "零碳", "即將公佈", "UPS", "專利", "Taiwan's first", "Taiwan First", "台湾初", "無人搬送車",
           "Patented", "Seal-less", "シールレス", "特許", "純水", "3 倍", "3倍", "> 3", "THD", "J1939", "防爆",
-          "Coming Soon", "近日公開", "service@cnxpwr.com", "cdn.tailwindcss.com", "font-awesome"]
+          "Coming Soon", "近日公開", "service@cnxpwr.com", "cdn.tailwindcss.com", "font-awesome",
+          "Tailwind CDN", "Font Awesome", "Civilian & Commercial Use Only", "海外不含氫瓶"]
 WIDTHS = [320, 375, 390, 768, 1024, 1280, 1920]
 fails = []
 
 
 def fail(*a):
     fails.append(" | ".join(str(x) for x in a))
+
+
+ORIGIN = "https://cnxpwr.com"
+PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
+HOME_H1 = {
+    "zh-TW": "氫燃料電池發電系統與無人機動力解決方案",
+    "en": "Hydrogen Fuel Cell Power Systems & UAV Power Solutions",
+    "ja": "水素燃料電池発電システム・ドローン用動力ソリューション",
+}
+PRODUCT_PATHS = ("generator/", "microgrid/", "uav-power/", "motor/")
+PATHS = ("", *PRODUCT_PATHS, "about/", "contact/", "privacy/")
+ANCHORS = ["brand-concept", "products", "tests", "applications", "news", "company", "contact"]
+
+
+def check_localization(path, source):
+    lang = "ja" if path.startswith("jp/") else "en" if path.startswith("en/") else "zh-TW"
+    slug = path[len(PREFIX[lang]):-len("index.html")]
+    if slug not in PATHS or f'<html lang="{lang}">' not in source:
+        fail(path, "unexpected page or language")
+    expected = {key: "/" + prefix + slug for key, prefix in PREFIX.items()}
+    actual = re.findall(r'<a href="([^"]+)" hreflang="([^"]+)"', source)
+    if sorted(actual) != sorted((url, code) for code, url in expected.items()):
+        fail(path, "language switch must link to the same page")
+    expected["x-default"] = expected["zh-TW"]
+    alternate = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', source)
+    if sorted(alternate) != sorted((key, ORIGIN + url) for key, url in expected.items()):
+        fail(path, "wrong hreflang target")
+    if not slug:
+        heading = re.search(r"<h1>(.*?)</h1>", source, re.S)
+        if not heading or unescape(re.sub(r"<[^>]+>", "", heading[1])) != HOME_H1[lang]:
+            fail(path, "frozen homepage H1 changed")
+        if re.findall(r'<section id="([^"]+)"', source) != ANCHORS:
+            fail(path, "homepage anchors or section order changed")
+        if source.count('<a class="card"') != 4:
+            fail(path, "expected four product cards")
+    if slug in PRODUCT_PATHS:
+        key = "h2_note" if slug in PRODUCT_PATHS[:2] else "export_note"
+        notice = T[lang.split("-")[0]][key]
+        if not notice or notice not in unescape(source):
+            fail(path, "missing supply notice")
+    if lang == "ja" and "無人機" in source:
+        fail(path, "use ドローン in Japanese")
+    if lang == "en" and re.search(r"\bhydrogen\s+generators?\b", source, re.I):
+        fail(path, "ambiguous English generator name")
+    if not re.search(r'<script type="application/ld\+json">', source):
+        fail(path, "missing JSON-LD")
+    for tag in re.findall(r"<img\b[^>]*>", source, re.I):
+        if not re.search(r'\balt="[^"]+"', tag):
+            fail(path, "image missing alt text")
 
 
 def static_checks():
@@ -28,6 +82,7 @@ def static_checks():
     titles, descs = {}, {}
     for p in pages:
         s = open(p, encoding="utf-8").read()
+        check_localization(p, s)
         exp = "https://cnxpwr.com/" + ("" if p == "index.html" else p[: -len("index.html")])
         if len(re.findall(r"<h1[ >]", s)) != 1:
             fail(p, "H1 count != 1")
@@ -46,7 +101,7 @@ def static_checks():
                 fail(p, "JSON-LD invalid", e)
         vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
         for w in BANNED:
-            if w in vis:
+            if w in vis or w in unescape(s):
                 fail(p, "banned word", w)
         for href in re.findall(r'(?:href|src)="(/[^"#?]*)', s):
             f = href.lstrip("/")
@@ -61,20 +116,117 @@ def static_checks():
     for k, v in descs.items():
         if len(v) > 1:
             fail("duplicate description", v)
-    xml.dom.minidom.parse("sitemap.xml")
+    sitemap = xml.dom.minidom.parse("sitemap.xml")
+    locations = sorted(node.firstChild.data for node in sitemap.getElementsByTagName("loc"))
+    if locations != sorted(ORIGIN + "/" + prefix + slug for prefix in PREFIX.values() for slug in PATHS):
+        fail("sitemap URL set differs from approved pages")
     if open("sitemap.xml", encoding="utf-8").read().count("<loc>") != 24:
         fail("sitemap url count != 24")
     if "Sitemap: https://cnxpwr.com/sitemap.xml" not in open("robots.txt").read():
         fail("robots.txt missing sitemap")
     if not os.path.exists("404.html") or "noindex" not in open("404.html", encoding="utf-8").read():
         fail("404.html missing or indexable")
-    # generated files must match content.py (no hand edits)
-    before = {p: open(p, encoding="utf-8").read() for p in pages}
+    # All generated files must match a fresh build, including error and crawler pages.
+    outputs = pages + ["404.html", "sitemap.xml", "robots.txt"]
+    # Match asset paths without treating a MIME type (e.g. image/png) as a path.
+    legacy = re.compile(r"""/image/|(?:href=|src=|srcset=|content=|url\()\s*['"]?image/""", re.I)
+    for file in outputs + ["assets/site.css", "assets/site.js"]:
+        if Path(file).exists() and legacy.search(Path(file).read_text(encoding="utf-8")):
+            fail(file, "legacy image directory is not allowed")
+    before = {p: Path(p).read_bytes() if Path(p).exists() else None for p in outputs}
     subprocess.run([sys.executable, "_build/build.py"], check=True, stdout=subprocess.DEVNULL)
-    for p in pages:
-        if open(p, encoding="utf-8").read() != before[p]:
-            fail(p, "generated HTML differs from build output (hand-edited or not rebuilt)")
+    for p in outputs:
+        if Path(p).read_bytes() != before[p]:
+            fail(p, "generated file differs from build output (hand-edited or not rebuilt)")
     return pages
+
+
+async def check_inquiry(pg, base, prefix):
+    # Capture browser navigation before it can open an external mail client.
+    path = "/" + prefix + "contact/"
+    lang = {"": "zh", "en/": "en", "jp/": "ja"}[prefix]
+    copy = T[lang]["pages"]["contact"]
+    for slug in PRODUCT_PATHS:
+        product = slug.rstrip("/")
+        await pg.goto(base + "/" + prefix + slug)
+        targets = await pg.locator('main a[href*="?product="]').evaluate_all(
+            "links => links.map(a => a.getAttribute('href'))")
+        expected = ["evaluation"] if product == "microgrid" else ["quote", "datasheet"]
+        if sorted(set(targets)) != sorted(f"{path}?product={product}&purpose={k}" for k in expected):
+            fail(prefix, product, "wrong inquiry link", targets)
+        for purpose in expected:
+            await pg.goto(f"{base}{path}?product={product}&purpose={purpose}")
+            selected = await pg.locator('[name="purpose"]:checked').evaluate_all("items => items.map(i => i.value)")
+            if selected != [purpose] or await pg.input_value("select") != product:
+                fail(prefix, product, purpose, "wrong preselection")
+            links = await pg.locator(".langs a").evaluate_all("links => links.map(a => a.search)")
+            if links != [f"?product={product}&purpose={purpose}"] * 3:
+                fail(prefix, product, purpose, "preset lost on language change")
+
+    await pg.goto(base + path + "?product=invalid&purpose=invalid#test")
+    if await pg.locator('.langs a[href*="?"]').count():
+        fail(path, "invalid parameters forwarded to language links")
+    if await pg.input_value("select") or await pg.locator('input[type="checkbox"]:checked').count():
+        fail(path, "unknown query values must be ignored")
+    if await pg.locator("form :required").count() != 5 or await pg.locator("form .req").count() != 6:
+        fail(path, "expected five required fields plus the purpose group")
+    if await pg.locator("form .opt").count() != 4 or await pg.locator('[name="purpose"]').count() != 5:
+        fail(path, "expected four optional fields and five purposes")
+    purposes = await pg.locator('[name="purpose"]').evaluate_all("boxes => boxes.map(b => b.value)")
+    if sorted(purposes) != ["datasheet", "evaluation", "other", "partner", "quote"]:
+        fail(path, "unexpected purpose choices")
+    await pg.evaluate("""() => {
+        window.attempts = [];
+        navigation.addEventListener('navigate', e => {
+            e.preventDefault();
+            attempts.push(e.destination.url);
+        });
+    }""")
+    button = pg.locator('form button[type="submit"]')
+    values = {"company": "A & B", "country": "TW", "name": "測試", "email": "qa+test@example.invalid",
+              "when": "TBD", "qty": "1", "phone": "+000", "message": "試験 & test\n#2 + 50%"}
+    for field, value in values.items():
+        await pg.locator(f'[name="{field}"]').fill(value)
+    for field, bad in (("company", "　 "), ("country", " "), ("name", " "), ("email", "bad")):
+        control = pg.locator(f'[name="{field}"]')
+        await control.fill(bad)
+        await button.click()
+        if await pg.evaluate("document.activeElement.name") != field:
+            fail(path, "invalid field not focused", field)
+        await control.fill(values[field])
+    await button.click()
+    if await pg.evaluate("document.activeElement.name") != "product":
+        fail(path, "missing product not flagged")
+    await pg.select_option("select", "motor")
+    await button.click()
+    if not await pg.is_visible("#purpose-err") or await pg.evaluate("document.activeElement.name") != "purpose":
+        fail(path, "missing purpose not flagged")
+    if await pg.evaluate("attempts.length"):
+        fail(path, "invalid form triggered navigation")
+    for key in ("quote", "partner"):
+        await pg.check(f'[name="purpose"][value="{key}"]')
+    if await pg.is_visible("#purpose-err"):
+        fail(path, "purpose error was not cleared")
+    await button.click()
+    attempts = await pg.evaluate("attempts")
+    if len(attempts) != 1:
+        fail(path, "expected one mail draft")
+        return
+    mail = urlsplit(attempts[0])
+    fields = parse_qs(mail.query)
+    product_name = T[lang]["products"]["motor"]["name"]
+    if (mail.scheme != "mailto" or mail.path != EMAIL or set(fields) != {"subject", "body"}
+            or fields.get("subject") != [copy["mail_subject"].format(product=product_name)]):
+        fail(path, "wrong email recipient, subject or parameters")
+    values["product"] = product_name
+    values["purpose"] = " / ".join(copy["purposes"][k] for k in ("quote", "partner"))
+    body = fields.get("body", [""])[0].replace("\r\n", "\n")
+    for key, value in values.items():
+        separator = ":\n" if key == "message" else ": "
+        if copy["f_" + key] + separator + value not in body:
+            fail(path, "missing or malformed mail field", key)
+    if not body.endswith(base + path):
+        fail(path, "unexpected source URL in draft")
 
 
 def browser_checks(pages):
@@ -90,15 +242,30 @@ def browser_checks(pages):
         async with async_playwright() as pw:
             exe = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None
             b = await pw.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else await pw.chromium.launch()
+            base = "http://127.0.0.1:8799"
             for w in WIDTHS:
                 pg = await b.new_page(viewport={"width": w, "height": 900})
+                pg.on("pageerror", lambda error: fail("browser error", error))
                 await pg.route("**/fonts.g*/**", lambda r: r.abort())
                 for p in pages:
                     u = "/" + p[: -len("index.html")]
-                    await pg.goto("http://127.0.0.1:8799" + u)
+                    await pg.goto(base + u)
                     sw = await pg.evaluate("document.documentElement.scrollWidth")
                     if sw > w:
                         fail(u, "horizontal overflow at", w, "scrollWidth", sw)
+                if w == 375:
+                    await pg.emulate_media(reduced_motion="reduce")
+                    for prefix in PREFIX.values():
+                        await pg.goto(base + "/" + prefix)
+                        await pg.locator(".mnav summary").click()
+                        await pg.locator('.mnav-panel a[href$="#products"]').click()
+                        if await pg.locator(".mnav[open]").count():
+                            fail(prefix, "menu covers anchor target")
+                        await pg.set_viewport_size({"width": 361, "height": 900})
+                        if await pg.evaluate("document.documentElement.scrollWidth") > 361:
+                            fail(prefix, "header overflows at 361px")
+                        await pg.set_viewport_size({"width": w, "height": 900})
+                        await check_inquiry(pg, base, prefix)
                 await pg.close()
             await b.close()
     asyncio.run(run())

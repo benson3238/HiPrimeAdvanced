@@ -1,37 +1,77 @@
-/* CHONEX cnxpwr.com — inquiry form (phase 1: composes an email; no data stored on the site). */
+/* CHONEX cnxpwr.com — compose an email locally, never submit form data to the site. */
 (function () {
-  var form = document.getElementById('inquiry');
-  if (!form) return;
-  var cfg = JSON.parse(form.getAttribute('data-cfg'));
-  var params = new URLSearchParams(location.search);
-  var allowedProducts = ['generator', 'microgrid', 'uav-power', 'motor', 'other'];
-  var allowedPurposes = ['quote', 'datasheet', 'evaluation', 'partner', 'other'];
-
-  var prod = params.get('product');
-  if (prod && allowedProducts.indexOf(prod) >= 0) form.product.value = prod;
-  var purp = params.get('purpose');
-  if (purp && allowedPurposes.indexOf(purp) >= 0) {
-    var box = form.querySelector('input[name="purpose"][value="' + purp + '"]');
-    if (box) box.checked = true;
+  var menu = document.querySelector('.mnav');
+  if (menu) {
+    document.addEventListener('click', function (event) {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('focusin', function (event) {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
   }
 
+  var form = document.getElementById('inquiry');
+  if (!form) return;
+  var cfg = JSON.parse(form.dataset.cfg);
+  var params = new URLSearchParams(location.search);
+  var product = form.elements.namedItem('product');
+  var boxes = Array.from(form.querySelectorAll('input[name="purpose"]'));
   var err = document.getElementById('purpose-err');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var checked = Array.prototype.slice.call(form.querySelectorAll('input[name="purpose"]:checked'));
-    err.hidden = checked.length > 0;
-    if (!form.checkValidity() || checked.length === 0) {
-      form.reportValidity();
-      if (checked.length === 0) err.focus && err.scrollIntoView({ block: 'center' });
+
+  // Accept only the options rendered by the generator. Never copy free text from the URL.
+  var prod = params.get('product');
+  var purpose = params.get('purpose');
+  if (prod && Array.from(product.options).some(function (o) { return o.value === prod; })) {
+    product.value = prod;
+  }
+  boxes.forEach(function (box) {
+    if (box.value === purpose) box.checked = true;
+    box.addEventListener('change', function () {
+      if (box.checked) {
+        err.hidden = true;
+        boxes[0].removeAttribute('aria-invalid');
+      }
+    });
+  });
+
+  // Keep only valid product/purpose presets when changing the inquiry language.
+  var preset = new URLSearchParams();
+  if (prod && product.value === prod) preset.set('product', prod);
+  if (boxes.some(function (box) { return box.value === purpose; })) preset.set('purpose', purpose);
+  if (preset.toString()) {
+    document.querySelectorAll('.langs a').forEach(function (link) {
+      link.search = preset.toString();
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    form.querySelectorAll('input[required]').forEach(function (input) {
+      input.value = input.value.trim();
+    });
+    if (!form.reportValidity()) return;
+
+    var checked = boxes.filter(function (box) { return box.checked; });
+    if (!checked.length) {
+      err.hidden = false;
+      boxes[0].setAttribute('aria-invalid', 'true');
+      boxes[0].focus();
+      err.closest('fieldset').scrollIntoView({ block: 'center' });
       return;
     }
     var L = cfg.labels;
-    var productText = form.product.options[form.product.selectedIndex].text;
+    var productText = product.options[product.selectedIndex].text;
     var purposes = checked.map(function (c) { return c.parentNode.textContent.trim(); }).join(' / ');
     var lines = [
       L.company + ': ' + form.company.value,
       L.country + ': ' + form.country.value,
-      L.name + ': ' + form.name.value,
+      L.name + ': ' + form.elements.namedItem('name').value,
       L.email + ': ' + form.email.value,
       L.product + ': ' + productText,
       L.purpose + ': ' + purposes,
@@ -42,9 +82,13 @@
       L.message + ':',
       form.message.value,
       '',
-      '— ' + location.href.split('?')[0]
+      '— ' + location.origin + location.pathname
     ];
     var subject = cfg.subject.replace('{product}', productText);
-    location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    var body = lines.join('\n').replace(/\r?\n/g, '\r\n');
+    location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
+  // Keep native validation available via reportValidity after trimming whitespace.
+  form.noValidate = true;
+  form.querySelector('button[type="submit"]').disabled = false;
 })();
