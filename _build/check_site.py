@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cnxpwr.com V2.3 驗收檢查（開發方自我檢查與 Claude 驗收共用）。
+"""cnxpwr.com V2.4 驗收檢查（開發方自我檢查與 Claude 驗收共用）。
 用法（專案根目錄）：
   python3 _build/build.py          # 先重建
   python3 _build/check_site.py     # 靜態檢查
@@ -10,7 +10,7 @@ import glob, json, os, re, sys, subprocess, xml.dom.minidom
 from html import unescape
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from content import EMAIL, T
+from content import EMAIL, T, PURPOSES
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
@@ -28,34 +28,48 @@ def fail(*a):
 
 ORIGIN = "https://cnxpwr.com"
 PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
-HOME_H1 = {
-    "zh-TW": "氫燃料電池發電系統與無人機動力解決方案",
-    "en": "Hydrogen Fuel Cell Power Systems & UAV Power Solutions",
-    "ja": "水素燃料電池発電システム・ドローン用動力ソリューション",
-}
-PRODUCT_PATHS = ("generator/", "microgrid/", "uav-power/", "motor/")
-PATHS = ("", *PRODUCT_PATHS, "about/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "tests", "applications", "news", "company", "contact"]
+HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
+PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
+PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
+ANCHORS = ["brand-concept", "products", "applications", "company", "news", "contact"]
 
 
 def check_generator_power(path, source, lang, slug):
-    # B03, 2026-12-14: independently verify the two approved values in both locations.
+    # B03, 2026-12-14: check H-3 ratings, simultaneous AC outputs, approximate weight and run time.
     if slug not in ("", "generator/"):
         return
     generator = T[lang.split("-")[0]]["pages"]["generator"]
     labels = [label for label, _ in generator["power"]]
+    expected = list(zip(labels, ("2.6 kW", "3.0 kW")))
+    model, voltage, frequency = "H-3", "110 V / 220 V", "60 Hz"
+    mode, weight, card_wording, depleted = {
+        "zh-TW": ("可同時輸出", "約 40 kg", "可同時輸出", "氫氣耗盡"),
+        "en": ("Simultaneous", "Approx. 40 kg", "simultaneous", "hydrogen supply is depleted"),
+        "ja": ("対応", "約 40 kg", "同時に出力", "水素がなくなるまで"),
+    }[lang]
     if not slug:
         card = re.search(r'<a class="card" href="/' + PREFIX[lang] + r'generator/">(.*?)</a>', source, re.S)
         block = card[1] if card else ""
         pairs = re.findall(r"<dt>([^<]+)</dt><dd>([^<]+)</dd>", block)
+        expected.append((generator["weight"][0], weight))
+        if not all(value in block for value in (model, voltage, frequency, card_wording)):
+            fail(path, "missing generator model or simultaneous AC output on card")
     else:
         spec = re.search(r'<section class="block spec">(.*?)</section>', source, re.S)
         block = spec[1] if spec else ""
         pairs = re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', block)
+        ac = generator["ac"]
+        expected = [(generator["model"][0], model), (T[lang.split("-")[0]]["method"],T[lang.split("-")[0]]["pem"]), *expected,
+                    (ac[0][0], voltage), (ac[1][0], mode), (ac[2][0], frequency),
+                    (generator["weight"][0], weight)]
+        runtime = generator.get("runtime", "")
+        if (runtime not in unescape(block) or "2.6 kW" not in runtime
+                or "3.0 kW" in runtime or depleted not in runtime):
+            fail(path, "run time must refer to rated continuous output only")
         if not generator.get("spec_pending") or generator["spec_pending"] not in unescape(block):
             fail(path, "missing generator duration and test conditions notice")
-    if len(labels) != 2 or pairs != list(zip(labels, ("2.6 kW", "3.0 kW"))):
-        fail(path, "incorrect rated continuous or maximum output", pairs)
+    if len(labels) != 2 or pairs != expected:
+        fail(path, "incorrect generator specifications or order", pairs)
 
 
 def check_localization(path, source):
@@ -78,10 +92,27 @@ def check_localization(path, source):
             fail(path, "frozen homepage H1 changed")
         if re.findall(r'<section id="([^"]+)"', source) != ANCHORS:
             fail(path, "homepage anchors or section order changed")
-        if source.count('<a class="card"') != 4:
-            fail(path, "expected four product cards")
+        if source.count('<a class="card"') != 6:
+            fail(path, "expected six product cards")
+        if re.findall(r'<a class="card" href="/'+PREFIX[lang]+'([^"]+)"',source) != list(PRODUCT_PATHS):
+            fail(path, "incorrect product order")
+        if source.count('class="app"') != 8 or source.count('class="scene ') != 3:
+            fail(path, "home gallery or application count")
+        if 'id="tests"' not in source: fail(path,"legacy fragment missing")
+    if slug in ("","news/") and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
+        fail(path, "event chronology")
+    if slug == "contact/":
+        if re.findall(r'<option value="([^"]+)">',source)!=[p[:-1] for p in PRODUCT_PATHS]+["other"]:
+            fail(path,"contact product order")
+        if re.findall(r'name="purpose" value="([^"]+)"',source) != PURPOSES:
+            fail(path,"purpose mismatch")
+    if slug=="uav-power/" and not all(x in source for x in ("x8.webp","uav-fuelcell-detail","hydrogen-powertrain-testbench","uav-cutaway-detail","uav-control-room","uav-field-maintenance","fixed-wing-uav-flight","fixed-wing-uav-hydrogen-cutaway")):
+        fail(path,"HPU image set incomplete")
+    if slug=="generator/" and (re.search(r'\b(?:20|80)\s*kW',source) or 'H-20' not in source or 'H-80' not in source):
+        fail(path,"generator model or unverified power")
+    if slug=="charging/" and re.search(r'\d\s*kW',source): fail(path,"unverified charging rating")
     if slug in PRODUCT_PATHS:
-        key = "h2_note" if slug in PRODUCT_PATHS[:2] else "export_note"
+        key = "h2_note" if slug in PRODUCT_PATHS[:4] else "export_note"
         notice = T[lang.split("-")[0]][key]
         if not notice or notice not in unescape(source):
             fail(path, "missing supply notice")
@@ -97,9 +128,9 @@ def check_localization(path, source):
 
 
 def static_checks():
-    pages = sorted(p for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
-    if len(pages) != 24:
-        fail("page count", len(pages), "expected 24")
+    pages = sorted(Path(p).as_posix() for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
+    if len(pages) != 36:
+        fail("page count", len(pages), "expected 36")
     titles, descs = {}, {}
     for p in pages:
         s = open(p, encoding="utf-8").read()
@@ -141,14 +172,14 @@ def static_checks():
     locations = sorted(node.firstChild.data for node in sitemap.getElementsByTagName("loc"))
     if locations != sorted(ORIGIN + "/" + prefix + slug for prefix in PREFIX.values() for slug in PATHS):
         fail("sitemap URL set differs from approved pages")
-    if open("sitemap.xml", encoding="utf-8").read().count("<loc>") != 24:
-        fail("sitemap url count != 24")
+    if open("sitemap.xml", encoding="utf-8").read().count("<loc>") != 36:
+        fail("sitemap url count != 36")
     if "Sitemap: https://cnxpwr.com/sitemap.xml" not in open("robots.txt").read():
         fail("robots.txt missing sitemap")
     if not os.path.exists("404.html") or "noindex" not in open("404.html", encoding="utf-8").read():
         fail("404.html missing or indexable")
     # All generated files must match a fresh build, including error and crawler pages.
-    outputs = pages + ["404.html", "sitemap.xml", "robots.txt"]
+    outputs = pages + ["404.html","sitemap.xml","robots.txt",*[str(p) for p in Path("assets").glob("inquiry-*")]]
     # Match asset paths without treating a MIME type (e.g. image/png) as a path.
     legacy = re.compile(r"""/image/|(?:href=|src=|srcset=|content=|url\()\s*['"]?image/""", re.I)
     for file in outputs + ["assets/site.css", "assets/site.js"]:
@@ -172,7 +203,7 @@ async def check_inquiry(pg, base, prefix):
         await pg.goto(base + "/" + prefix + slug)
         targets = await pg.locator('main a[href*="?product="]').evaluate_all(
             "links => links.map(a => a.getAttribute('href'))")
-        expected = ["evaluation"] if product == "microgrid" else ["quote", "datasheet"]
+        expected = {"microgrid":["evaluation"], "rental":["rental"]}.get(product,["quote", "datasheet"])
         if sorted(set(targets)) != sorted(f"{path}?product={product}&purpose={k}" for k in expected):
             fail(prefix, product, "wrong inquiry link", targets)
         for purpose in expected:
@@ -191,10 +222,10 @@ async def check_inquiry(pg, base, prefix):
         fail(path, "unknown query values must be ignored")
     if await pg.locator("form :required").count() != 5 or await pg.locator("form .req").count() != 6:
         fail(path, "expected five required fields plus the purpose group")
-    if await pg.locator("form .opt").count() != 4 or await pg.locator('[name="purpose"]').count() != 5:
-        fail(path, "expected four optional fields and five purposes")
+    if await pg.locator("form .opt").count() != 4 or await pg.locator('[name="purpose"]').count() != 7:
+        fail(path, "expected four optional fields and seven purposes")
     purposes = await pg.locator('[name="purpose"]').evaluate_all("boxes => boxes.map(b => b.value)")
-    if sorted(purposes) != ["datasheet", "evaluation", "other", "partner", "quote"]:
+    if sorted(purposes) != sorted(PURPOSES):
         fail(path, "unexpected purpose choices")
     await pg.evaluate("""() => {
         window.attempts = [];

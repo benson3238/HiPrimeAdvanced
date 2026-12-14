@@ -1,10 +1,4 @@
-# -*- coding: utf-8 -*-
-"""CHONEX cnxpwr.com 三語內容（V2.3 核准規格）。
-首頁 h1b 的各片段之間允許換行，合併文字須與核准稿一致。
-規則：只放已確認資料；未確認規格不寫數字；不使用排名、零碳、專利、UPS 等未證實宣稱。
-修改內容只改這個檔案，再執行 build.py。
-"""
-
+"""CHONEX V2.4. Shared, approved multilingual content and B09 contact copy."""
 EMAIL = "benson@worldwidetw.com"   # B09：Benson 指定暫用信箱
 LINE_URL = "https://line.me/ti/p/eM1nKwsBaR"
 MEDIA_URL = "https://www.ctee.com.tw/news/20260312701411-431202"
@@ -12,495 +6,455 @@ HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
 
-# B03：Benson 於 2026-12-14 確認。系列名稱保留「3 kW」，最大輸出持續時間尚待確認。
+# B03：Benson 於 2026-12-14 確認。最大輸出持續時間尚待確認。
+GENERATOR_MODEL = "H-3"
 GENERATOR_CONTINUOUS = "2.6 kW"
 GENERATOR_MAXIMUM = "3.0 kW"
+# B03 第二、三批：Benson 於 2026-12-14 確認雙電壓可同時輸出。本體重量為約值。
+GENERATOR_AC_VOLTAGE = "110 V / 220 V"
+GENERATOR_FREQUENCY = "60 Hz"
+GENERATOR_APPROX_WEIGHT = "40 kg"
 
-PAGES = ["home", "generator", "microgrid", "uav-power", "motor", "about", "contact", "privacy"]
-SLUG = {"home": "", "generator": "generator/", "microgrid": "microgrid/", "uav-power": "uav-power/",
-        "motor": "motor/", "about": "about/", "contact": "contact/", "privacy": "privacy/"}
+PRODUCTS = ["generator","microgrid","rental","charging","motor","uav-power"]
+PAGES = ["home","about",*PRODUCTS,"applications","news","contact","privacy"]
+SLUG = {k: k + "/" if k != "home" else "" for k in PAGES}
 
-LANGS = {
- "zh": {"prefix": "", "html": "zh-TW", "hreflang": "zh-TW", "label": "繁中", "og": "zh_TW"},
- "en": {"prefix": "en/", "html": "en", "hreflang": "en", "label": "EN", "og": "en_US"},
- "ja": {"prefix": "jp/", "html": "ja", "hreflang": "ja", "label": "日本語", "og": "ja_JP"},
-}
-
-BUS = {"zh": "電力匯流", "en": "Power bus", "ja": "電力バス"}
-EMS_NOTE = {"zh": "EMS 監控並調度燃料電池與儲能", "en": "The EMS monitors and controls fuel cells and battery storage.",
-            "ja": "EMSが燃料電池と蓄電池を監視・制御"}
-BREADCRUMB = {"zh": "頁面導覽", "en": "Breadcrumb", "ja": "パンくずリスト"}
-NOT_FOUND = {
- "zh": ("找不到這個頁面", "回到首頁"),
- "en": ("Page not found", "Back to home"),
- "ja": ("ページが見つかりません", "ホームへ戻る"),
-}
+LANGS = {'zh': {'prefix': '', 'html': 'zh-TW', 'hreflang': 'zh-TW', 'label': '繁中', 'og': 'zh_TW'},
+ 'en': {'prefix': 'en/', 'html': 'en', 'hreflang': 'en', 'label': 'EN', 'og': 'en_US'},
+ 'ja': {'prefix': 'jp/', 'html': 'ja', 'hreflang': 'ja', 'label': '日本語', 'og': 'ja_JP'}}
+BREADCRUMB = {'zh': '頁面導覽', 'en': 'Breadcrumb', 'ja': 'パンくずリスト'}
+NOT_FOUND = {'zh': ('找不到這個頁面', '回到首頁'), 'en': ('Page not found', 'Back to home'), 'ja': ('ページが見つかりません', 'ホームへ戻る')}
 
 T = {}
+T["zh"] = {'brand_sub': '崇瀚動能',
+ 'company': '崇瀚動能科技股份有限公司',
+ 'location': '台灣台南',
+ 'skip': '跳至主要內容',
+ 'menu': '選單',
+ 'cta': '技術詢價',
+ 'lang_aria': '語言',
+ 'learn': '查看產品頁',
+ 'back_products': '所有產品',
+ 'home_crumb': '首頁',
+ 'products_crumb': '產品',
+ 'spec_pending': '正式規格確認中，可透過技術詢價索取最新資料。',
+ 'ask_product': '詢問此產品',
+ 'foot_products': '產品',
+ 'foot_company': '公司',
+ 'privacy': '隱私權政策',
+ 'line': 'LINE 官方帳號',
+ 'rights': '保留所有權利。',
+ 'export_note': '本產品主要面向民用及工業應用。跨境供應須依適用的出口管制及相關法規進行審查。',
+ 'h2_note': '海外供應的氫氣儲存設備、供氣介面及交付範圍，將依目的地法規、客戶現場條件及產品相容性進行個別評估。',
+ 'pages': {'contact': {'title': '技術詢價｜崇瀚動能 CHONEX',
+                       'desc': '向崇瀚動能詢問氫燃料電池發電機、氫能微電網、無人機氫燃料電池動力模組與無人機馬達，支援中文、英文、日文。',
+                       'lead': '請填寫以下資料，並在您的郵件程式中寄出詢價信。我們將儘速與您聯繫。',
+                       'f_company': '公司名稱',
+                       'f_country': '國家／地區',
+                       'f_name': '聯絡人',
+                       'f_email': 'Email',
+                       'f_product': '有興趣的產品',
+                       'f_purpose': '聯絡目的（至少一項）',
+                       'f_message': '需求說明（功率、用途、時程等）',
+                       'f_when': '預計採購時間',
+                       'f_qty': '預計需求數量',
+                       'f_phone': '電話',
+                       'required': '必填',
+                       'optional': '選填',
+                       'choose': '請選擇',
+                       'product_other': '其他／尚未確定',
+                       'purposes': {'quote': '產品詢價',
+                                    'datasheet': '索取技術規格書',
+                                    'evaluation': '系統與專案評估',
+                                    'partner': '代理及商業合作',
+                                    'other': '其他需求'},
+                       'submit': '開啟郵件程式',
+                       'how': '按下按鈕後，請在郵件程式中確認內容並按「傳送」。若郵件程式未開啟，請直接寄信至 {email}。',
+                       'err_purpose': '請至少選擇一項聯絡目的。',
+                       'consent': '寄出詢價信即表示您已閱讀我們的{policy}。',
+                       'side_h': '其他聯絡方式',
+                       'side_email': 'Email',
+                       'side_line': 'LINE（中文）',
+                       'side_tz': '時區',
+                       'side_tz_v': 'UTC+8（台灣）',
+                       'side_lang': '支援語言',
+                       'side_lang_v': '中文・English・日本語',
+                       'mail_subject': '【技術詢價】{product}'},
+           'privacy': {'title': '隱私權政策｜崇瀚動能 CHONEX',
+                       'desc': '崇瀚動能科技股份有限公司隱私權政策：說明本網站蒐集與使用個人資料的方式。',
+                       'updated': '最後更新：2026-12-14',
+                       'sections': [('蒐集的資料',
+                                     '當您透過 Email、LINE 或本網站的詢價頁與我們聯繫時，我們會取得您主動提供的資料，例如公司名稱、國家、聯絡人、Email、電話與需求內容。'),
+                                    ('使用目的', '這些資料僅用於回覆您的詢問、提供產品與技術資訊、報價及後續業務聯繫。'),
+                                    ('線上詢價',
+                                     '若您選擇線上送出，我們會透過 Cloudflare Turnstile 驗證瀏覽器及網路資訊，防止濫用。驗證通過後，崇瀚動能使用 Google '
+                                     '服務保存詢價內容及編號，供負責人員處理、回覆與追蹤。您也可以使用電子郵件聯繫我們。'),
+                                    ('網站統計', '本網站使用 Cloudflare 提供的網站流量統計，用於了解整體瀏覽情形，不用於辨識個人。'),
+                                    ('保存與保護',
+                                     '詢價資料自案件結案日起保留兩年，期滿後由管理人審查並刪除。交易紀錄及依法須留存的資料另行管理。只有負責人員可以存取您的資料，我們不會出售個人資料。'),
+                                    ('您的權利',
+                                     '依中華民國個人資料保護法，您可以要求查詢、閱覽、更正、停止使用或刪除您的個人資料，請來信 benson@worldwidetw.com。'),
+                                    ('政策更新', '本政策如有修改，將於本頁公布更新日期。')]},
+           'generator': {'model': ('型號', 'H-3'),
+                         'power': [('額定連續輸出功率', GENERATOR_CONTINUOUS), ('最大輸出功率', GENERATOR_MAXIMUM)],
+                         'ac': [('交流輸出電壓', GENERATOR_AC_VOLTAGE), ('雙電壓輸出', '可同時輸出'), ('輸出頻率', GENERATOR_FREQUENCY)],
+                         'weight': ('本體重量', '約 40 kg'),
+                         'runtime': '符合運轉條件下，以額定連續輸出功率 2.6 kW 運轉時，可持續供電至氫氣耗盡。',
+                         'spec_pending': '外觀尺寸、最大輸出持續時間及實測運轉時數與條件仍在確認中。歡迎索取最新技術資料。'}},
+ 'ac_short': 'H-3 採用 PEM 氫燃料電池，可同時輸出 110 V / 220 V 交流電，頻率為 60 Hz。',
+ 'events': [('2026-05-13',
+             '日本 REALIZE 株式會社社長來訪',
+             '日本 REALIZE 株式會社社長率團來訪，現場展示氫能發電機、氫能無人機與無人機馬達，並就氫能技術與市場進行交流。',
+             None),
+            ('2026-03-12',
+             '氫能多軸無人機完成實機試飛',
+             '團隊自主開發整合的氫能多軸無人機完成實機試飛，相關成果獲工商時報報導。',
+             ('閱讀工商時報報導', 'https://www.ctee.com.tw/news/20260312701411-431202')),
+            ('2026-02-18', '無人機馬達於日本京都展會展示', '無人機馬達系列於日本京都展會進行實機運轉展示，與國際買家交流。', None)]}
 
-# ---------------------------------------------------------------- 繁體中文
-T["zh"] = {
- "brand_sub": "崇瀚動能",
- "company": "崇瀚動能科技股份有限公司",
- "location": "台灣台南",
- "skip": "跳至主要內容",
- "menu": "選單",
- "nav": [("產品", "#products"), ("測試紀錄", "#tests"), ("應用", "#applications"), ("公司概要", "about/"), ("新聞", "#news")],
- "cta": "技術詢價",
- "lang_aria": "語言",
- "illustration": "系統示意",
- "status": "供應狀態",
- "learn": "查看產品頁",
- "back_products": "所有產品",
- "home_crumb": "首頁",
- "products_crumb": "產品",
- "spec_pending_title": "規格",
- "spec_pending": "正式規格確認中，可透過技術詢價索取最新資料。",
- "ask_product": "詢問此產品",
- "foot_products": "產品",
- "foot_company": "公司",
- "privacy": "隱私權政策",
- "line": "LINE 官方帳號",
- "rights": "保留所有權利。",
- "contact_line": "Email",
- "export_note": "本產品主要面向民用及工業應用。跨境供應須依適用的出口管制及相關法規進行審查。",
- "h2_note": "海外供應的氫氣儲存設備、供氣介面及交付範圍，將依目的地法規、客戶現場條件及產品相容性進行個別評估。",
- "products": {
-   "generator": {"name": "3 kW 系列可攜式氫燃料電池發電機", "short": "採用 PEM 氫燃料電池，適合需要快速部署的移動式供電與備援用電。", "status": "接受技術諮詢"},
-   "microgrid": {"name": "氫燃料電池微電網與客製能源整合", "short": "依現場用電、氫源與空間條件，整合燃料電池、儲能與能源管理系統。", "status": "客製整合方案｜接受專案評估"},
-   "uav-power": {"name": "無人機氫燃料電池動力模組（HPU）", "short": "為多軸無人機等載具開發的燃料電池動力模組，目標是延長飛行時間。", "status": "接受技術諮詢"},
-   "motor": {"name": "無人機馬達系列", "short": "為無人載具開發的無刷馬達，共五款型號，分別為 2810、2812、3115、4006、5008。", "status": "接受技術諮詢"},
- },
- "pages": {
-  "home": {
-   "title": "氫燃料電池發電系統與無人機動力解決方案｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能（CHONEX）位於台灣台南，開發 PEM 氫燃料電池發電機、氫能微電網整合方案、無人機氫燃料電池動力模組（HPU）與無人機馬達，歡迎技術詢價。",
-   "h1a": "氫燃料電池", "h1b": ["發電系統與", "無人機動力解決方案"],
-   "tagline": "以電池能量為核心，滿電驅動氫能新未來。",
-   "intro": "崇瀚動能整合 PEM 氫燃料電池系統，開發可攜式發電機、客製化微電網、無人機氫燃料電池動力模組（HPU）與無人機馬達。各產品頁列有供應狀態。",
-   "btn1": "查看產品", "btn2": "技術詢價",
-   "facts": [("所在地", "台灣台南"), ("核心技術", "PEM 燃料電池系統整合"), ("產品線", "發電機・微電網・無人機動力・馬達"), ("服務語言", "中文・English・日本語")],
-   "products_h": "產品線",
-   "products_p": "規格以工程核准後公開的資料為準；尚未公開的項目，可透過技術詢價索取。",
-   "tests_h": "測試與驗證紀錄",
-   "tests_p": "以下為公司自主測試與對外展示紀錄；完成第三方驗證的項目將另行標示。",
-   "tests_cols": ["公開日期", "項目", "類型"],
-   "tests": [("2026-05-13", "日本 REALIZE 株式會社社長來訪，現場展示發電機、氫能無人機與無人機馬達", "參訪・技術交流"),
-             ("2026-03-12", "氫能多軸無人機實機試飛", "自主測試"),
-             ("2026-02-18", "無人機馬達於日本京都展會實機運轉展示", "展會")],
-   "apps_h": "應用情境",
-   "apps_label": "應用情境",
-   "apps": [("工業備援電力", "停電時為關鍵設備供電，可與儲能系統搭配規劃。"),
-            ("移動式供電", "工地、活動與戶外作業等不便接市電的場合。"),
-            ("化工廠副產氫利用", "依廠區的氫氣來源與用電需求，評估利用副產氫發電的可行性。"),
-            ("無人機巡檢", "管線、電力設施與山區等民用巡檢任務。")],
-   "news_h": "新聞與國際交流",
-   "news": [("2026-05-13", "日本 REALIZE 株式會社社長來訪", "日本 REALIZE 株式會社社長率團來訪，現場展示氫能發電機、氫能無人機與無人機馬達，並就氫能技術與市場進行交流。", None),
-            ("2026-03-12", "氫能多軸無人機完成實機試飛", "團隊自主開發整合的氫能多軸無人機完成實機試飛，相關成果獲工商時報報導。", ("閱讀工商時報報導", MEDIA_URL)),
-            ("2026-02-18", "無人機馬達於日本京都展會展示", "無人機馬達系列於日本京都展會進行實機運轉展示，與國際買家交流。", None)],
-   "company_h": "公司概要",
-   "company_p": "崇瀚動能科技股份有限公司位於台灣台南，專責氫能發電與動力產品；精密加工與零組件製造由關係企業上元先進負責。",
-   "company_more": "查看公司概要",
-   "contact_h": "技術詢價",
-   "contact_p": "請告訴我們您需要的產品、用途與預計採購時間，我們將儘速與您聯繫。",
-   "contact_btn": "前往技術詢價",
-  },
-  "generator": {
-   "title": "3 kW 系列可攜式氫燃料電池發電機｜崇瀚動能 CHONEX",
-   "desc": f"崇瀚動能 3 kW 系列可攜式氫燃料電池發電機，額定連續輸出功率 {GENERATOR_CONTINUOUS}，最大輸出功率 {GENERATOR_MAXIMUM}，適用於移動式供電與備援電力。",
-   "power": [("額定連續輸出功率", GENERATOR_CONTINUOUS), ("最大輸出功率", GENERATOR_MAXIMUM)],
-   "spec_pending": "最大輸出可持續的時間、運轉時間及測試條件仍在確認中。可透過技術詢價索取最新資料。",
-   "lead": "以 PEM 燃料電池將氫氣轉換為電力。使用端不燃燒燃料、無直接 CO₂ 排放，主要生成物為水與熱；整體碳排放取決於氫氣來源。適合工地、活動、戶外作業與備援電力等需要快速部署的場合。",
-   "diagram": ["氫氣瓶", "減壓供氣", "PEM 燃料電池", "電力轉換", "用電設備"],
-   "sections": [("適用情境", ["工地與戶外作業的移動式供電", "活動與臨時場地用電", "關鍵設備的備援電力"]),
-                ("可諮詢項目", ["輸出規格與連接方式", "運轉時間與氫氣用量估算", "現場氫氣供應方式"])],
-  },
-  "microgrid": {
-   "title": "氫燃料電池微電網與客製能源整合方案｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能依現場用電、氫源與空間條件，規劃整合燃料電池、電池儲能（BESS）與能源管理系統（EMS）的客製氫能微電網，歡迎申請技術評估。",
-   "lead": "我們依現場用電需求、氫氣來源與設置空間，評估如何整合燃料電池、電池儲能系統（BESS）與能源管理系統（EMS），並依專案需求規劃系統容量。",
-   "diagram": ["氫氣來源", "燃料電池發電單元", "能源管理 EMS", "電池儲能 BESS", "用電負載"],
-   "sections": [("系統構成", ["燃料電池發電單元", "電池儲能系統（BESS）", "能源管理系統（EMS）", "供氫與儲氫整合"]),
-                ("供氫與儲氫整合", ["依現場氫源條件規劃供氣、儲存與安全管理", "包含化工廠副產氫利用的可行性評估"]),
-                ("需求評估項目", ["用電容量與負載變化", "預計運轉時間", "設置空間與現場條件", "氫氣來源與純度", "離網或併網需求"]),
-                ("專案流程", ["技術評估", "方案設計", "報價", "交付"]),
-                ("合規說明", ["依設置地區、設備與使用情境評估適用法規"])],
-   "cta": "申請技術評估",
-  },
-  "uav-power": {
-   "title": "無人機氫燃料電池動力模組 HPU｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能無人機氫燃料電池動力模組（HPU），為多軸無人機等無人載具開發，2026 年完成氫能多軸無人機實機試飛。正式規格確認中，歡迎技術詢價。",
-   "lead": "為多軸無人機等無人載具開發的氫燃料電池動力模組，由燃料電池電堆、高壓儲氫瓶與減壓供氣模組組成，目標是延長飛行時間並縮短補能時間。",
-   "diagram": ["高壓儲氫瓶", "減壓供氣", "燃料電池電堆", "電力輸出", "推進馬達"],
-   "sections": [("開發紀錄", ["2026-03：氫能多軸無人機完成實機試飛（自主測試）"]),
-                ("適用載具", ["多軸無人機", "其他無人載具，依需求評估"])],
-  },
-  "motor": {
-   "title": "無人機馬達系列 2810・2812・3115・4006・5008｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能無人機馬達系列，五款型號 2810、2812、3115、4006、5008，為無人載具開發的無刷馬達。各型號規格確認後公開，歡迎技術詢價。",
-   "lead": "為無人載具開發的無刷馬達系列，以戶外環境使用為設計方向。各型號的尺寸、KV 值、推力與效率資料確認後公開，可透過技術詢價索取。",
-   "models_h": "型號",
-   "sections": [("展示紀錄", ["2026-02：於日本京都展會實機運轉展示"]),
-                ("可諮詢項目", ["型號尺寸與安裝方式", "KV 值、推力與效率", "適用機型與螺旋槳搭配"])],
-  },
-  "about": {
-   "title": "公司概要｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能科技股份有限公司位於台灣台南，開發氫燃料電池發電系統與無人機動力產品；精密加工由關係企業上元先進負責。",
-   "rows": [("公司名稱", "崇瀚動能科技股份有限公司（CHONEX）"), ("所在地", "台灣台南"),
-            ("業務範圍", "PEM 氫燃料電池發電機、氫能微電網整合、無人機氫燃料電池動力模組、無人機馬達"),
-            ("關係企業", "上元先進（CNC 精密加工、鈑金、焊接、波紋管、設備半成品代組裝）"),
-            ("聯絡", EMAIL)],
-   "brand_h": "品牌識別",
-   "brand": [("O｜電池能量核心", "上層綠色代表滿電，下層紅色代表穩固的基座，象徵穩定、安全、可靠的能源。"),
-             ("X｜能量輸出", "代表能量的轉換與輸出，把氫能轉化為驅動設備與載具的動力。")],
-   "brand_motto": "Power • People • Progress",
-   "intl_h": "國際交流",
-   "intl": ["2026-05：日本 REALIZE 株式會社社長來訪（參訪・技術交流）", "2026-02：日本京都展會實機展示"],
-   "group_h": "企業分工",
-   "group": "崇瀚動能專責氫能與動力產品；CNC 精密加工、鈑金、焊接、波紋管與設備半成品代組裝由關係企業上元先進負責。",
-   "group_link": "前往上元先進網站",
-  },
-  "contact": {
-   "title": "技術詢價｜崇瀚動能 CHONEX",
-   "desc": "向崇瀚動能詢問氫燃料電池發電機、氫能微電網、無人機氫燃料電池動力模組與無人機馬達，支援中文、英文、日文。",
-   "lead": "請填寫以下資料，並在您的郵件程式中寄出詢價信。我們將儘速與您聯繫。",
-   "f_company": "公司名稱", "f_country": "國家／地區", "f_name": "聯絡人", "f_email": "Email",
-   "f_product": "有興趣的產品", "f_purpose": "聯絡目的（至少一項）", "f_message": "需求說明（功率、用途、時程等）",
-   "f_when": "預計採購時間", "f_qty": "預計需求數量", "f_phone": "電話",
-   "required": "必填", "optional": "選填", "choose": "請選擇",
-   "product_other": "其他／尚未確定",
-   "purposes": {"quote": "產品詢價", "datasheet": "索取技術規格書", "evaluation": "系統與專案評估", "partner": "代理及商業合作", "other": "其他需求"},
-   "submit": "開啟郵件程式",
-   "how": "按下按鈕後，請在郵件程式中確認內容並按「傳送」。若郵件程式未開啟，請直接寄信至 {email}。",
-   "err_purpose": "請至少選擇一項聯絡目的。",
-   "consent": "寄出詢價信即表示您已閱讀我們的{policy}。",
-   "side_h": "其他聯絡方式",
-   "side_email": "Email", "side_line": "LINE（中文）", "side_tz": "時區", "side_tz_v": "UTC+8（台灣）", "side_lang": "支援語言", "side_lang_v": "中文・English・日本語",
-   "mail_subject": "【技術詢價】{product}",
-  },
-  "privacy": {
-   "title": "隱私權政策｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能科技股份有限公司隱私權政策：說明本網站蒐集與使用個人資料的方式。",
-   "updated": "最後更新：" + UPDATED,
-   "sections": [
-     ("蒐集的資料", "當您透過 Email、LINE 或本網站的詢價頁與我們聯繫時，我們會取得您主動提供的資料，例如公司名稱、國家、聯絡人、Email、電話與需求內容。"),
-     ("使用目的", "這些資料僅用於回覆您的詢問、提供產品與技術資訊、報價及後續業務聯繫。"),
-     ("網站統計", "本網站使用 Cloudflare 提供的網站流量統計，用於了解整體瀏覽情形，不用於辨識個人。"),
-     ("保存與保護", "我們僅在達成上述目的所需期間內保存資料，並限制只有負責人員可以存取。我們不會出售您的個人資料。"),
-     ("您的權利", "依中華民國個人資料保護法，您可以要求查詢、閱覽、更正、停止使用或刪除您的個人資料，請來信 " + EMAIL + "。"),
-     ("政策更新", "本政策如有修改，將於本頁公布更新日期。")],
-  },
- },
+T["en"] = {'brand_sub': '崇瀚動能',
+ 'company': 'CHONEX (崇瀚動能科技股份有限公司)',
+ 'location': 'Tainan, Taiwan',
+ 'skip': 'Skip to main content',
+ 'menu': 'Menu',
+ 'cta': 'Technical Inquiry',
+ 'lang_aria': 'Language',
+ 'learn': 'View product',
+ 'back_products': 'All products',
+ 'home_crumb': 'Home',
+ 'products_crumb': 'Products',
+ 'spec_pending': 'Specifications are under review. Please contact us for the latest technical information.',
+ 'ask_product': 'Ask about this product',
+ 'foot_products': 'Products',
+ 'foot_company': 'Company',
+ 'privacy': 'Privacy Policy',
+ 'line': 'LINE (Chinese)',
+ 'rights': 'All rights reserved.',
+ 'export_note': 'Designed for civilian and industrial applications. International supply is subject to applicable '
+                'export control and regulatory requirements.',
+ 'h2_note': 'Hydrogen storage equipment, gas supply interfaces and the scope of international delivery are '
+            'evaluated according to local regulations, site conditions and product compatibility.',
+ 'pages': {'contact': {'title': 'Technical Inquiry | CHONEX',
+                       'desc': 'Contact CHONEX about hydrogen fuel cell generators, hydrogen microgrids, UAV fuel '
+                               'cell power modules and UAV motors. We respond in Chinese, English and Japanese.',
+                       'lead': 'Complete the form and send the inquiry from your email app. We will contact you '
+                               'as soon as possible.',
+                       'f_company': 'Company',
+                       'f_country': 'Country / Region',
+                       'f_name': 'Contact person',
+                       'f_email': 'Email',
+                       'f_product': 'Product of interest',
+                       'f_purpose': 'Purpose (select at least one)',
+                       'f_message': 'Requirements (power, application, timeline, etc.)',
+                       'f_when': 'Planned purchase date',
+                       'f_qty': 'Expected quantity',
+                       'f_phone': 'Phone',
+                       'required': 'Required',
+                       'optional': 'Optional',
+                       'choose': 'Please select',
+                       'product_other': 'Other / not decided',
+                       'purposes': {'quote': 'Request a Quotation',
+                                    'datasheet': 'Request a Technical Datasheet',
+                                    'evaluation': 'Request a System Evaluation',
+                                    'partner': 'Distribution & Business Partnership',
+                                    'other': 'Other Inquiry'},
+                       'submit': 'Open email app',
+                       'how': 'Review the draft in your email app and select Send. If the app does not open, '
+                              'email us directly at {email}.',
+                       'err_purpose': 'Please select at least one purpose.',
+                       'consent': 'By sending your inquiry, you confirm that you have read our {policy}.',
+                       'side_h': 'Other ways to reach us',
+                       'side_email': 'Email',
+                       'side_line': 'LINE (Chinese)',
+                       'side_tz': 'Time zone',
+                       'side_tz_v': 'UTC+8 (Taiwan)',
+                       'side_lang': 'Languages',
+                       'side_lang_v': '中文 · English · 日本語',
+                       'mail_subject': '[Technical Inquiry] {product}'},
+           'privacy': {'title': 'Privacy Policy | CHONEX',
+                       'desc': 'Privacy policy of CHONEX (崇瀚動能科技股份有限公司): how this website collects and uses '
+                               'personal data.',
+                       'updated': 'Last updated: 2026-12-14',
+                       'sections': [('Data we collect',
+                                     'When you contact us by email, LINE or the inquiry page of this website, we '
+                                     'receive the information you choose to provide, such as company name, '
+                                     'country, contact person, email, phone and your requirements.'),
+                                    ('How we use it',
+                                     'We use this information only to answer your inquiry, provide product and '
+                                     'technical information, prepare quotations and follow up on business.'),
+                                    ('Online inquiries',
+                                     'When you submit online, Cloudflare Turnstile checks browser and network '
+                                     'information to prevent abuse. After verification, CHONEX uses Google '
+                                     'services to store the inquiry and its reference number so authorized staff '
+                                     'can respond and follow up. You may also contact us by email.'),
+                                    ('Website statistics',
+                                     "This website uses Cloudflare's traffic statistics to understand overall "
+                                     'visits. It is not used to identify individuals.'),
+                                    ('Retention and protection',
+                                     'We retain inquiry data for two years after we close your inquiry. Our '
+                                     'administrator then reviews and deletes the data. We manage transaction '
+                                     'records and records subject to legal retention requirements separately. '
+                                     'Only authorized staff can access your information. We do not sell personal '
+                                     'data.'),
+                                    ('Your rights',
+                                     "Under Taiwan's Personal Data Protection Act you may request access to, "
+                                     'correction of, suspension of use of, or deletion of your personal data by '
+                                     'emailing benson@worldwidetw.com.'),
+                                    ('Changes',
+                                     'If this policy changes, the update date on this page will be revised.')]},
+           'generator': {'model': ('Model', 'H-3'),
+                         'power': [('Rated continuous output', GENERATOR_CONTINUOUS), ('Maximum output', GENERATOR_MAXIMUM)],
+                         'ac': [('AC output voltage', GENERATOR_AC_VOLTAGE),
+                                ('Dual-voltage output', 'Simultaneous'),
+                                ('Output frequency', GENERATOR_FREQUENCY)],
+                         'weight': ('Unit weight', 'Approx. 40 kg'),
+                         'runtime': 'Under suitable operating conditions, at the rated continuous output of 2.6 kW, the generator can run until the '
+                                    'hydrogen supply is depleted.',
+                         'spec_pending': 'Dimensions, duration at maximum output, measured run times and test '
+                                         'conditions are under review.'}},
+ 'ac_short': 'The H-3 PEM fuel cell generator provides simultaneous 110 V / 220 V AC output at 60 Hz.',
+ 'events': [('2026-05-13',
+             'Visit by the President of REALIZE Corporation (Japan)',
+             'A delegation led by the President of REALIZE Corporation visited CHONEX. We demonstrated hydrogen '
+             'fuel cell generators, a hydrogen-powered UAV and UAV motors, and exchanged views on hydrogen '
+             'technology and markets.',
+             None),
+            ('2026-03-12',
+             'Hydrogen-powered multirotor UAV completes test flight',
+             'The Commercial Times reported on the test flight of the hydrogen-powered multirotor UAV developed '
+             'by our team.',
+             ('Read the Commercial Times article (in Chinese)',
+              'https://www.ctee.com.tw/news/20260312701411-431202')),
+            ('2026-02-18',
+             'UAV motors demonstrated in Kyoto, Japan',
+             'We demonstrated our UAV motors at an exhibition in Kyoto, Japan, and discussed them with '
+             'international buyers.',
+             None)]}
+
+T["ja"] = {'brand_sub': '崇瀚動能',
+ 'company': '崇瀚動能科技股份有限公司（CHONEX）',
+ 'location': '台湾・台南',
+ 'skip': '本文へスキップ',
+ 'menu': 'メニュー',
+ 'cta': '技術相談・お問い合わせ',
+ 'lang_aria': '言語',
+ 'learn': '製品ページへ',
+ 'back_products': '製品一覧',
+ 'home_crumb': 'ホーム',
+ 'products_crumb': '製品',
+ 'spec_pending': '正式な仕様は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。',
+ 'ask_product': 'この製品について問い合わせる',
+ 'foot_products': '製品',
+ 'foot_company': '会社',
+ 'privacy': 'プライバシーポリシー',
+ 'line': 'LINE（中国語）',
+ 'rights': 'All rights reserved.',
+ 'export_note': '民生・産業用途を主な対象としています。海外への供給については、適用される輸出管理法令および関連規制に基づき確認いたします。',
+ 'h2_note': '海外向けの水素貯蔵設備、ガス供給インターフェースおよび納入範囲については、現地法令、設置条件、製品との適合性に基づき個別に検討いたします。',
+ 'pages': {'contact': {'title': '技術相談・お問い合わせ｜崇瀚動能 CHONEX',
+                       'desc': '水素燃料電池発電機、水素マイクログリッド、ドローン用燃料電池電源ユニット、ドローン用モーターに関するご相談・資料請求。日本語で対応します。',
+                       'lead': '以下のフォームにご記入のうえ、メールソフトから送信してください。担当者よりできるだけ早くご連絡いたします。',
+                       'f_company': '会社名',
+                       'f_country': '国・地域',
+                       'f_name': 'ご担当者名',
+                       'f_email': 'メールアドレス',
+                       'f_product': 'ご希望の製品',
+                       'f_purpose': 'お問い合わせの目的（1つ以上選択）',
+                       'f_message': 'ご要望（出力、用途、時期など）',
+                       'f_when': '導入予定時期',
+                       'f_qty': '予定数量',
+                       'f_phone': '電話番号',
+                       'required': '必須',
+                       'optional': '任意',
+                       'choose': '選択してください',
+                       'product_other': 'その他・未定',
+                       'purposes': {'quote': 'お見積り依頼',
+                                    'datasheet': '製品仕様書・資料請求',
+                                    'evaluation': 'システム導入・技術相談',
+                                    'partner': '販売代理・業務提携',
+                                    'other': 'その他のお問い合わせ'},
+                       'submit': 'メールソフトを開く',
+                       'how': 'メールソフトで下書きの内容を確認し、送信してください。メールソフトが開かない場合は、{email} まで直接ご連絡ください。',
+                       'err_purpose': 'お問い合わせの目的を1つ以上選択してください。',
+                       'consent': 'メールの送信をもって、当社の{policy}をお読みいただいたものとします。',
+                       'side_h': 'その他の連絡方法',
+                       'side_email': 'メール',
+                       'side_line': 'LINE（中国語）',
+                       'side_tz': '時間帯',
+                       'side_tz_v': 'UTC+8（台湾）',
+                       'side_lang': '対応言語',
+                       'side_lang_v': '中文・English・日本語',
+                       'mail_subject': '【技術相談】{product}'},
+           'privacy': {'title': 'プライバシーポリシー｜崇瀚動能 CHONEX',
+                       'desc': '崇瀚動能科技股份有限公司（CHONEX）のプライバシーポリシー。本サイトにおける個人情報の取得と利用について。',
+                       'updated': '最終更新：2026-12-14',
+                       'sections': [('取得する情報',
+                                     'メール、LINE、または本サイトのお問い合わせページからご連絡いただいた際に、会社名、国、ご担当者名、メールアドレス、電話番号、ご要望など、お客様ご自身が提供された情報を取得します。'),
+                                    ('利用目的', 'お問い合わせへの回答、製品・技術情報の提供、お見積り、およびその後の業務連絡のためにのみ利用します。'),
+                                    ('オンラインでのお問い合わせ',
+                                     'オンライン送信時は、不正利用を防ぐため Cloudflare Turnstile がブラウザとネットワークの情報を確認します。認証後、当社は '
+                                     'Google のサービスにお問い合わせ内容と受付番号を保存し、担当者が回答とその後のご連絡に利用します。メールでもお問い合わせいただけます。'),
+                                    ('アクセス統計', '本サイトでは、全体の閲覧状況を把握するためにCloudflareのアクセス統計を利用しています。個人の特定には利用しません。'),
+                                    ('保管と保護',
+                                     'お問い合わせの対応が完了した日から2年間、関連情報を保管します。期間満了後、管理責任者が確認のうえ削除します。取引記録および法令により保存が必要な情報は別途管理します。アクセスは担当者に限定し、個人情報を販売することはありません。'),
+                                    ('お客様の権利',
+                                     '台湾の個人情報保護法に基づき、ご自身の個人情報の照会、閲覧、訂正、利用停止、削除をご請求いただけます。benson@worldwidetw.com '
+                                     'までご連絡ください。'),
+                                    ('改定', '本ポリシーを改定した場合は、本ページの更新日を変更します。')]},
+           'generator': {'model': ('型式', 'H-3'),
+                         'power': [('連続定格出力', GENERATOR_CONTINUOUS), ('最大出力', GENERATOR_MAXIMUM)],
+                         'ac': [('交流出力電圧', GENERATOR_AC_VOLTAGE), ('同時出力', '対応'), ('出力周波数', GENERATOR_FREQUENCY)],
+                         'weight': ('本体質量', '約 40 kg'),
+                         'runtime': '運転条件を満たす場合、連続定格出力 2.6 kW で、水素がなくなるまで連続運転できます。',
+                         'spec_pending': '外形寸法、最大出力の持続時間、試験条件ごとの運転時間は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。'}},
+ 'ac_short': 'H-3 は固体高分子形燃料電池（PEFC）を採用し、交流 110 V / 220 V（60 Hz）を同時に出力できます。',
+ 'events': [('2026-05-13',
+             'REALIZE株式会社社長がご来訪',
+             'REALIZE株式会社社長をはじめとする視察団がご来訪。水素燃料電池発電機、水素ドローン、ドローン用モーターを実機で紹介し、水素技術と市場について意見交換を行いました。',
+             None),
+            ('2026-03-12',
+             'マルチローター型水素ドローンが試験飛行を完了',
+             '自社で開発・統合したマルチローター型水素ドローンが実機試験飛行を完了し、工商時報（中国語）で報道されました。',
+             ('工商時報の記事を読む', 'https://www.ctee.com.tw/news/20260312701411-431202')),
+            ('2026-02-18', '京都の展示会でドローン用モーターを展示', '京都の展示会でドローン用モーターの実演を行い、海外のバイヤーと意見を交わしました。', None)]}
+
+# Keep translations side by side. Columns are zh-TW / en / ja.
+BRAND = 'Hydrogen Power. Engineered for the Real World.'
+MEDIA = dict(zip(PRODUCTS, ['generator','hydrogen-microgrid-cabinet','expo','charging','motor','x8']))
+MEDIA.update(about='hydrogen-powertrain-testbench', news='expo', applications='uav-flight-secondary')
+LABEL = {
+    'generator':'Hydrogen Fuel Cell Generators',
+    'microgrid':'Hydrogen Microgrid Solutions',
+    'rental':'Hydrogen Power Rental',
+    'charging':'Mobile Hydrogen Charging Station',
+    'motor':'UAV Brushless Motors',
+    'uav-power':'Hydrogen Power Unit — HPU',
 }
+def row(key, zh, en, ja):
+    for lang, value in zip(('zh','en','ja'), (zh,en,ja)):
+        T[lang][key] = value
 
-# ---------------------------------------------------------------- English
-T["en"] = {
- "brand_sub": "崇瀚動能",
- "company": "CHONEX (崇瀚動能科技股份有限公司)",
- "location": "Tainan, Taiwan",
- "skip": "Skip to main content",
- "menu": "Menu",
- "nav": [("Products", "#products"), ("Test Records", "#tests"), ("Applications", "#applications"), ("Company", "about/"), ("News", "#news")],
- "cta": "Technical Inquiry",
- "lang_aria": "Language",
- "illustration": "System illustration",
- "status": "Availability",
- "learn": "View product",
- "back_products": "All products",
- "home_crumb": "Home",
- "products_crumb": "Products",
- "spec_pending_title": "Specifications",
- "spec_pending": "Specifications are under review. Please contact us for the latest technical information.",
- "ask_product": "Ask about this product",
- "foot_products": "Products",
- "foot_company": "Company",
- "privacy": "Privacy Policy",
- "line": "LINE (Chinese)",
- "rights": "All rights reserved.",
- "contact_line": "Email",
- "export_note": "Designed for civilian and industrial applications. International supply is subject to applicable export control and regulatory requirements.",
- "h2_note": "Hydrogen storage equipment, gas supply interfaces and the scope of international delivery are evaluated according to local regulations, site conditions and product compatibility.",
- "products": {
-   "generator": {"name": "3 kW Series Portable Hydrogen Fuel Cell Generator", "short": "A portable PEM fuel cell generator for mobile and backup power where rapid deployment is important.", "status": "Open for technical consultation"},
-   "microgrid": {"name": "Hydrogen Fuel Cell Microgrid & Custom Energy Integration", "short": "Fuel cells, battery storage and energy management integrated around your load, hydrogen source and site.", "status": "Custom integration | Project evaluation available"},
-   "uav-power": {"name": "UAV Fuel Cell Power Module (HPU)", "short": "A fuel cell power module developed for multirotor UAVs and other unmanned vehicles, with the goal of extending flight time.", "status": "Open for technical consultation"},
-   "motor": {"name": "UAV Motor Series", "short": "Brushless motors developed for unmanned vehicles, in five models: 2810, 2812, 3115, 4006, 5008.", "status": "Open for technical consultation"},
- },
- "pages": {
-  "home": {
-   "title": "Hydrogen Fuel Cell Power Systems & UAV Power Solutions | CHONEX",
-   "desc": "CHONEX develops PEM hydrogen fuel cell generators, custom microgrids, UAV fuel cell power modules (HPU) and UAV motors in Tainan, Taiwan.",
-   "h1a": "Hydrogen Fuel Cell", "h1b": [" Power Systems & UAV Power Solutions"],
-   "tagline": "Battery energy at the core — fully charged for a hydrogen future.",
-   "intro": "CHONEX integrates PEM hydrogen fuel cell systems and develops portable generators, custom microgrids, UAV fuel cell power modules (HPU) and UAV motors. See each product page for availability.",
-   "btn1": "Explore Products", "btn2": "Technical Inquiry",
-   "facts": [("Location", "Tainan, Taiwan"), ("Core technology", "PEM fuel cell system integration"), ("Product lines", "Generators · Microgrids · UAV power · Motors"), ("Languages", "中文 · English · 日本語")],
-   "products_h": "Product Lines",
-   "products_p": "We publish specifications after engineering approval. For details under review, please send a technical inquiry.",
-   "tests_h": "Test & Validation Records",
-   "tests_p": "In-house tests and public demonstrations. Items with completed third-party validation will be marked separately.",
-   "tests_cols": ["Published", "Item", "Type"],
-   "tests": [("2026-05-13", "Live demo of fuel cell generators, a hydrogen-powered UAV and UAV motors for the president of REALIZE Corporation (Japan)", "Visit · Technical exchange"),
-             ("2026-03-12", "Hydrogen-powered multirotor UAV test flight", "In-house test"),
-             ("2026-02-18", "Live UAV motor demo at a trade show in Kyoto, Japan", "Exhibition")],
-   "apps_h": "Applications",
-   "apps_label": "Application scenario",
-   "apps": [("Industrial backup power", "Backup power for critical equipment during outages, with the option to integrate battery storage."),
-            ("Mobile power supply", "Construction sites, events and outdoor work where grid power is not available."),
-            ("By-product hydrogen use", "We assess whether a chemical plant can use its by-product hydrogen to generate electricity."),
-            ("UAV inspection", "Civilian inspection of pipelines, power facilities and mountain areas.")],
-   "news_h": "News & International Exchange",
-   "news": [("2026-05-13", "Visit by the President of REALIZE Corporation (Japan)", "A delegation led by the President of REALIZE Corporation visited CHONEX. We demonstrated hydrogen fuel cell generators, a hydrogen-powered UAV and UAV motors, and exchanged views on hydrogen technology and markets.", None),
-            ("2026-03-12", "Hydrogen-powered multirotor UAV completes test flight", "The Commercial Times reported on the test flight of the hydrogen-powered multirotor UAV developed by our team.", ("Read the Commercial Times article (in Chinese)", MEDIA_URL)),
-            ("2026-02-18", "UAV motors demonstrated in Kyoto, Japan", "We demonstrated our UAV motors at an exhibition in Kyoto, Japan, and discussed them with international buyers.", None)],
-   "company_h": "Company Overview",
-   "company_p": "Based in Tainan, Taiwan, CHONEX (崇瀚動能科技股份有限公司) develops hydrogen power and propulsion systems. Our affiliate HiPrime Advanced handles precision machining and component manufacturing.",
-   "company_more": "View company overview",
-   "contact_h": "Technical Inquiry",
-   "contact_p": "Tell us the product, application and timeline you have in mind, and we will contact you as soon as possible.",
-   "contact_btn": "Go to Technical Inquiry",
-  },
-  "generator": {
-   "title": "3 kW Series Portable Hydrogen Fuel Cell Generator | CHONEX",
-   "desc": f"The CHONEX 3 kW Series portable hydrogen fuel cell generator has a rated continuous output of {GENERATOR_CONTINUOUS} and a maximum output of {GENERATOR_MAXIMUM} for mobile and backup power.",
-   "power": [("Rated continuous output", GENERATOR_CONTINUOUS), ("Maximum output", GENERATOR_MAXIMUM)],
-   "spec_pending": "Duration at maximum output, run time and test conditions are still under review. Please contact us for the latest technical information.",
-   "lead": "A PEM fuel cell converts hydrogen into electricity without combustion or direct CO₂ emissions at the point of use. The main by-products are water and heat. Life cycle emissions depend on the hydrogen source. The generator is designed for rapid deployment at construction sites, events and outdoor work sites, or as a backup power source.",
-   "diagram": ["Hydrogen cylinder", "Pressure regulation", "PEM fuel cell", "Power conversion", "Equipment"],
-   "sections": [("Applications", ["Mobile power for construction sites and outdoor work", "Power for events and temporary sites", "Backup power for critical equipment"]),
-                ("Ask us about", ["Output specifications and connections", "Run time and hydrogen consumption estimates", "On-site hydrogen supply"])],
-  },
-  "microgrid": {
-   "title": "Hydrogen Fuel Cell Microgrid & Custom Energy Integration | CHONEX",
-   "desc": "Custom hydrogen microgrids from CHONEX: fuel cells, battery storage (BESS) and energy management (EMS) integrated around your load, hydrogen source and site.",
-   "lead": "We assess your electrical load, hydrogen supply and available space to plan how fuel cells, a battery energy storage system (BESS) and an energy management system (EMS) will work together. We size the microgrid for each project.",
-   "diagram": ["Hydrogen source", "Fuel cell units", "Energy management (EMS)", "Battery storage (BESS)", "Electrical load"],
-   "sections": [("System components", ["Fuel cell power units", "Battery energy storage system (BESS)", "Energy management system (EMS)", "Hydrogen supply and storage integration"]),
-                ("Hydrogen supply & storage", ["Gas supply, storage and safety management planned around the site's hydrogen source", "Feasibility evaluation for by-product hydrogen at chemical plants"]),
-                ("What we evaluate", ["Power capacity and load profile", "Expected operating hours", "Installation space and site conditions", "Hydrogen source and purity", "Off-grid or grid-connected requirements"]),
-                ("Project stages", ["Technical evaluation", "System design", "Quotation", "Delivery"]),
-                ("Compliance", ["Applicable regulations are evaluated by installation region, equipment and use case"])],
-   "cta": "Request a Technical Evaluation",
-  },
-  "uav-power": {
-   "title": "UAV Fuel Cell Power Module (HPU) | CHONEX",
-   "desc": "CHONEX UAV fuel cell power module (HPU) for multirotor UAVs and other unmanned vehicles. Our hydrogen-powered multirotor UAV completed a test flight in 2026. Specifications are under review.",
-   "lead": "A hydrogen fuel cell power module developed for multirotor UAVs and other unmanned vehicles. It consists of a fuel cell stack, a high-pressure hydrogen cylinder and a pressure-regulated gas supply module, with the aim of extending flight time and shortening refueling time.",
-   "diagram": ["High-pressure H₂ cylinder", "Pressure regulation", "Fuel cell stack", "Power output", "Propulsion motors"],
-   "sections": [("Development record", ["2026-03: Hydrogen-powered multirotor UAV test flight completed (in-house test)"]),
-                ("Target vehicles", ["Multirotor UAVs", "Other unmanned vehicles, evaluated on request"])],
-  },
-  "motor": {
-   "title": "UAV Motor Series 2810 · 2812 · 3115 · 4006 · 5008 | CHONEX",
-   "desc": "CHONEX UAV Motor Series: brushless motors for unmanned vehicles in five models, 2810, 2812, 3115, 4006 and 5008. Specifications will be published once confirmed; technical inquiries welcome.",
-   "lead": "These brushless motors are designed for outdoor use on unmanned vehicles. We are reviewing the dimensions, KV rating, thrust and efficiency data for each model.",
-   "models_h": "Models",
-   "sections": [("Demonstrations", ["2026-02: Live UAV motor demonstration at a trade show in Kyoto, Japan"]),
-                ("Ask us about", ["Dimensions and mounting", "KV rating, thrust and efficiency", "Suitable airframes and propellers"])],
-  },
-  "about": {
-   "title": "Company Overview | CHONEX",
-   "desc": "CHONEX (崇瀚動能科技股份有限公司), Tainan, Taiwan, develops hydrogen fuel cell power systems and UAV propulsion products. Precision machining is handled by our affiliate HiPrime Advanced.",
-   "rows": [("Company", "崇瀚動能科技股份有限公司 (CHONEX)"), ("Location", "Tainan, Taiwan"),
-            ("Business", "PEM hydrogen fuel cell generators, hydrogen microgrid integration, UAV fuel cell power modules, UAV motors"),
-            ("Affiliate", "HiPrime Advanced (CNC precision machining, sheet metal, welding, bellows, contract assembly of equipment modules)"),
-            ("Contact", EMAIL)],
-   "brand_h": "Brand Identity",
-   "brand": [("O | Battery energy core", "The green upper part stands for a full charge and the red base for a solid foundation: stable, safe and reliable energy."),
-             ("X | Energy output", "Energy conversion and output — turning hydrogen into power that drives equipment and vehicles.")],
-   "brand_motto": "Power • People • Progress",
-   "intl_h": "International Exchange",
-   "intl": ["2026-05: Visit by the President of REALIZE Corporation, Japan (visit · technical exchange)", "2026-02: Live UAV motor demonstration at a trade show in Kyoto, Japan"],
-   "group_h": "Group Roles",
-   "group": "CHONEX is responsible for hydrogen power and propulsion products. CNC precision machining, sheet metal, welding, bellows and contract assembly of equipment modules are handled by our affiliate HiPrime Advanced.",
-   "group_link": "Visit HiPrime Advanced",
-  },
-  "contact": {
-   "title": "Technical Inquiry | CHONEX",
-   "desc": "Contact CHONEX about hydrogen fuel cell generators, hydrogen microgrids, UAV fuel cell power modules and UAV motors. We respond in Chinese, English and Japanese.",
-   "lead": "Complete the form and send the inquiry from your email app. We will contact you as soon as possible.",
-   "f_company": "Company", "f_country": "Country / Region", "f_name": "Contact person", "f_email": "Email",
-   "f_product": "Product of interest", "f_purpose": "Purpose (select at least one)", "f_message": "Requirements (power, application, timeline, etc.)",
-   "f_when": "Planned purchase date", "f_qty": "Expected quantity", "f_phone": "Phone",
-   "required": "Required", "optional": "Optional", "choose": "Please select",
-   "product_other": "Other / not decided",
-   "purposes": {"quote": "Request a Quotation", "datasheet": "Request a Technical Datasheet", "evaluation": "Request a System Evaluation", "partner": "Distribution & Business Partnership", "other": "Other Inquiry"},
-   "submit": "Open email app",
-   "how": "Review the draft in your email app and select Send. If the app does not open, email us directly at {email}.",
-   "err_purpose": "Please select at least one purpose.",
-   "consent": "By sending your inquiry, you confirm that you have read our {policy}.",
-   "side_h": "Other ways to reach us",
-   "side_email": "Email", "side_line": "LINE (Chinese)", "side_tz": "Time zone", "side_tz_v": "UTC+8 (Taiwan)", "side_lang": "Languages", "side_lang_v": "中文 · English · 日本語",
-   "mail_subject": "[Technical Inquiry] {product}",
-  },
-  "privacy": {
-   "title": "Privacy Policy | CHONEX",
-   "desc": "Privacy policy of CHONEX (崇瀚動能科技股份有限公司): how this website collects and uses personal data.",
-   "updated": "Last updated: " + UPDATED,
-   "sections": [
-     ("Data we collect", "When you contact us by email, LINE or the inquiry page of this website, we receive the information you choose to provide, such as company name, country, contact person, email, phone and your requirements."),
-     ("How we use it", "We use this information only to answer your inquiry, provide product and technical information, prepare quotations and follow up on business."),
-     ("Website statistics", "This website uses Cloudflare's traffic statistics to understand overall visits. It is not used to identify individuals."),
-     ("Retention and protection", "We keep data only as long as needed for these purposes and limit access to the staff responsible. We do not sell personal data."),
-     ("Your rights", "Under Taiwan's Personal Data Protection Act you may request access to, correction of, suspension of use of, or deletion of your personal data by emailing " + EMAIL + "."),
-     ("Changes", "If this policy changes, the update date on this page will be revised.")],
-  },
- },
-}
+row('headline','從地面到天空，|讓氫能成為|真正可用的力量。','Hydrogen Power. |Engineered for |the Real World.','地上から空へ。|水素の力を、|現場で活きる力に。')
+row('intro','崇瀚動能以台灣精密製造為基礎，整合氫燃料電池、電力控制、能源管理與動力系統，提供從可攜式發電、工業供電、移動能源到無人機動力的多元解決方案。','Built on precision manufacturing in Taiwan, CHONEX combines fuel cells, power electronics and energy management for portable generators, industrial sites, mobile charging and UAV propulsion.','台湾の精密製造を基盤に、水素燃料電池、電力制御、エネルギー管理を統合。可搬型発電機から産業用電源、移動式充電設備、ドローンの動力まで幅広く対応します。')
+row('navtext',['關於我們','產品與解決方案','產業應用','最新消息'],['About','Products & Services','Applications','News'],['会社紹介','製品・ソリューション','用途・業界','ニュース'])
+row('explore','探索產品','Explore products','製品を見る')
+row('six','六大產品與服務','Products & services','6つの製品・サービス')
+row('more','查看全部','View all','一覧を見る')
+row('illustration','示意圖','Illustration','イメージ')
+row('chooser',['氫燃料電池發電機','移動式氫能充電樁','X8 共軸八軸無人機'],['Fuel cell generator','Mobile charging station','X8 coaxial octocopter'],['水素燃料電池発電機','移動式充電設備','X8 同軸8ローター機'])
+row('alt',['氫燃料電池發電機外觀','戶外氫能微電網機櫃','台北能源展會場','白黑色移動充電樁與透明視窗','無刷馬達組裝情境','X8 共軸八軸氫能無人機正面'],['Fuel cell generator enclosure','Outdoor microgrid cabinets','Energy Taiwan venue','Mobile charger with a transparent front panel','Brushless motor assembly illustration','Front view of a hydrogen-powered coaxial X8'],['水素燃料電池発電機の外観','屋外マイクログリッド設備','台湾国際スマートエネルギー展の会場','透明窓のある移動式充電設備','ブラシレスモーターの組立イメージ','水素を動力とする同軸8ローター機の正面'])
+row('names',['氫燃料電池發電機','氫能微電網與客製能源整合','氫能設備租賃服務','移動式氫能充電樁','無人機無刷馬達','無人機氫燃料電池動力模組'],list(LABEL.values()),['水素燃料電池発電機','水素マイクログリッドと個別設計','水素発電設備レンタル','移動式水素発電充電ステーション','ドローン用ブラシレスモーター','ドローン用水素燃料電池動力モジュール'])
+row('shorts',[
+'從小型可攜式設備到大型工業能源需求，提供不同功率級距的氫能發電解決方案。',
+'結合氫燃料電池、儲能及能源管理系統，為企業規劃客製化能源供應架構。',
+'依照使用期間與用電需求，提供短期、長期及專案型氫能設備租賃評估。',
+'讓能源補給設備跟隨工作現場移動，降低對固定充電設施的依賴。',
+'提供五款無刷馬達系列，支援多軸無人機、工業載具與客製動力選型。',
+'結合氫燃料電池、緩衝電池及電力管理技術，探索無人機長航時動力應用。'],[
+'Compare portable and industrial fuel cell generators for work sites and backup power.',
+'Plan fuel cell generation, battery storage and energy management around the load at your site.',
+'Assess short-term, long-term and project rentals against your schedule and power needs.',
+'Bring electric charging to field teams working beyond fixed charging infrastructure.',
+'Compare five motor series for multirotor aircraft and industrial platforms.',
+'Explore how a fuel cell, a buffer battery and power management work together on longer missions.'],[
+'可搬型から産業用まで、負荷と現場に適した水素発電設備を検討します。',
+'水素燃料電池、蓄電池、エネルギー管理を組み合わせ、需要に応じた電源構成を設計します。',
+'期間と電力需要に合わせ、短期・長期・案件単位でレンタルを検討します。',
+'固定充電設備のない作業現場に、移動式の充電環境を届けます。',
+'マルチコプターや産業用機体向けに、5シリーズから動力を選定します。',
+'水素燃料電池、バッファー用蓄電池、電力管理を組み合わせ、長時間飛行への応用を検討します。'])
+row('taglines',['當電網無法抵達，讓氫能接續電力。','從單一發電設備，進化為完整能源系統。','不必購買設備，也能使用氫能電力。','讓充電設備跟著工作現場移動。','精密製造，從旋轉開始。','讓飛行任務，不再只受限於電池容量。'],['Power where the grid ends.','From one generator to a coordinated energy system.','Access hydrogen power for the time you need it.','Charging that moves with the job.','Precision in every rotation.','Plan flights beyond battery capacity alone.'],['電力網の届かない場所へ、水素の電力を。','単体の発電機から、統合エネルギーシステムへ。','必要な期間だけ、水素の電力を。','現場とともに移動する充電設備。','精密製造は、回転から。','バッテリー容量だけに縛られない飛行へ。'])
+row('hpu_intro','結合氫燃料電池、電池緩衝、電力管理及無刷馬達技術，為工業無人機規劃符合任務負載與飛行時間需求的動力系統。','We evaluate fuel cells, battery buffering, power management and brushless motors against each industrial UAV’s payload and flight profile.','水素燃料電池、バッファー用蓄電池、電力管理、ブラシレスモーターを組み合わせ、産業用ドローンの搭載量と飛行条件に合わせて検討します。')
+row('apps_h','產業應用','Industry applications','業界別の用途')
+row('apps_intro','從使用場域選擇供電方式，查看相關設備和專案評估條件。','Start with your operating environment to find equipment and the information needed for a project review.','使用環境から関連機器と検討に必要な条件を確認できます。')
+row('apps',['工業製造','半導體與高科技產業','營造工程','緊急備援與救災','無人機產業','通訊與偏遠設施','戶外活動','離網能源'],['Manufacturing','Semiconductors & high tech','Construction','Emergency response','Industrial UAVs','Remote telecom sites','Outdoor events','Off-grid facilities'],['工業・製造','半導体・先端産業','建設工事','非常用電源・災害対応','ドローン産業','通信・遠隔施設','屋外イベント','オフグリッド'])
+row('use',['依設備啟動功率與連續負載選型。','盤點關鍵負載、備援時間與既有配電。','按工期及施工地點安排臨時用電。','依救援地點和充電介面評估移動補給。','比對飛行任務、酬載與動力需求。','依站點負載、補給頻率規劃備援。','按活動時段、場地與設備用電規劃租期。','整合發電與儲能，評估離網用電。'],['Compare starting loads and continuous demand.','Map critical loads, backup duration and distribution.','Match temporary power to site access and schedule.','Check field access and charging interfaces.','Compare mission profiles, payload and propulsion needs.','Plan backup for site demand and resupply intervals.','Match the rental period to the event schedule and load.','Coordinate local generation with storage.'],['始動電力と連続負荷で機種を選定。','重要負荷、バックアップ時間、既設配電を確認。','工期と施工場所に応じた仮設電源を検討。','搬入条件と充電端子に合わせた電源を検討。','飛行内容と搭載重量を基に動力を比較。','負荷と補給間隔に応じた予備電源を計画。','会期と会場の電力需要に合わせて手配。','発電と蓄電を組み合わせた独立電源を検討。'])
+APP_TARGETS = ['generator','microgrid','rental','charging','uav-power','generator','rental','microgrid']
+row('manufacturing','製造與技術實力','Manufacturing & engineering','製造と技術')
+row('experience','上元先進在台南累積十六年 CNC 精密加工、鈑金焊接、真空零組件與設備製造經驗。崇瀚動能以此為基礎，在台灣研發與整合氫燃料電池、電力控制及動力系統。','Our affiliate HiPrime Advanced brings 16 years of CNC machining, sheet metal fabrication, welding, vacuum component and equipment manufacturing experience in Tainan. CHONEX builds on that foundation to develop and integrate fuel cells, power electronics and propulsion systems in Taiwan.','関連会社の上元先進は台南で16年にわたり、CNC精密加工、板金・溶接、真空部品、設備製造に携わってきました。崇瀚動能はこの技術を基盤に、台湾で燃料電池、電力制御、動力システムの開発と統合に取り組んでいます。')
+row('years','年精密製造經驗','years in precision manufacturing','年の精密製造経験')
+row('news_h','最新消息與技術實績','News & field experience','ニュース・技術実績')
+row('news_intro','從展會交流、技術來訪到氫能無人機試飛，回顧崇瀚動能的研發與合作紀錄。','Explore CHONEX flight tests, technical exchanges and trade show highlights.','飛行試験、技術交流、展示会での活動をご紹介します。')
+row('expo',('2026-10','台灣國際智慧能源週回顧','回顧台北展會，了解氫能發電、移動供電及設備租賃在不同場域的應用。',None),('2026-10','Energy Taiwan in review','A look back at hydrogen generation, mobile power and equipment rental applications at the Taipei exhibition.',None),('2026-10','台湾国際スマートエネルギー展を振り返って','台北の展示会を振り返り、水素発電、移動電源、機器レンタルの用途をご紹介します。',None))
+row('expo_alt','展會紀錄｜2026.10｜台北｜台灣國際智慧能源週會場','Event photo · Oct 2026 · Taipei · Energy Taiwan venue','展示会記録｜2026年10月｜台北｜台湾国際スマートエネルギー展会場')
+row('purpose',['設備採購','設備租賃','客製化能源專案','OEM／ODM 合作','國際代理與通路合作','索取技術規格書','其他需求'],['Equipment purchase','Equipment rental','Custom energy project','OEM / ODM','International distribution','Request a data sheet','Other'],['設備購入','設備レンタル','個別エネルギー案件','OEM／ODM','海外代理店・販売提携','仕様書の請求','その他'])
+PURPOSES = ['quote','rental','evaluation','oem','partner','datasheet','other']
+row('ask','請提供使用地點、負載、使用期間或機型，方便工程團隊評估。','Tell us the site, load, operating period or aircraft model so our engineers can assess your request.','使用場所、負荷、利用期間、機種などをお知らせください。')
+row('rental_cta','申請租賃報價','Request a rental quote','レンタル見積を依頼')
+row('project_cta','洽詢專案評估','Request a project review','案件を相談する')
+row('story_h','從精密製造的鋼鐵底蘊，燃起氫能未來的第一道火花。','From precision manufacturing to hydrogen power.','精密製造の現場から、水素エネルギーの未来へ。')
+row('story',[
+'崇瀚動能的故事，並非始於一個能源口號，而是源自台灣台南的工業製造現場。',
+'在精密加工產業中，一個零件的尺寸、一處焊接接合、一個密封面的品質，都可能決定整套設備能否正常運轉。',
+'關係企業上元先進十六年來持續累積 CNC 精密加工、鈑金焊接、真空零組件及設備製造經驗，也讓我們更加理解工程設計與實際製造之間的距離。',
+'當新能源技術逐漸走向工業應用，我們開始思考，是否能透過多年累積的製造能力，讓氫燃料電池不再只是單一能源技術，而是成為服務工業設備、移動載具及高空飛行平台的動力來源。',
+'崇瀚動能因此展開能源與動力系統的發展。',
+'從氫能發電機、微電網、移動式充電設備，到無人機馬達與氫燃料電池動力模組，我們持續探索精密製造與能源技術整合的可能性。',
+'上元先進，專注精密製造。','崇瀚動能，專注能源與動力系統。'],[
+'Our story began on a factory floor in Tainan, Taiwan.',
+'A single dimension, weld or sealing surface can determine whether a whole machine works.',
+'Over 16 years of CNC machining, sheet metal fabrication, welding, vacuum components and equipment manufacturing, our affiliate HiPrime Advanced has learned what it takes to turn a drawing into working equipment.',
+'As hydrogen technology moved into industrial use, we asked how that manufacturing experience could help bring fuel cell power to machinery, mobile equipment and aircraft.',
+'That question led CHONEX into energy and propulsion systems.',
+'Today we work on fuel cell generators, microgrids, mobile charging, UAV motors and hydrogen power units.',
+'HiPrime Advanced focuses on precision manufacturing.','CHONEX focuses on energy and propulsion systems.'],[
+'崇瀚動能の歩みは、台湾・台南の製造現場から始まりました。',
+'一つの部品の寸法、溶接部の仕上げ、シール面の精度が、装置全体の動作を左右します。',
+'関連会社の上元先進は、16年にわたるCNC精密加工、板金・溶接、真空部品、設備製造を通じて、設計を実機に落とし込む経験を重ねてきました。',
+'新しいエネルギー技術が産業に広がる中、その製造技術を生かし、燃料電池を産業設備、移動体、飛行体の動力にできないかと考えました。',
+'ここから、崇瀚動能のエネルギー・動力システム開発が始まりました。',
+'発電機、マイクログリッド、移動式充電設備からドローン用モーターや水素燃料電池モジュールまで、精密製造とエネルギー技術の融合に取り組んでいます。',
+'上元先進は精密製造を担います。','崇瀚動能はエネルギー・動力システムを担います。'])
+row('cooperation','國際交流與合作','International collaboration','国際交流と提携')
+row('gen_intro','以 PEM 氫燃料電池為核心，透過氫氣與氧氣的電化學反應產生電力，使用端不直接排放二氧化碳。','PEM fuel cells generate electricity through an electrochemical reaction between hydrogen and oxygen, with no direct CO₂ emissions at the point of use.','固体高分子形燃料電池（PEM）は水素と酸素の電気化学反応で発電し、使用時に二酸化炭素を直接排出しません。')
+row('gen_types',['可攜式氫燃料電池發電機','工業氫燃料電池發電機','大型工業氫燃料電池發電機'],['Portable fuel cell generator','Industrial fuel cell generator','Large industrial fuel cell generator'],['可搬型水素燃料電池発電機','産業用水素燃料電池発電機','大型産業用水素燃料電池発電機'])
+row('gen_use',['戶外工作、無人機充電、小型工業設備、通訊設備與緊急備援。','適用於中型工業設備、營造工程、戶外活動及企業備援。依負載與氫氣供應條件選型。','面向大型工程、工業設施、企業能源備援及微電網整合，依場地、配電與能源管理需求評估。'],['For field work, UAV charging, small industrial loads, telecom equipment and backup power.','For mid-sized equipment, construction, outdoor events and business backup. Selection depends on load and hydrogen availability.','For major projects, industrial facilities, backup power and microgrids. Site conditions, distribution and energy management guide the design.'],['屋外作業、ドローン充電、小型産業設備、通信設備、非常用電源向け。','中規模設備、工事現場、屋外イベント、企業の予備電源向け。負荷と水素供給条件から選定します。','大型工事、産業施設、非常用電源、マイクログリッド向け。現場条件、配電、エネルギー管理に応じて検討します。'])
+row('method','發電方式','Technology','発電方式')
+row('pem','PEM 氫燃料電池','PEM hydrogen fuel cell','固体高分子形燃料電池（PEM）')
+row('limit','110 V 與 220 V 同時使用時，合計負載仍須遵守設備總功率限制。','When using both voltages, keep the combined load within the unit’s total output limit.','110 Vと220 Vを同時に使用する場合も、合計負荷は装置の総出力上限内としてください。')
+row('gen_pending','H-20、H-80 為型號。額定功率、尺寸、重量、耗氫量及電氣規格依專案確認。','H-20 and H-80 are model names. Confirm power ratings, dimensions, weight, hydrogen consumption and electrical specifications for each project.','H-20、H-80は型式名です。定格出力、寸法、質量、水素消費量、電気仕様は案件ごとにご確認ください。')
+row('grid_h','客製化氫能微電網','Custom hydrogen microgrid','個別設計の水素マイクログリッド')
+row('grid_note','500 kW 是客製專案的規劃級距，實際容量依負載設計。此方案尚未列為標準量產設備或商轉實績。','500 kW is a reference capacity for custom design. It does not indicate a production model or a commissioned installation.','500 kWは個別設計の目安です。標準量産機や商用運転実績を示す数値ではありません。')
+row('grid_use','適用評估場域包括工業園區、半導體廠、資料中心、企業備援及離網設施。請提供負載曲線、備援時數及氫源條件。','For industrial parks, semiconductor plants, data centers, enterprise backup and off-grid facilities. Share the load profile, required backup duration and hydrogen availability.','工業団地、半導体工場、データセンター、企業の予備電源、独立電源を対象に、負荷曲線、必要な運転時間、水素供給条件を確認します。')
+row('parts_h','系統規劃','System scope','システム構成')
+row('parts',['氫燃料電池發電模組','氫氣供應與儲存系統','電池儲能系統 BESS','電力轉換系統 PCS','能源管理系統 EMS','配電與保護系統','遠端監控與能源調度','模組化擴充規劃'],['Fuel cell generation','Hydrogen supply and storage','Battery storage (BESS)','Power conversion (PCS)','Energy management (EMS)','Distribution and protection','Remote monitoring and dispatch','Modular expansion'],['燃料電池発電モジュール','水素供給・貯蔵','蓄電システム（BESS）','電力変換（PCS）','エネルギー管理（EMS）','配電・保護','遠隔監視・需給制御','モジュール増設計画'])
+row('rent_h',['短期租賃','長期租賃','專案型能源供應','設備測試與概念驗證','租賃商與通路合作'],['Short-term rental','Long-term rental','Project power supply','Testing & proof of concept','Rental and channel partners'],['短期レンタル','長期レンタル','案件別電力供給','機器試験・概念実証','レンタル・販売提携'])
+row('rent',['適合展覽、戶外活動、工程臨時供電、設備測試及短期作業。','適合長期營造工程、企業設施、偏遠站點及備援用電。','依實際負載、使用期間、部署地點及氫氣供應條件規劃專案供電。','在採購前透過場域測試，評估設備整合的可行性。','與設備租賃商、工程公司、能源服務商及系統整合商共同開發市場。'],['Exhibitions, outdoor events, temporary site power and equipment tests.','Extended construction projects, business facilities, remote sites and backup loads.','Plan around power demand, duration, location and local hydrogen supply.','Use site trials to assess integration before buying equipment.','For rental firms, contractors, energy service companies and system integrators.'],['展示会、屋外イベント、工事用仮設電源、設備試験など。','長期工事、企業施設、遠隔拠点、予備電源向け。','負荷、期間、設置場所、水素供給条件に合わせて計画します。','購入前の現場試験で設備との適合性を評価します。','レンタル会社、施工会社、エネルギー事業者、システムインテグレーターとの協業。'])
+row('process','租賃流程','Rental process','レンタルの流れ')
+row('steps',['需求確認','負載評估','設備選型','氫氣供應規劃','報價與合約','設備部署','租期服務','設備回收'],['Define needs','Assess load','Select equipment','Plan fuel supply','Quote & contract','Deploy','Provide support','Collect equipment'],['要件確認','負荷評価','機種選定','水素供給計画','見積・契約','設置','期間中の支援','回収'])
+row('rent_quote','租賃報價依設備、租期、氫氣用量、運輸、部署及技術服務條件確認。','Quotes depend on equipment, duration, hydrogen use, transport, deployment and technical support.','機器、期間、水素使用量、輸送、設置、技術支援の条件によりお見積もりします。')
+row('charge_intro','結合氫燃料電池發電、電力轉換、充電控制及移動部署設計，為遠離固定電網的設備提供電力。','A mobile fuel cell system converts hydrogen into electricity and controls charging for equipment away from grid connections.','水素燃料電池発電、電力変換、充電制御を移動型設備に統合し、電力網から離れた機器に給電します。')
+row('charges',['無人機野外作業基地與地面充電','農業與工業巡檢','偏遠工程及戶外設備','緊急救援與通訊支援','客製化移動載具充電'],['UAV field bases and ground charging','Agricultural and industrial inspection','Remote work sites and outdoor equipment','Emergency and communications support','Custom charging for mobile platforms'],['ドローンの屋外拠点と地上充電','農業・産業点検','遠隔工事現場・屋外機器','災害救援・通信支援','移動体向けの個別充電設計'])
+row('flow',['氫氣供應系統','氫燃料電池發電系統','電力轉換與能源管理','儲能緩衝系統（依配置）','充電管理與輸出介面','無人機及其他移動設備'],['Hydrogen supply','Fuel cell generation','Power conversion and energy management','Battery buffer, if specified','Charging control and output interface','UAVs and mobile equipment'],['水素供給','水素燃料電池発電','電力変換・エネルギー管理','蓄電バッファー（構成による）','充電制御・出力端子','ドローン・移動機器'])
+row('charge_note','充電輸出功率、燃料電池額定功率及儲能配置分別評估。詢價時請提供電池規格、充電介面及同時充電的設備數量。','Charging output, rated fuel cell power and battery storage are assessed separately. Send battery specifications, connector type and the number of devices to charge at once.','充電出力、燃料電池の定格出力、蓄電構成は個別に評価します。電池仕様、端子、同時充電台数をお知らせください。')
+MOTORS = ['2810','2812','3115','4006','5008']
+row('motor_intro','以精密加工、動力匹配、重量控制及散熱需求為基礎，發展無人機無刷馬達系列。','We evaluate machining tolerances, propulsion matching, weight and thermal requirements when selecting a UAV motor.','精密加工、動力の適合性、軽量化、放熱を考慮し、ドローン用ブラシレスモーターを開発します。')
+row('motor_use',['輕量型動力','均衡型動力','工業多軸動力','大尺寸螺旋槳動力','大型多軸動力'],['Lightweight platforms','Balanced performance','Industrial multirotors','Large propellers','Large multirotors'],['軽量機向け','バランス重視','産業用マルチコプター向け','大型プロペラ向け','大型マルチコプター向け'])
+row('selection','初步選型方向','Preliminary selection guide','機種選定の目安')
+row('fields',['KV 值','重量','工作電壓','電流','推力','效率','安裝尺寸','螺旋槳配置','性能測試曲線'],['KV rating','Weight','Voltage','Current','Thrust','Efficiency','Mounting dimensions','Propeller','Performance curves'],['KV値','質量','動作電圧','電流','推力','効率','取付寸法','プロペラ構成','性能試験曲線'])
+row('motor_request','請提供機型、起飛重量、電池電壓與螺旋槳尺寸，我們將依條件核對選型與測試資料。','Share the platform, takeoff weight, battery voltage and propeller dimensions for a review of motor fit and available test data.','機種、離陸重量、電池電圧、プロペラ寸法をお知らせください。選定条件と試験資料を確認します。')
+row('hybrid','氫電混合動力架構','Hybrid power architecture','水素ハイブリッド動力構成')
+row('hybrid_p','氫燃料電池動力模組（HPU）提供持續電力，緩衝電池因應起飛、爬升等短時負載變化。電力管理系統依飛行階段分配電力，供應無刷馬達及機載設備。','The hydrogen power unit (HPU) supplies continuous power. A buffer battery handles changing loads during takeoff and climb. Power management allocates energy to the motors and onboard equipment throughout the flight.','水素燃料電池モジュール（HPU）が継続的に給電し、離陸・上昇時の負荷変動を蓄電池が補います。電力管理システムが飛行段階に応じてモーターと搭載機器に電力を分配します。')
+row('platforms',['X8 共軸八軸無人機','VTOL 垂直起降定翼無人機','氫燃料電池內部結構','氫能動力測試平台','機艙空間與整合','地面監控與遙測','場域維護與檢查'],['X8 coaxial octocopter','VTOL fixed-wing aircraft','Fuel cell system layout','Hydrogen power test bench','Airframe integration','Ground monitoring','Field access and inspection'],['X8 同軸8ローター機','垂直離着陸固定翼機（VTOL）','燃料電池システムの内部構成','水素動力試験ベンチ','機体への搭載','地上監視・テレメトリー','現場での点検性'])
+row('platform_p',['四臂上下配置八組動力，評估懸停功率、任務載重及供電時間。','垂直起降與定翼巡航的負載不同，需分段評估。圖為定翼平台概念，未展示垂直升力機構。','從機身剖面了解電堆、供氫與散熱模組的相對位置。','在地面比對穩態負載、瞬時需求與散熱條件。','評估儲氫、電堆與緩衝電池占用的空間和重量分布。','規劃飛行資料、供電狀態與任務紀錄的整合。','在配置階段保留檢查空間，配合地勤作業。'],['Four arms carry eight coaxial drives. Review hover demand, payload and duty time together.','Vertical lift and cruise have different power profiles. The fixed-wing concept shown does not depict lift hardware.','See the relative positions of the stack, hydrogen supply and cooling modules.','Compare sustained demand, short load changes and cooling conditions on the ground.','Review space and weight distribution for hydrogen storage, stack and battery.','Plan how to monitor power and record mission data.','Allow room for ground crews to inspect equipment.'],['4本のアームに上下8組の動力を配置。ホバリング電力、搭載量、運転時間を検討します。','離着陸と巡航で異なる負荷を評価します。図は固定翼機の概念図で、垂直揚力機構は示していません。','スタック、水素供給、冷却系の位置関係を断面図で示します。','定常負荷、短時間の負荷変動、放熱条件を地上で比較します。','水素貯蔵、スタック、蓄電池の搭載空間と重量配分を確認します。','飛行情報、電源状態、運用記録の連携を検討します。','地上作業に必要な点検スペースを考慮します。'])
+row('custom','客製化動力系統整合','Custom propulsion integration','動力システムの個別設計')
+row('custom_p','請提供機型、可用空間、起飛重量、任務酬載及目標飛行時間。圖像說明整合概念，實際續航依機體、氫氣存量與任務條件評估。','Send the aircraft type, space envelope, takeoff weight, payload and target duration. Illustrations show concepts. Endurance depends on the airframe, available hydrogen and mission.','機種、搭載スペース、離陸重量、搭載量、目標飛行時間をお知らせください。図は構成例です。航続時間は機体、水素搭載量、飛行条件により異なります。')
+row('seo','氫燃料電池發電機、微電網與無人機動力','Hydrogen Power Systems & UAV Propulsion','水素燃料電池発電機・マイクログリッド・ドローン動力')
+row('event_short','活動回顧','Event recap','開催報告')
+for lang,t in T.items():
+    t['nav'] = list(zip(t['navtext'], ['about','#products','applications','news']))
+    t['products'] = {key:dict(name=t['names'][i],short=t['shorts'][i],alt=t['alt'][i],tagline=t['taglines'][i]) for i,key in enumerate(PRODUCTS)}
+    t['events'].insert(0,t['expo'])
+    t['pages']['contact']['purposes']=dict(zip(PURPOSES,t['purpose']))
+    t['pages']['contact']['desc']=t['ask']+' '+(', ' if lang=='en' else '、').join(t['purpose'][:5])
+    def meta(key,name,summary):
+        title = name + (' | CHONEX' if lang=='en' else '｜崇瀚動能 CHONEX')
+        t['pages'].setdefault(key,{}).update(title=title,desc=summary)
+    meta('home',t['seo'],t['intro'])
+    meta('about',t['navtext'][0],t['experience'])
+    meta('applications',t['apps_h'],t['apps_intro'])
+    meta('news',t['news_h'],t['news_intro'])
+    for key,d in t['products'].items():
+        meta(key,d['name'],d['short'])
+    t['pages']['generator']['desc']='H-3 · '+GENERATOR_CONTINUOUS+' / '+GENERATOR_MAXIMUM+' · '+t['ac_short']+' H-20 / H-80'
 
-# ---------------------------------------------------------------- 日本語
-T["ja"] = {
- "brand_sub": "崇瀚動能",
- "company": "崇瀚動能科技股份有限公司（CHONEX）",
- "location": "台湾・台南",
- "skip": "本文へスキップ",
- "menu": "メニュー",
- "nav": [("製品", "#products"), ("試験記録", "#tests"), ("用途", "#applications"), ("会社概要", "about/"), ("ニュース", "#news")],
- "cta": "技術相談・お問い合わせ",
- "lang_aria": "言語",
- "illustration": "システム概念図",
- "status": "供給状況",
- "learn": "製品ページへ",
- "back_products": "製品一覧",
- "home_crumb": "ホーム",
- "products_crumb": "製品",
- "spec_pending_title": "仕様",
- "spec_pending": "正式な仕様は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。",
- "ask_product": "この製品について問い合わせる",
- "foot_products": "製品",
- "foot_company": "会社",
- "privacy": "プライバシーポリシー",
- "line": "LINE（中国語）",
- "rights": "All rights reserved.",
- "contact_line": "Email",
- "export_note": "民生・産業用途を主な対象としています。海外への供給については、適用される輸出管理法令および関連規制に基づき確認いたします。",
- "h2_note": "海外向けの水素貯蔵設備、ガス供給インターフェースおよび納入範囲については、現地法令、設置条件、製品との適合性に基づき個別に検討いたします。",
- "products": {
-   "generator": {"name": "3 kWシリーズ 可搬型水素燃料電池発電機", "short": "固体高分子形燃料電池（PEFC）で発電。迅速な設置が求められる移動用・非常用電源に。", "status": "技術相談受付中"},
-   "microgrid": {"name": "水素燃料電池マイクログリッド・エネルギーシステム個別設計", "short": "負荷、水素源、設置条件に合わせて、燃料電池・蓄電池・エネルギー管理を統合。", "status": "個別設計｜導入検討受付中"},
-   "uav-power": {"name": "ドローン用燃料電池電源ユニット（HPU）", "short": "マルチローター型をはじめとするドローン向けの燃料電池電源ユニット。飛行時間の延長を目指しています。", "status": "技術相談受付中"},
-   "motor": {"name": "ドローン用モーターシリーズ", "short": "ドローン用ブラシレスモーター。2810・2812・3115・4006・5008の5機種。", "status": "技術相談受付中"},
- },
- "pages": {
-  "home": {
-   "title": "水素燃料電池発電システム・ドローン用動力ソリューション｜崇瀚動能 CHONEX",
-   "desc": "台湾・台南の崇瀚動能（CHONEX）は、水素燃料電池発電機（PEFC方式）、水素マイクログリッド、ドローン用燃料電池電源ユニット（HPU）、ドローン用モーターを開発しています。技術相談を受け付けています。",
-   "h1a": "水素燃料電池", "h1b": ["発電システム・", "ドローン用", "動力ソリューション"],
-   "tagline": "バッテリーのエネルギーを核に、水素の未来をフルパワーで。",
-   "intro": "崇瀚動能は固体高分子形燃料電池（PEFC）のシステム統合に取り組み、可搬型発電機、個別設計のマイクログリッド、ドローン用燃料電池電源ユニット（HPU）、ドローン用モーターを開発しています。供給状況は各製品ページでご確認ください。",
-   "btn1": "製品一覧を見る", "btn2": "技術相談・お問い合わせ",
-   "facts": [("所在地", "台湾・台南"), ("中核技術", "PEFCシステムの統合"), ("製品", "発電機・マイクログリッド・ドローン動力・モーター"), ("対応言語", "中文・English・日本語")],
-   "products_h": "製品一覧",
-   "products_p": "仕様は技術部門の承認後に掲載します。未掲載の仕様についてはお問い合わせください。",
-   "tests_h": "試験・検証記録",
-   "tests_p": "自社試験および公開デモンストレーションの記録です。第三者検証が完了した項目は別途表示します。",
-   "tests_cols": ["公開日", "項目", "区分"],
-   "tests": [("2026-05-13", "REALIZE株式会社社長のご来訪。発電機、水素ドローン、ドローン用モーターを実機で紹介", "来訪・技術交流"),
-             ("2026-03-12", "マルチローター型水素ドローンの実機試験飛行", "自社試験"),
-             ("2026-02-18", "京都の展示会でドローン用モーターの実機稼働デモ", "展示会")],
-   "apps_h": "用途",
-   "apps_label": "想定用途",
-   "apps": [("産業設備の非常用電源", "停電時に重要設備へ電力を供給します。蓄電池との併用も検討できます。"),
-            ("移動用電源", "建設現場、イベント、屋外作業など系統電力が使えない場所に。"),
-            ("副生水素の活用", "化学工場の副生水素を電力に変える統合案を個別に検討します。"),
-            ("ドローン点検", "パイプライン、電力設備、山間部などの民生用点検。")],
-   "news_h": "ニュース・国際交流",
-   "news": [("2026-05-13", "REALIZE株式会社社長がご来訪", "REALIZE株式会社社長をはじめとする視察団がご来訪。水素燃料電池発電機、水素ドローン、ドローン用モーターを実機で紹介し、水素技術と市場について意見交換を行いました。", None),
-            ("2026-03-12", "マルチローター型水素ドローンが試験飛行を完了", "自社で開発・統合したマルチローター型水素ドローンが実機試験飛行を完了し、工商時報（中国語）で報道されました。", ("工商時報の記事を読む", MEDIA_URL)),
-            ("2026-02-18", "京都の展示会でドローン用モーターを展示", "京都の展示会でドローン用モーターの実演を行い、海外のバイヤーと意見を交わしました。", None)],
-   "company_h": "会社概要",
-   "company_p": "崇瀚動能科技股份有限公司（CHONEX）は台湾・台南を拠点に、水素発電・動力製品を担当しています。精密加工と部品製造は関連会社の上元先進（HiPrime Advanced）が担当します。",
-   "company_more": "会社概要を見る",
-   "contact_h": "技術相談・お問い合わせ",
-   "contact_p": "ご検討中の製品、用途、時期をお知らせください。担当者よりできるだけ早くご連絡いたします。",
-   "contact_btn": "お問い合わせへ",
-  },
-  "generator": {
-   "title": "3 kWシリーズ 可搬型水素燃料電池発電機｜崇瀚動能 CHONEX",
-   "desc": f"崇瀚動能の3 kWシリーズ可搬型水素燃料電池発電機は、連続定格出力 {GENERATOR_CONTINUOUS}、最大出力 {GENERATOR_MAXIMUM}。移動用・非常用電源に適しています。",
-   "power": [("連続定格出力", GENERATOR_CONTINUOUS), ("最大出力", GENERATOR_MAXIMUM)],
-   "spec_pending": "最大出力の持続時間、運転時間および試験条件は現在確認中です。最新の資料はお問い合わせフォームからご請求ください。",
-   "lead": "固体高分子形燃料電池（PEFC）で水素を電力に変換します。燃料を燃やさないため、発電時にCO₂を直接排出せず、主に水と熱が発生します。ライフサイクル全体の排出量は水素の製造方法によって異なります。建設現場やイベント会場、屋外作業での電源や、迅速な設置が求められる非常用電源に適しています。",
-   "diagram": ["水素ボンベ", "減圧・供給", "燃料電池（PEFC）", "電力変換", "負荷機器"],
-   "sections": [("用途", ["建設現場・屋外作業の移動用電源", "イベント・仮設会場の電源", "重要設備の非常用電源"]),
-                ("ご相談いただける項目", ["出力仕様と接続方法", "運転時間と水素使用量の試算", "現地での水素供給方法"])],
-  },
-  "microgrid": {
-   "title": "水素燃料電池マイクログリッド・エネルギーシステム個別設計｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能は、負荷、水素源、設置条件に合わせて燃料電池、蓄電池（BESS）、エネルギー管理システム（EMS）を統合する水素マイクログリッドを個別に設計します。導入検討のご相談を受け付けています。",
-   "lead": "電力負荷、水素の供給条件、設置スペースに応じて、燃料電池、蓄電システム（BESS）、エネルギー管理システム（EMS）の組み合わせを検討します。システム容量は案件ごとに計画します。",
-   "diagram": ["水素源", "燃料電池発電ユニット", "エネルギー管理（EMS）", "蓄電池（BESS）", "負荷"],
-   "sections": [("システム構成", ["燃料電池発電ユニット", "蓄電システム（BESS）", "エネルギー管理システム（EMS）", "水素供給・貯蔵の統合"]),
-                ("水素供給・貯蔵の統合", ["現地の水素源に合わせた供給・貯蔵・安全管理の計画", "化学工場の副生水素活用の実現可能性検討"]),
-                ("検討項目", ["必要電力と負荷変動", "想定運転時間", "設置スペースと現地条件", "水素源と純度", "自立運転・系統連系の要否"]),
-                ("導入フロー", ["技術検討", "システム設計", "お見積り", "納入"]),
-                ("法令について", ["設置地域、設備、用途に応じて適用法令を確認します"])],
-   "cta": "導入について相談する",
-  },
-  "uav-power": {
-   "title": "ドローン用燃料電池電源ユニット（HPU）｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能のドローン用燃料電池電源ユニット（HPU）。2026年にマルチローター型水素ドローンの試験飛行を完了しました。仕様は確認中です。",
-   "lead": "マルチローター型をはじめとするドローン向けの水素燃料電池電源ユニットです。燃料電池スタック、高圧水素容器、減圧供給モジュールで構成され、飛行時間の延長と補給時間の短縮を目指しています。",
-   "diagram": ["高圧水素容器", "減圧・供給", "燃料電池スタック", "電力出力", "推進モーター"],
-   "sections": [("開発記録", ["2026年3月：マルチローター型水素ドローンの実機試験飛行を完了（自社試験）"]),
-                ("対象機体", ["マルチローター型ドローン", "その他の機体（ご要望に応じて検討）"])],
-  },
-  "motor": {
-   "title": "ドローン用モーターシリーズ 2810・2812・3115・4006・5008｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能のドローン用モーターシリーズ。ドローン用ブラシレスモーター5機種（2810・2812・3115・4006・5008）。仕様は確認後に掲載します。",
-   "lead": "屋外での使用を想定したドローン用ブラシレスモーターです。各機種の寸法、KV値、推力、効率は現在確認中です。",
-   "models_h": "機種",
-   "sections": [("展示記録", ["2026年2月：京都の展示会で実機稼働デモンストレーション"]),
-                ("ご相談いただける項目", ["寸法と取付方法", "KV値・推力・効率", "適合機体とプロペラ"])],
-  },
-  "about": {
-   "title": "会社概要｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能科技股份有限公司（CHONEX）の会社概要。台湾・台南で水素燃料電池発電システムとドローン用動力製品を開発。精密加工は関連会社の上元先進が担当。",
-   "rows": [("社名", "崇瀚動能科技股份有限公司（CHONEX）"), ("所在地", "台湾・台南"),
-            ("事業内容", "水素燃料電池発電機（PEFC方式）、水素マイクログリッドの統合、ドローン用燃料電池電源ユニット、ドローン用モーター"),
-            ("関連会社", "上元先進／HiPrime Advanced（CNC精密加工、板金、溶接、ベローズ、装置ユニットの受託組立）"),
-            ("お問い合わせ", EMAIL)],
-   "brand_h": "ブランドの意味",
-   "brand": [("O｜バッテリーのエネルギー核", "上部の緑はフル充電、下部の赤は確かな土台を表し、安定・安全・信頼のエネルギーを象徴します。"),
-             ("X｜エネルギー出力", "エネルギーの変換と出力を表し、水素を機器や機体を動かす力に変えます。")],
-   "brand_motto": "Power • People • Progress",
-   "intl_h": "国際交流",
-   "intl": ["2026年5月：REALIZE株式会社社長のご来訪（来訪・技術交流）", "2026年2月：京都の展示会で実機展示"],
-   "group_h": "グループ内の分担",
-   "group": "崇瀚動能は水素発電・動力製品を担当し、CNC精密加工、板金、溶接、ベローズ、装置ユニットの受託組立は関連会社の上元先進が担当しています。",
-   "group_link": "上元先進のサイトへ",
-  },
-  "contact": {
-   "title": "技術相談・お問い合わせ｜崇瀚動能 CHONEX",
-   "desc": "水素燃料電池発電機、水素マイクログリッド、ドローン用燃料電池電源ユニット、ドローン用モーターに関するご相談・資料請求。日本語で対応します。",
-   "lead": "以下のフォームにご記入のうえ、メールソフトから送信してください。担当者よりできるだけ早くご連絡いたします。",
-   "f_company": "会社名", "f_country": "国・地域", "f_name": "ご担当者名", "f_email": "メールアドレス",
-   "f_product": "ご希望の製品", "f_purpose": "お問い合わせの目的（1つ以上選択）", "f_message": "ご要望（出力、用途、時期など）",
-   "f_when": "導入予定時期", "f_qty": "予定数量", "f_phone": "電話番号",
-   "required": "必須", "optional": "任意", "choose": "選択してください",
-   "product_other": "その他・未定",
-   "purposes": {"quote": "お見積り依頼", "datasheet": "製品仕様書・資料請求", "evaluation": "システム導入・技術相談", "partner": "販売代理・業務提携", "other": "その他のお問い合わせ"},
-   "submit": "メールソフトを開く",
-   "how": "メールソフトで下書きの内容を確認し、送信してください。メールソフトが開かない場合は、{email} まで直接ご連絡ください。",
-   "err_purpose": "お問い合わせの目的を1つ以上選択してください。",
-   "consent": "メールの送信をもって、当社の{policy}をお読みいただいたものとします。",
-   "side_h": "その他の連絡方法",
-   "side_email": "メール", "side_line": "LINE（中国語）", "side_tz": "時間帯", "side_tz_v": "UTC+8（台湾）", "side_lang": "対応言語", "side_lang_v": "中文・English・日本語",
-   "mail_subject": "【技術相談】{product}",
-  },
-  "privacy": {
-   "title": "プライバシーポリシー｜崇瀚動能 CHONEX",
-   "desc": "崇瀚動能科技股份有限公司（CHONEX）のプライバシーポリシー。本サイトにおける個人情報の取得と利用について。",
-   "updated": "最終更新：" + UPDATED,
-   "sections": [
-     ("取得する情報", "メール、LINE、または本サイトのお問い合わせページからご連絡いただいた際に、会社名、国、ご担当者名、メールアドレス、電話番号、ご要望など、お客様ご自身が提供された情報を取得します。"),
-     ("利用目的", "お問い合わせへの回答、製品・技術情報の提供、お見積り、およびその後の業務連絡のためにのみ利用します。"),
-     ("アクセス統計", "本サイトでは、全体の閲覧状況を把握するためにCloudflareのアクセス統計を利用しています。個人の特定には利用しません。"),
-     ("保管と保護", "上記の目的に必要な期間のみ保管し、担当者以外のアクセスを制限します。個人情報を販売することはありません。"),
-     ("お客様の権利", "台湾の個人情報保護法に基づき、ご自身の個人情報の照会、閲覧、訂正、利用停止、削除をご請求いただけます。" + EMAIL + " までご連絡ください。"),
-     ("改定", "本ポリシーを改定した場合は、本ページの更新日を変更します。")],
-  },
- },
-}
-
-MOTOR_MODELS = ["2810", "2812", "3115", "4006", "5008"]

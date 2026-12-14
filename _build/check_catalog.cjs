@@ -1,0 +1,143 @@
+const fs=require('fs'),pathlib=require('path');
+async function mock(page){
+  await page.route("**/*", async r=>{
+    let u=new URL(r.request().url());
+    if(u.origin!=='https://cnxpwr.com') return r.abort();
+    let key=u.pathname.slice(1);
+    if(!key||key.endsWith('/'))key+='index.html';
+    let f=pathlib.resolve(root,key);
+    if(!f.startsWith(root+pathlib.sep)||!fs.existsSync(f))return r.fulfill({status:404,body:""});
+    return r.fulfill({path:f});
+  });
+}
+
+const {chromium}=require('playwright'), assert=require('node:assert/strict');
+const root=pathlib.resolve(__dirname,'..');
+const base='https://cnxpwr.com';
+const paths=[...fs.readFileSync(pathlib.join(root,'sitemap.xml'),'utf-8').matchAll(/<loc>([^<]+)/g)].map(x=>x[1]);
+const productKeys=['generator','microgrid','rental','charging','motor','uav-power'];
+async function test(){
+ const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',headless:true});
+ try{
+ const errors=[];
+ assert.equal(paths.length,36);
+ const widths=[320,361,375,390,768,1024,1280,1920];
+ let count=0;
+ async function testWidth(w){
+  const page=await b.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});
+  page.setDefaultTimeout(5000);
+  page.on('pageerror',err=>errors.push(err.message));
+  await mock(page);
+  for(const path of paths){
+   await page.goto(path);
+   const defects=await page.evaluate(async()=>{
+     const fails=[];
+     if(document.documentElement.scrollWidth>innerWidth)fails.push('page overflow '+document.documentElement.scrollWidth);
+     const hdr=document.querySelector('.hdr');
+     if(hdr.scrollWidth>hdr.offsetWidth)fails.push('header overflow');
+     if(document.querySelectorAll('h1').length!==1)fails.push('heading');
+     await Promise.all(Array.from(document.images).map(async im=>{im.loading='eager';try{await im.decode()}catch{fails.push(im.src)}}));
+     const main=document.querySelector('main');
+     for(let a of main.querySelectorAll('a[href^="#"]')){
+       if(!document.getElementById(a.hash.slice(1)))fails.push('broken anchor '+a.href);
+     }
+     if(document.querySelector('.cards')){
+       const cols=getComputedStyle(document.querySelector('.cards')).gridTemplateColumns.split(' ').length;
+       if(cols!==(innerWidth<=620?1:innerWidth<=1000?2:3))fails.push('columns '+cols);
+       for(let el of document.querySelectorAll('.thumbs button')){
+         el.click();
+         const scene=document.getElementById(el.getAttribute('aria-controls'));
+         if(scene.hidden||document.querySelectorAll('.scene:not([hidden])').length!==1)fails.push('slides');
+         const a=scene.querySelector('figcaption').getBoundingClientRect(),b=document.querySelector('.thumbs').getBoundingClientRect();
+         if(a.left<b.right && a.bottom>b.top && a.top<b.bottom)fails.push('caption overlap '+el.ariaLabel);
+       }
+     }
+     return fails;
+   });
+   count++;
+   if(defects.length)errors.push([w,path,defects]);
+  }
+  await page.close();
+ }
+ for(let i=0;i<widths.length;i+=2)await Promise.all(widths.slice(i,i+2).map(testWidth));
+ console.log('Layout, metadata, image decoding, product grid and gallery:',count,'views',errors);
+ const p=await b.newPage({viewport:{width:375,height:840},reducedMotion:'reduce'});
+ p.setDefaultTimeout(5200);await mock(p);
+ for(let prefix of ['/','/en/','/jp/']){
+  let home=base+prefix;
+  await p.goto(home);
+  await p.locator('.mnav summary').click();
+  await p.locator('.mnav-panel a[href$="#products"]').click();
+  assert.equal(await p.locator('.mnav[open]').count(),0);
+  assert.ok(p.url().endsWith('#products'));
+  let links=await p.locator('.directions a').evaluateAll(l=>l.map(a=>a.href));
+  for(let key of productKeys){
+   await p.goto(home+key+'/');
+   const set=[...new Set(await p.locator('main .btns a').evaluateAll(l=>l.map(a=>a.href)))];
+   let purposes=key==='rental'?['rental']:key==='microgrid'?['evaluation']:['quote','datasheet'];
+   assert.deepEqual(set,purposes.map(x=>home+'contact/?product='+key+'&purpose='+x));
+   links.push(...set);
+  }
+  for(let url of links){
+   await p.goto(url);
+   let q=new URL(url).searchParams;
+   assert.equal(await p.locator('select').inputValue(),q.get('product'));
+   assert.equal(await p.locator('[name=purpose]:checked').inputValue(),q.get('purpose'));
+   for(let link of await p.locator('.langs a').evaluateAll(aa=>aa.map(a=>a.href))){
+    let s=new URL(link).searchParams;
+    assert.equal(s.get('product')||'',q.get('product')||'');
+    assert.equal(s.get('purpose'),q.get('purpose'));
+   }
+  }
+  await p.goto(home+'contact/?product=bad&purpose=bad&name=ignore');
+  assert.equal(await p.locator('.langs a[href*="?"]').count(),0);
+  assert.equal(await p.locator('#cnx-online').count(),0);
+  await p.evaluate(()=>{window.attempts=[];navigation.addEventListener('navigate',e=>{e.preventDefault();attempts.push(e.destination.url)})});
+  const submit=p.locator('form button[type=submit]');
+  const fields={company:'A & B',country:'TW',name:'測試',email:'qa+test@example.invalid',when:'TBD',qty:'2',phone:'+000',message:'試験 & test\n#2 + 50%'};
+  for(let [k,v] of Object.entries(fields))await p.locator('[name='+k+']').fill(v);
+  for(let k of ['company','country','name','email']){
+   let input=p.locator('[name='+k+']');
+   await input.fill(k==='email'?'bad':'   ');await submit.click();
+   assert.equal(await p.evaluate(()=>document.activeElement.name),k);await input.fill(fields[k]);
+  }
+  await submit.click();assert.equal(await p.evaluate(()=>document.activeElement.name),'product');
+  await p.selectOption('select','charging');await submit.click();
+  assert.equal(await p.evaluate(()=>document.activeElement.name),'purpose');
+  assert.equal(await p.evaluate(()=>attempts.length),0);
+  await p.check('input[value=rental]');await p.check('input[value=oem]');
+  assert.ok(!await p.locator('#purpose-err').isVisible());
+  await submit.click();
+  const attempts=await p.evaluate(()=>window.attempts);assert.equal(attempts.length,1);
+  const draft=new URL(attempts[0]);
+  const cfg=await p.locator('form').evaluate(el=>JSON.parse(el.dataset.cfg));
+  assert.equal(draft.protocol,'mailto:');assert.equal(draft.pathname,cfg.email);
+  const product=await p.locator('option:checked').textContent();
+  assert.equal(draft.searchParams.get('subject'),cfg.subject.replace('{product}',product));
+  for(let val of [...Object.values(fields),product])assert.ok(draft.searchParams.get('body').replaceAll('\r','').includes(val));
+  console.log('PASS mobile menu, 15 presets, language switch, validation and intercepted mailto',prefix);
+ }
+ const posts=[];
+ await p.route('**/api/inquiry/config',r=>r.fulfill({json:{enabled:true,siteKey:"0x"+"Q".repeat(20)}}));
+ await p.route('**/api/inquiry',r=>{posts.push(r.request().postDataJSON());return r.fulfill({json:{ok:true,inquiryId:'CNX-RFQ-20261214-0001',duplicate:false}})});
+ await p.route('**/turnstile/v0/api.js*',r=>r.fulfill({contentType:'application/javascript',body:"\nwindow.__cnxChallenges=[];\nwindow.turnstile={\n  ready(cb){cb()},\n  render(el,opts){\n    const n=window.__cnxChallenges.push({action:opts.action,cData:opts.cData,sitekey:opts.sitekey});\n    const x=document.createElement('div');x.textContent='Mock verification';x.style.width='150px';el.appendChild(x);\n    setTimeout(()=>opts.callback('mock-token-'+n),30);\n    return 'mock-widget-'+n;\n  },\n  remove(){}\n};\n"}));
+ await p.setViewportSize({width:320,height:900});
+ for(let prefix of ['/','/en/','/jp/']){
+  for(let [key,purpose] of [['rental','rental'],['charging','oem']]){
+   await p.goto(base+prefix+'contact/?product='+key+'&purpose='+purpose);
+   await p.waitForSelector('#cnx-online[data-phase=ready]');
+   for(let [k,v] of Object.entries({company:'Fictional Co.',country:'TW',name:'QA',email:'qa@example.org'}))
+    await p.locator('[name='+k+']').fill(v);
+   await p.locator('#cnx-online button').click();
+   await p.waitForSelector('#cnx-online[data-phase=received]');
+   assert.equal(posts.at(-1).product,key);assert.deepEqual(posts.at(-1).purposes,[purpose]);
+   assert.ok(await p.locator('#cnx-online [role=status]').innerText().then(t=>t.includes('CNX-RFQ-20261214-0001')));
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=320));
+  }
+ }
+ assert.equal(posts.length,6);
+ console.log('PASS 6 mocked online inquiry receipts, all requests intercepted');
+ assert.deepEqual(errors,[]);
+ }finally{await b.close()}
+}
+test().catch(e=>{console.error(e);process.exitCode=1});

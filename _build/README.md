@@ -1,49 +1,43 @@
-# cnxpwr.com 開發說明（V2.3）
+# CHONEX 官網 V2.4
 
-崇瀚動能 CHONEX 官網原始碼。部署：GitHub Pages（`main` 分支，CNAME = cnxpwr.com），前面有 Cloudflare。
-`_build/` 以底線開頭，GitHub Pages 不會發布。
+崇瀚動能 → 業務與品牌行銷 → 官方網站 V2.4 → 產品與解決方案
 
-## 檔案
+## 來源與版本
 
-| 路徑 | 用途 | 可否手改 |
-|---|---|---|
-| `_build/content.py` | 三語所有文字、Email、連結、產品清單（唯一內容來源） | 可 |
-| `_build/build.py` | 產生器：版型、head、結構化資料、sitemap、robots、404 | 可 |
-| `_build/check_site.py` | 驗收檢查 | 可（只能加嚴，不能放寬） |
-| `assets/site.css` | 全站樣式（取代 Tailwind CDN） | 可 |
-| `assets/site.js` | 手機選單與詢價表單（第一階段在訪客的郵件程式建立草稿） | 可 |
-| `assets/favicon.png` | 以新版頁首電池 O 的 CSS 樣式呈現，尺寸 180 × 180 | 保留品牌樣式 |
-| `assets/og-image.png` | 社群分享圖 | 可替換 |
-| `**/index.html`、`404.html`、`sitemap.xml`、`robots.txt` | 產生結果 | **不可手改**，改來源後重建 |
-| `image/` | 舊站圖片，全為 AI 生成或軍用造型，**新版不引用**，保留待 Benson 決定 | 不可引用 |
+- 起點為 main 的 a20e526。發電機採 df09b8b 的確認資料。詢價程式採 30edcc3 的 B09 版本並同步擴充產品和聯絡目的。此版本不調整帳號、DNS、後端開關、憑證或郵件額度。
+- 舊版 24 個語系網址原位更新。新增三語 rental、charging、applications、news，現在共 36 頁。首頁的 #tests 導向消息與實績，其他舊錨點仍可使用。隱私頁保留在頁尾。
+- 產品順序固定為發電機、微電網、租賃、移動充電、馬達、HPU。首頁、頁尾、聯絡選單均從同一清單產生。文件編號不在前台顯示。
+- 首頁主視覺以 X8 起始，另外兩張為發電機及移動充電設備，採手動切換。原始外觀保留，產品圖片僅作示意，不以圖像中的型號或檔名推定規格。能源展會場照與概念圖分開標示。測試照片和供應聲明必須經核准。
+- H-3 以 2.6 kW 為連續輸出，3.0 kW 為最大輸出，雙電壓受合計功率限制。不得從 H-20、H-80 推算額定功率。500 kW 為專案規劃級距。充電輸出、電堆額定輸出與儲能分開確認。
+- 馬達組裝圖僅說明類型，非五款實物認證。定翼圖不代表 VTOL 機構驗證，示意圖不作交付、測試或續航證明。
+- 本版沿用 GitHub Pages 主分支部署。正式發佈須另行核准。上線前檢查 main 是否仍為起點，若變動需重新比對。發佈後驗證 Pages 部署提交、三語頁面、快取及詢價。故障時使用 Git revert 撤銷發佈提交，避免重設共用分支。
 
-## 流程
+## 維護
 
-```bash
-python3 _build/build.py                 # 重建 24 頁
-python3 _build/check_site.py            # 靜態檢查
-python3 _build/check_site.py --browser  # 加做各寬度、手機選單及詢價測試
+| 路徑 | 用途 |
+|---|---|
+| _build/content.py | 三語資料、型號、文案、已核准的聯絡方式 |
+| _build/build.py | 產生 36 個靜態頁、語系標籤、結構化資料、404 和 sitemap |
+| assets/site.css、assets/site.js | 共用樣式、手機選單、手動主視覺與郵件草稿 |
+| assets/catalog/ | 現行 WebP 素材，前台不引用舊 image/ 路徑 |
+| _build/inquiry/ | B09 原始碼、設定範本與隔離驗收，後端須單獨發佈 |
+| _build/check_site.py、_build/check_catalog.cjs | 重建比對、語系、導覽、詢價與版面驗收 |
+
+修改來源後重建，勿手改輸出頁。不得提交客戶資料、已填寫的資料需求表、憑證或正式設定。網頁公開文案由品牌負責人核准，工程負責人核對規格與圖說，網站維護人員重建及記錄驗收結果。
+
+## 驗收
+
+在專案根目錄執行。瀏覽器驗收使用 Node.js、Playwright 和 Chrome，或設定 CHROME_CHANNEL。所有網路請求由本機測試攔截，資料、驗證和回執均為模擬。另可用 Python Playwright 執行 check_site.py --browser 及 inquiry/frontend/test_browser.py。
+
+```sh
+python3 _build/build.py
+python3 _build/check_site.py
+node _build/check_catalog.cjs
+node _build/inquiry/test.cjs
+node _build/inquiry/worker/test.mjs
+node _build/inquiry/frontend/test.mjs
+node _build/inquiry/frontend/test-release.mjs
+node _build/inquiry/qa/test-staging.mjs
 ```
 
-全部 PASS 才提交。本批 B03 沿用 `v2.3-gpt-2` 開發。未經 Benson 另行核准，不合併或部署。
-
-## 第 14 步驗收（2026-12-14）
-
-- 環境需要 Python 3、Playwright 及 Chromium。瀏覽器測試使用本機 127.0.0.1 的 8799 連接埠，封鎖遠端字型。請在乾淨的工作副本中驗收，因為檢查會重建產物。
-- 靜態檢查涵蓋三語網址、首頁 H1、區塊順序、供應聲明、舊圖路徑、語言切換、各頁 hreflang 及 sitemap。24 頁、404、sitemap 和 robots 均須與重建結果逐位元組一致。
-- 瀏覽器測試保留 320、375、390、768、1024、1280、1920 px 全頁檢查。另測 361 px 頁首及手機選單收合。
-- 詢價測試涵蓋產品頁連結、預選、切換語言、必填與選填、聯絡目的、錯誤焦點、郵件收件者、主旨和內文。測試使用虛構欄位，攔截 mailto 導向，並不寄信。
-- 產品頁連至詢價頁時，只有有效的 product 和 purpose 預選值可帶至另一語言。訪客輸入的其他欄位不寫入網址。郵件須由訪客在郵件程式內確認並寄出。若腳本未載入，按鈕維持停用，訪客可使用頁面上的信箱連結。
-
-## B03 發電機功率（2026-12-14）
-
-- Benson 已確認額定連續輸出功率與最大輸出功率。數值集中於 `content.py` 的 `GENERATOR_CONTINUOUS` 和 `GENERATOR_MAXIMUM`，三語首頁產品卡、發電機規格表與頁面摘要共用。
-- 「3 kW 系列」保留為系列名稱。最大輸出的持續時間、運轉時間及測試條件仍待確認。靜態驗收核對兩項功率、順序及待確認說明。
-- `DATA_REQUEST.md` 僅保留空白範本。填寫內容不得提交至公開儲存庫。
-
-## 規則摘要
-
-- 只公開 Benson 核准的資料；未確認規格寫「確認中，可透過技術詢價索取」。
-- 不用 AI 圖冒充產品、測試、團隊或客戶。實拍照片圖說格式：`類型｜日期｜地點｜說明`。
-- 禁用宣稱見 `check_site.py` 的 `BANNED`。
-- 三語同步修改，語言切換須對應同一頁。
+B09 的郵件程式入口由訪客確認後寄送。線上送出僅在正式網域取得有效啟用設定時出現。若後端仍使用四類產品與五種目的的舊清單，先同步驗證三端選項，再另行驗收及核准啟用。不得以離線模擬替代實際收件、回讀及去重驗收。
