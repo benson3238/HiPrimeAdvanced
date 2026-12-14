@@ -245,7 +245,7 @@ T["en"] = {
             ("UAV inspection", "Civilian inspection of pipelines, power facilities and mountain areas.")],
    "news_h": "News & International Exchange",
    "news": [("2026-05-13", "Visit by the President of REALIZE Corporation (Japan)", "A delegation led by the President of REALIZE Corporation visited CHONEX. We demonstrated hydrogen fuel cell generators, a hydrogen-powered UAV and UAV motors, and exchanged views on hydrogen technology and markets.", None),
-            ("2026-03-12", "Hydrogen-powered multirotor UAV completes test flight", "The Commercial Times reported on the test flight of the hydrogen-powered multirotor UAV developed by our team.", ("Read the Commercial Times article", MEDIA_URL)),
+            ("2026-03-12", "Hydrogen-powered multirotor UAV completes test flight", "The Commercial Times reported on the test flight of the hydrogen-powered multirotor UAV developed by our team.", ("Read the Commercial Times article (in Chinese)", MEDIA_URL)),
             ("2026-02-18", "UAV motors demonstrated in Kyoto, Japan", "We demonstrated our UAV motors at an exhibition in Kyoto, Japan, and discussed them with international buyers.", None)],
    "company_h": "Company Overview",
    "company_p": "Based in Tainan, Taiwan, CHONEX (崇瀚動能科技股份有限公司) develops hydrogen power and propulsion systems. Our affiliate HiPrime Advanced handles precision machining and component manufacturing.",
