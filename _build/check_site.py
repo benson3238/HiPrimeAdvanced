@@ -145,6 +145,11 @@ def static_checks():
             fail(p, "hreflang", hl)
         t = re.search(r"<title>(.*?)</title>", s).group(1)
         d = re.search(r'name="description" content="([^"]*)"', s).group(1)
+        # Guard the brand in the rendered page, social tags and structured data.
+        if "崇瀚動力" in re.sub(r"\s+", "", unescape(s)) or "CHONEX" not in t:
+            fail(p, "wrong company name or missing CHONEX title")
+        if p == "index.html" and ("崇瀚動能 CHONEX" not in t or "崇瀚動能" not in d):
+            fail(p, "homepage title or description is missing the approved Chinese brand")
         titles.setdefault(t, []).append(p); descs.setdefault(d, []).append(p)
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
