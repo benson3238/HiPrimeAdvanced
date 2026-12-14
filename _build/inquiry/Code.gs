@@ -215,7 +215,10 @@ function json_(o){return ContentService.createTextOutput(JSON.stringify(o)).setM
 function doGet(){return json_({ok:false,code:"METHOD_NOT_ALLOWED"})}
 
 function doPost(e){
-  try{return json_(handle_(e&&e.postData?e.postData.contents:null,config_(),{now:()=>Date.now(),owner:()=>Session.getEffectiveUser().getEmail(),sign:signGas_,open:storeGas_,lock:lockGas_,mail:mailGas_}))}
+  try{
+    const cfg=config_();
+    if(typeof testWindowAllowed_==="function"&&!testWindowAllowed_(cfg))return json_({ok:false,code:"DISABLED"});
+    return json_(handle_(e&&e.postData?e.postData.contents:null,cfg,{now:()=>Date.now(),owner:()=>Session.getEffectiveUser().getEmail(),sign:signGas_,open:storeGas_,lock:lockGas_,mail:mailGas_}))}
   catch(_){return json_({ok:false,code:"BACKEND_ERROR"})}
 }
 

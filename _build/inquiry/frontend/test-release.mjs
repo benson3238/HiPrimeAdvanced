@@ -90,3 +90,5 @@ for(const [prefix,policy] of [["","結案日起保留兩年"],["en/","two years 
   assert(contact.includes("inquiry-live.mjs")&&!contact.includes("inquiry-preview.mjs"));
 }
 console.log("PASS three-language privacy, two-year review and production loader");
+
+await import("../qa/test-staging.mjs");
