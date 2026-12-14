@@ -82,3 +82,11 @@ const invalid=createInquiryClient_(cfg,origin,{render:()=>{},collect:()=>({...da
 assert.equal(await invalid.submit(),false);
 assert.equal(invalid.getState().code,"INVALID_INPUT");
 console.log("PASS live-mode client / Worker / Apps Script offline: real HMAC, post-write timeout, retry, one mock row");
+
+for(const [prefix,policy] of [["","結案日起保留兩年"],["en/","two years after"],["jp/","完了した日から2年間"]]){
+  const privacy=source("../../../"+prefix+"privacy/index.html");
+  assert(privacy.includes(policy)&&privacy.includes("Cloudflare Turnstile"));
+  const contact=source("../../../"+prefix+"contact/index.html");
+  assert(contact.includes("inquiry-live.mjs")&&!contact.includes("inquiry-preview.mjs"));
+}
+console.log("PASS three-language privacy, two-year review and production loader");
