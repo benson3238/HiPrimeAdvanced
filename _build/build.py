@@ -212,9 +212,10 @@ def page_home(lang):
     for pr in PRODUCTS:
         x = t["products"][pr]
         summary = ""
-        if "power" in t["pages"][pr]:
+        product = t["pages"][pr]
+        if "power" in product:
             items = "".join(f"<div><dt>{E(label)}</dt><dd>{E(value)}</dd></div>"
-                            for label, value in t["pages"][pr]["power"])
+                            for label, value in [*product["power"], product["weight"]])
             summary = f'<dl class="power-summary">{items}</dl>'
         cards += f"""<a class="card" href="{rel(lang, pr)}"><span class="ico">{ICONS[pr]}</span>
 <span class="tag">{E(x['status'])}</span><h3>{E(x['name'])}</h3><p>{E(x['short'])}</p>{summary}<span class="more">{E(t['learn'])} →</span></a>"""
@@ -271,15 +272,15 @@ def page_product(lang, page):
     cta_text = p.get("cta", t["ask_product"])
     spec = ""
     if page != "microgrid":
-        table = ""
+        details = ""
         if "power" in p:
-            specs = [p["model"], *p["power"], *p["ac"]]
+            specs = [p["model"], *p["power"], *p["ac"], p["weight"]]
             rows = "".join(f'<tr><th scope="row">{E(label)}</th><td>{E(value)}</td></tr>'
                            for label, value in specs)
-            table = (f'<table class="power-spec" aria-label="{E(x["name"])}">'
-                     f'<tbody>{rows}</tbody></table>')
+            details = (f'<table class="power-spec" aria-label="{E(x["name"])}">'
+                       f'<tbody>{rows}</tbody></table><p>{E(p["runtime"])}</p>')
         spec = '<section class="block spec"><h2>%s</h2>%s<p>%s</p><a class="more" href="%s">%s →</a></section>' % (
-            E(t["spec_pending_title"]), table, E(p.get("spec_pending", t["spec_pending"])),
+            E(t["spec_pending_title"]), details, E(p.get("spec_pending", t["spec_pending"])),
             contact_link(lang, page, "datasheet"), E(t["pages"]["contact"]["purposes"]["datasheet"]))
     return f"""{crumbs(lang, page)}
 <section class="phero"><div class="wrap">

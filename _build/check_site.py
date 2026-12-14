@@ -39,25 +39,37 @@ ANCHORS = ["brand-concept", "products", "tests", "applications", "news", "compan
 
 
 def check_generator_power(path, source, lang, slug):
-    # B03, 2026-12-14: verify model, both power ratings, AC voltage and frequency.
+    # B03, 2026-12-14: check H-3 ratings, simultaneous AC outputs, approximate weight and run time.
     if slug not in ("", "generator/"):
         return
     generator = T[lang.split("-")[0]]["pages"]["generator"]
     labels = [label for label, _ in generator["power"]]
     expected = list(zip(labels, ("2.6 kW", "3.0 kW")))
     model, voltage, frequency = "H-3", "110 V / 220 V", "60 Hz"
+    mode, weight, card_wording, depleted = {
+        "zh-TW": ("可同時輸出", "約 40 kg", "可同時輸出", "氫氣耗盡"),
+        "en": ("Simultaneous", "Approx. 40 kg", "simultaneous", "hydrogen supply is depleted"),
+        "ja": ("対応", "約 40 kg", "同時に出力", "水素がなくなるまで"),
+    }[lang]
     if not slug:
         card = re.search(r'<a class="card" href="/' + PREFIX[lang] + r'generator/">(.*?)</a>', source, re.S)
         block = card[1] if card else ""
         pairs = re.findall(r"<dt>([^<]+)</dt><dd>([^<]+)</dd>", block)
-        if not all(value in block for value in (model, voltage, frequency)):
-            fail(path, "missing generator model or AC output on card")
+        expected.append((generator["weight"][0], weight))
+        if not all(value in block for value in (model, voltage, frequency, card_wording)):
+            fail(path, "missing generator model or simultaneous AC output on card")
     else:
         spec = re.search(r'<section class="block spec">(.*?)</section>', source, re.S)
         block = spec[1] if spec else ""
         pairs = re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', block)
+        ac = generator["ac"]
         expected = [(generator["model"][0], model), *expected,
-                    (generator["ac"][0][0], voltage), (generator["ac"][1][0], frequency)]
+                    (ac[0][0], voltage), (ac[1][0], mode), (ac[2][0], frequency),
+                    (generator["weight"][0], weight)]
+        runtime = generator.get("runtime", "")
+        if (runtime not in unescape(block) or "2.6 kW" not in runtime
+                or "3.0 kW" in runtime or depleted not in runtime):
+            fail(path, "run time must refer to rated continuous output only")
         if not generator.get("spec_pending") or generator["spec_pending"] not in unescape(block):
             fail(path, "missing generator duration and test conditions notice")
     if len(labels) != 2 or pairs != expected:
