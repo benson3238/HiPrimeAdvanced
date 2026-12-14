@@ -16,6 +16,30 @@
     });
   }
 
+  var chooser = document.querySelector('.thumbs');
+  if (chooser) {
+    var buttons = Array.from(chooser.querySelectorAll('button'));
+    function select(button) {
+      buttons.forEach(function (b) {
+        var current = b === button;
+        b.setAttribute('aria-pressed', String(current));
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !current;
+      });
+    }
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () {select(button);});
+      button.addEventListener('keydown', function (event) {
+        if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        var next = buttons[(index + (event.key === 'ArrowLeft' ? -1 : 1) + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    chooser.hidden = false;
+  }
+
+
   var form = document.getElementById('inquiry');
   if (!form) return;
   var cfg = JSON.parse(form.dataset.cfg);

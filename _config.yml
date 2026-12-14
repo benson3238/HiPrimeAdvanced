@@ -1,0 +1,5 @@
+# Keep prior artwork in version control, outside the V2.4 Pages output.
+exclude:
+  - image
+  - assets/og-image.png
+  - _build

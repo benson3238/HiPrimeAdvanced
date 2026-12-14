@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cnxpwr.com 靜態網站產生器（V2.3）。
+"""cnxpwr.com 靜態網站產生器（V2.4）。
 用法：在專案根目錄執行  python3 _build/build.py
 輸出：各語系頁面、404.html、sitemap.xml、robots.txt、assets/。
 _build 資料夾以底線開頭，GitHub Pages（Jekyll）不會發布。
@@ -11,9 +11,7 @@ from content import *  # noqa
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 E = html.escape
 OUT_DIR = {"zh": "", "en": "en", "ja": "jp"}
-PAGE_TYPE = {"home": "home", "generator": "product", "microgrid": "product", "uav-power": "product",
-             "motor": "product", "about": "about", "contact": "contact", "privacy": "privacy"}
-PRODUCTS = ["generator", "microgrid", "uav-power", "motor"]
+PAGE_TYPE = {key: "product" if key in PRODUCTS else key for key in PAGES}
 FONTS = {
  "zh": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700",
  "en": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900",
@@ -37,14 +35,6 @@ def logo(lang):
             '<span class="logo-sub">POWER SYSTEMS <b>|</b> %s</span></a>') % (rel(lang, "home"), E(T[lang]["brand_sub"]))
 
 
-ICONS = {
- "generator": '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="30" height="24" rx="3"/><path d="M36 22h6v8h-6M12 20h18M12 26h18M12 32h10"/><path d="M20 6l-4 8h6l-3 6" class="a"/></svg>',
- "microgrid": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5" class="a"/><circle cx="8" cy="10" r="4"/><circle cx="40" cy="10" r="4"/><circle cx="8" cy="38" r="4"/><circle cx="40" cy="38" r="4"/><path d="M11 13l9 8M37 13l-9 8M11 35l9-8M37 35l-9-8"/></svg>',
- "uav-power": '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14l20 20M34 14L14 34"/><circle cx="12" cy="12" r="6"/><circle cx="36" cy="12" r="6"/><circle cx="12" cy="36" r="6"/><circle cx="36" cy="36" r="6"/><rect x="19" y="19" width="10" height="10" rx="2" class="a"/></svg>',
- "motor": '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16"/><circle cx="24" cy="26" r="9"/><path d="M24 4v13" class="a"/><path d="M14 40l-4 4M34 40l4 4"/></svg>',
-}
-
-
 def head(lang, page):
     p = T[lang]["pages"][page]
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
@@ -64,17 +54,17 @@ def head(lang, page):
 <meta property="og:title" content="{E(p['title'])}">
 <meta property="og:description" content="{E(p['desc'])}">
 <meta property="og:url" content="{url(lang, page)}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{SITE}/assets/catalog/{MEDIA.get(page, "x8")}.webp">
+
 <meta property="og:locale" content="{LANGS[lang]['og']}">{og_alt}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#121413">
+<meta name="theme-color" content="#0B0D10">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 <script type="application/ld+json">{json.dumps(jsonld(lang, page), ensure_ascii=False)}</script>
 </head>
 <body class="lang-{lang}">
@@ -86,7 +76,7 @@ def header(lang, page):
     t = T[lang]
     home = rel(lang, "home")
     def navhref(h):
-        return home + h if h.startswith("#") else rel(lang, "about")
+        return home + h if h.startswith("#") else rel(lang, h)
     nav = "".join('<a href="%s">%s</a>' % (navhref(h), E(n)) for n, h in t["nav"])
     langs = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
         rel(l, page), LANGS[l]["hreflang"], LANGS[l]["html"], ' aria-current="true"' if l == lang else "", E(LANGS[l]["label"])) for l in LANGS)
@@ -122,9 +112,9 @@ def footer(lang):
 <li><a href="{rel(lang,'privacy')}">{E(t['privacy'])}</a></li>
 <li><a href="{LINE_URL}" rel="noopener" target="_blank">{E(t['line'])}</a></li></ul></div>
 </div>
-<div class="wrap foot-base"><span>© 2026 {E(t['company'])}{'　' if lang!='en' else '. '}{E(t['rights'])}</span><span class="motto">Power • People • Progress</span></div>
+<div class="wrap foot-base"><span>© 2026 {E(t['company'])}{'　' if lang!='en' else '. '}{E(t['rights'])}</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=24" defer></script>
 </body>
 </html>
 """
@@ -164,13 +154,13 @@ def jsonld(lang, page):
             chain.append((p["title"].split("｜")[0].split(" | ")[0], url(lang, page)))
         for i, (n, u) in enumerate(chain):
             bc["itemListElement"].append({"@type": "ListItem", "position": i + 1, "name": n, "item": u})
-        if page in ("generator", "uav-power", "motor"):
+        if page in ("generator", "uav-power", "motor", "charging"):
             graph = [{"@type": "Product", "name": t["products"][page]["name"], "description": p["desc"],
                       "brand": {"@type": "Brand", "name": "CHONEX"}, "manufacturer": {"@id": SITE + "/#org"},
                       "url": url(lang, page)}, bc]
-        elif page == "microgrid":
+        elif page in ("microgrid", "rental"):
             graph = [{"@type": "Service", "name": t["products"][page]["name"], "description": p["desc"],
-                      "provider": {"@id": SITE + "/#org"}, "serviceType": "Hydrogen fuel cell microgrid system integration",
+                      "provider": {"@id": SITE + "/#org"}, "serviceType": T["en"]["products"][page]["name"],
                       "url": url(lang, page)}, bc]
         elif page == "about":
             graph = [dict(webpage, **{"@type": "AboutPage"}), org, bc]
@@ -181,136 +171,207 @@ def jsonld(lang, page):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
-def lst(items):
-    return "<ul class='ticks'>" + "".join("<li>%s</li>" % E(i) for i in items) + "</ul>"
+def photo(key,alt,early=False,small=False):
+    dual=key in ('generator','charging','x8','expo')
+    base='/assets/catalog/'+key
+    tiny=base+'-sm.webp'
+    src=tiny if dual and small else base+'.webp'
+    responsive=f' srcset="{tiny} 768w, {base}.webp 1680w" sizes="(max-width:760px) 100vw, 64vw"' if dual and not small else ''
+    priority='fetchpriority="high"' if early else 'loading="lazy"'
+    return f'<img src="{src}"{responsive} alt="{E(alt)}" {priority} decoding="async">'
 
 
-def flow(lang, page):
-    t = T[lang]
-    d = t["pages"][page]["diagram"]
-    if page == "microgrid":
-        src, fc, ems, bess, load = d
-        body = (f'<div class="mg"><ol class="flow"><li>{E(src)}</li><li>{E(fc)}</li><li class="hl">{E(BUS[lang])}</li><li>{E(load)}</li></ol>'
-                f'<div class="mg-sub"><div class="box2"><b>{E(bess)}</b><span>⇅ {E(BUS[lang])}</span></div>'
-                f'<div class="box2 dash"><b>{E(ems)}</b><span>{E(EMS_NOTE[lang])}</span></div></div></div>')
-    else:
-        body = '<ol class="flow">' + "".join('<li%s>%s</li>' % (' class="hl"' if i == 2 else "", E(x)) for i, x in enumerate(d)) + "</ol>"
-    return f'<figure class="diagram">{body}<figcaption>{E(t["illustration"])}</figcaption></figure>'
+def label(text):
+    return '<p class="eyebrow">'+E(text)+'</p>'
 
 
-def contact_link(lang, page, purpose="quote"):
-    return rel(lang, "contact") + "?product=%s&purpose=%s" % (page, purpose)
+def lead(t,english,key,href=''):
+    a=f'<a class="more" href="{href}">{E(t["more"])} <span aria-hidden="true">→</span></a>' if href else ''
+    return f'<div class="section-head"><div>{label(english)}<h2>{E(t[key])}</h2></div>{a}</div>'
 
 
-# ---------------------------------------------------------------- pages
+def dl(items, cls='metrics'):
+    return f'<dl class="{cls}">'+''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k,v in items)+'</dl>'
+
+
+def inquiry(lang,key,purpose):
+    return f'{rel(lang,"contact")}?product={key}&amp;purpose={purpose}'
+
+
+def ctas(lang,key):
+    t=T[lang]
+    purpose={'rental':'rental','microgrid':'evaluation'}.get(key,'quote')
+    name={'rental':t['rental_cta'],'microgrid':t['project_cta']}.get(key,t['ask_product'])
+    a=f'<a class="btn btn-primary" href="{inquiry(lang,key,purpose)}">{E(name)} <span aria-hidden="true">↗</span></a>'
+    if key not in ('rental','microgrid'):
+        a+=f'<a class="btn btn-ghost" href="{inquiry(lang,key,"datasheet")}">{E(t["purpose"][5])}</a>'
+    return '<div class="btns">'+a+'</div>'
+
+
+def band(lang):
+    t=T[lang]
+    opts=''.join(f'<a href="{inquiry(lang,key,purpose)}">{E(name)} <span aria-hidden="true">↗</span></a>'
+                 for key,purpose,name in zip(('','rental','microgrid','other','other'),PURPOSES,t['purpose']))
+    return f'<section id="contact" class="sec band"><div class="wrap duo"><div>{label("CONTACT")}<h2><a href="{rel(lang,"contact")}">{E(t["cta"])}</a></h2><p>{E(t["ask"])}</p></div><div class="directions">{opts}</div></div></section>'
+
+
+def hero(lang):
+    t=T[lang]
+    items=['generator','charging','uav-power']
+    views,buttons=[],[]
+    for i,key in enumerate(items):
+        active=i==2
+        title=E(t['chooser'][i])
+        img=photo(MEDIA[key],t['products'][key]['alt'],active)
+        hidden='' if active else ' hidden'
+        views.append(f'<figure class="scene {key}" id="slide-{i}"{hidden}>{img}<figcaption><a href="{rel(lang,key)}">{title} <span>↗</span></a><small>{t["illustration"]}</small></figcaption></figure>')
+        buttons.append(f'<button type="button" aria-controls="slide-{i}" aria-label="{title}" aria-pressed="{str(active).lower()}">{photo(MEDIA[key],t["products"][key]["alt"],small=True)}</button>')
+    title=''.join('<span>'+E(s)+'</span>' for s in t['headline'].split('|'))
+    over='CHONEX POWER SYSTEMS' if lang=='en' else BRAND
+    return f"""<section id="brand-concept" class="hero">
+<div class="hero-in">
+<div class="hero-copy">{label(over)}<h1>{title}</h1><p class="lead">{E(t['intro'])}</p>
+<div class="btns"><a class="btn btn-blue" href="#products">{E(t['explore'])} <span aria-hidden="true">↓</span></a><a class="btn btn-primary" href="{rel(lang,'contact')}">{E(t['cta'])} <span aria-hidden="true">↗</span></a></div></div>
+<div class="showcase" aria-live="polite">{''.join(views)}<div class="thumbs" hidden>{''.join(buttons)}</div></div>
+</div></section>"""
+
+
+def cards(lang):
+    t=T[lang]
+    out=[]
+    for i,key in enumerate(PRODUCTS):
+        d=t['products'][key]
+        cap=t['expo_alt'] if key=='rental' else t['illustration']
+        visual=f'<figure>{photo(MEDIA[key],d["alt"],small=True)}<figcaption>{E(cap)}</figcaption></figure>'
+        name=E(d['name'])
+        en=label(LABEL[key]) if lang!='en' else ''
+        tag=['H-3  /  H-20  /  H-80','500 kW · '+t['grid_h'],t['rent_h'][0]+' / '+t['rent_h'][1],t['charges'][1],' · '.join(MOTORS),'HPU  /  X8  /  VTOL'][i]
+        details=''
+        if key=='generator':
+            g=t['pages'][key]
+            details='<div>'+dl([*g['power'],g['weight']],'mini')+'<small>'+E(t['ac_short'])+'</small></div>'
+        out.append(f'<a class="card" href="{rel(lang,key)}">{visual}<div class="card-in">{en}<h3>{name}</h3><p>{E(d["short"])}</p><strong>{E(tag)}</strong>{details}<span class="go">{E(t["learn"])} <span>→</span></span></div></a>')
+    return '<div class="cards">'+''.join(out)+'</div>'
+
+
+def apps(lang):
+    t=T[lang]
+    media=['generator','hydrogen-microgrid-cabinet','hydrogen-powertrain-testbench','charging','x8','uav-control-room','expo','uav-flight-secondary']
+    out=[]
+    for i,(name,detail,key,img) in enumerate(zip(t['apps'],t['use'],APP_TARGETS,media)):
+        cap=t['expo_alt'] if img=='expo' else t['illustration']
+        out.append(f'<a class="app" href="{rel(lang,key)}">{photo(img,cap+" · "+name,small=True)}<div><h3>{E(name)} <span>↗</span></h3><p>{E(detail)}</p><small>{E(t["products"][key]["name"])}</small></div></a>')
+    return '<div class="apps">'+''.join(out)+'</div>'
+
+
+def news(lang,full=False):
+    t=T[lang]
+    out=[]
+    for date,title,details,link in t['events']:
+        read=f'<a class="more" href="{link[1]}" target="_blank" rel="noopener">{E(link[0])} ↗</a>' if link else ''
+        ident='event-'+date
+        if full:
+            body=f'<h3>{E(title)}</h3><p>{E(details)}</p>{read}'
+        else:
+            body=f'<h3><a href="{rel(lang,"news")}#{ident}">{E(title)} <span>→</span></a></h3>'
+        out.append(f'<article id="{ident}"><time datetime="{date}">{date.replace("-",".")}</time><div>{body}</div></article>')
+    return f'<div class="updates"><figure>{photo("expo",t["expo_alt"],full,not full)}<figcaption>{E(t["expo_alt"])}</figcaption></figure><div>{"".join(out)}</div></div>'
+
+
 def page_home(lang):
-    t = T[lang]; p = t["pages"]["home"]
-    facts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), E(b)) for a, b in p["facts"])
-    cards = ""
-    for pr in PRODUCTS:
-        x = t["products"][pr]
-        summary = ""
-        if "power" in t["pages"][pr]:
-            items = "".join(f"<div><dt>{E(label)}</dt><dd>{E(value)}</dd></div>"
-                            for label, value in t["pages"][pr]["power"])
-            summary = f'<dl class="power-summary">{items}</dl>'
-        cards += f"""<a class="card" href="{rel(lang, pr)}"><span class="ico">{ICONS[pr]}</span>
-<span class="tag">{E(x['status'])}</span><h3>{E(x['name'])}</h3><p>{E(x['short'])}</p>{summary}<span class="more">{E(t['learn'])} →</span></a>"""
-    rows = "".join('<tr><td class="num">%s</td><th scope="row">%s</th><td>%s</td></tr>' % (E(a), E(b), E(c)) for a, b, c in p["tests"])
-    cols = p["tests_cols"]
-    apps = "".join('<div class="app"><span class="tag tag-muted">%s</span><h3>%s</h3><p>%s</p></div>' % (E(p["apps_label"]), E(a), E(b)) for a, b in p["apps"])
-    news = ""
-    for d, h, b, link in p["news"]:
-        lk = ('<a class="more" href="%s" rel="noopener" target="_blank">%s ↗</a>' % (link[1], E(link[0]))) if link else ""
-        news += '<article class="news"><time datetime="%s">%s</time><h3>%s</h3><p>%s</p>%s</article>' % (d, d, E(h), E(b), lk)
-    return f"""<section class="hero"><div class="wrap">
-<p class="eyebrow">CHONEX POWER SYSTEMS</p>
-<h1><span class="grad">{E(p['h1a'])}</span>{'<wbr>'.join(E(part) for part in p['h1b'])}</h1>
-<p class="tagline">{E(p['tagline'])}</p>
-<p class="lead">{E(p['intro'])}</p>
-<div class="btns"><a class="btn btn-primary" href="#products">{E(p['btn1'])}</a><a class="btn btn-ghost" href="{rel(lang,'contact')}">{E(p['btn2'])}</a></div>
-</div></section>
-<section id="brand-concept" class="facts-band" aria-label="{E(p['company_h'])}"><dl class="wrap facts">{facts}</dl></section>
-<section id="products" class="sec"><div class="wrap">
-<h2>{E(p['products_h'])}</h2><p class="sub">{E(p['products_p'])}</p>
-<div class="cards">{cards}</div></div></section>
-<section id="tests" class="sec sec-alt"><div class="wrap">
-<h2>{E(p['tests_h'])}</h2><p class="sub">{E(p['tests_p'])}</p>
-<div class="tbl"><table><thead><tr><th scope="col">{E(cols[0])}</th><th scope="col">{E(cols[1])}</th><th scope="col">{E(cols[2])}</th></tr></thead><tbody>{rows}</tbody></table></div>
-</div></section>
-<section id="applications" class="sec"><div class="wrap">
-<h2>{E(p['apps_h'])}</h2><div class="apps">{apps}</div></div></section>
-<section id="news" class="sec sec-alt"><div class="wrap">
-<h2>{E(p['news_h'])}</h2><div class="newsgrid">{news}</div></div></section>
-<section id="company" class="sec"><div class="wrap split">
-<div><h2>{E(p['company_h'])}</h2><p>{E(p['company_p'])}</p><a class="more" href="{rel(lang,'about')}">{E(p['company_more'])} →</a></div>
-</div></section>
-<section id="contact" class="sec cta-band"><div class="wrap split">
-<div><h2>{E(p['contact_h'])}</h2><p>{E(p['contact_p'])}</p></div>
-<div class="btns"><a class="btn btn-primary" href="{rel(lang,'contact')}">{E(p['contact_btn'])}</a><a class="btn btn-ghost" href="mailto:{EMAIL}">{EMAIL}</a></div>
-</div></section>
-"""
+    t=T[lang]
+    return f"""{hero(lang)}
+<section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SERVICES','six')}{cards(lang)}</div></section>
+<section id="applications" class="sec alt"><div class="wrap">{lead(t,'APPLICATIONS','apps_h',rel(lang,'applications'))}{apps(lang)}</div></section>
+<section id="company" class="sec"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
+<div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
+<section id="news" class="sec alt"><div class="wrap"><span id="tests"></span>{lead(t,'NEWS & EVENTS','news_h',rel(lang,'news'))}{news(lang)}</div></section>
+{band(lang)}"""
 
 
-def page_product(lang, page):
-    t = T[lang]; p = t["pages"][page]; x = t["products"][page]
-    secs = "".join('<section class="block"><h2>%s</h2>%s</section>' % (E(h), lst(items)) for h, items in p["sections"])
-    models = ""
-    if page == "motor":
-        models = '<section class="block"><h2>%s</h2><ul class="models">%s</ul></section>' % (
-            E(p["models_h"]), "".join("<li>%s</li>" % m for m in MOTOR_MODELS))
-    diagram = flow(lang, page) if "diagram" in p else ""
-    note = ""
-    if page in ("uav-power", "motor"):
-        note = '<p class="note">%s</p>' % E(t["export_note"])
-    if page in ("generator", "microgrid"):
-        note = '<p class="note">%s</p>' % E(t["h2_note"])
-    purpose = "evaluation" if page == "microgrid" else "quote"
-    cta_text = p.get("cta", t["ask_product"])
-    spec = ""
-    if page != "microgrid":
-        table = ""
-        if "power" in p:
-            rows = "".join(f'<tr><th scope="row">{E(label)}</th><td>{E(value)}</td></tr>'
-                           for label, value in p["power"])
-            table = (f'<table class="power-spec" aria-label="{E(x["name"])}">'
-                     f'<tbody>{rows}</tbody></table>')
-        spec = '<section class="block spec"><h2>%s</h2>%s<p>%s</p><a class="more" href="%s">%s →</a></section>' % (
-            E(t["spec_pending_title"]), table, E(p.get("spec_pending", t["spec_pending"])),
-            contact_link(lang, page, "datasheet"), E(t["pages"]["contact"]["purposes"]["datasheet"]))
-    return f"""{crumbs(lang, page)}
-<section class="phero"><div class="wrap">
-<span class="ico ico-lg">{ICONS[page]}</span>
-<h1>{E(x['name'])}</h1>
-<p class="tags"><span class="tag">{E(t['status'])}｜{E(x['status'])}</span></p>
-<p class="lead">{E(p['lead'])}</p>
-<div class="btns"><a class="btn btn-primary" href="{contact_link(lang, page, purpose)}">{E(cta_text)}</a></div>
-</div></section>
-<div class="wrap pbody">
-{diagram}
-{models}
-{spec}
-{secs}
-{note}
-<div class="cta-inline"><a class="btn btn-primary" href="{contact_link(lang, page, purpose)}">{E(cta_text)}</a>
-<a class="more" href="{rel(lang,'home')}#products">← {E(t['back_products'])}</a></div>
-</div>
-"""
+def page_listing(lang,page):
+    t=T[lang]
+    key='news' if page=='news' else 'apps'
+    body=news(lang,True) if key=='news' else apps(lang)
+    return f"""{crumbs(lang,page)}<section class="sec wrap listing">{label(page.upper())}<h1>{E(t[key+'_h'])}</h1><p class="lead">{E(t[key+'_intro'])}</p>{body}</section>{band(lang)}"""
 
 
 def page_about(lang):
-    t = T[lang]; p = t["pages"]["about"]
-    rows = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(a), ('<a href="mailto:%s">%s</a>' % (b, b)) if b == EMAIL else E(b)) for a, b in p["rows"])
-    brand = "".join('<div class="app"><h3>%s</h3><p>%s</p></div>' % (E(a), E(b)) for a, b in p["brand"])
-    return f"""{crumbs(lang, 'about')}
-<section class="phero"><div class="wrap"><h1>{E(p['title'].split('｜')[0].split(' | ')[0])}</h1></div></section>
-<div class="wrap pbody">
-<div class="tbl"><table class="kv"><tbody>{rows}</tbody></table></div>
-<section class="block"><h2>{E(p['group_h'])}</h2><p>{E(p['group'])}</p><a class="more" href="{HIPRADV_URL}" rel="noopener" target="_blank">{E(p['group_link'])} ↗</a></section>
-<section class="block"><h2>{E(p['brand_h'])}</h2><div class="apps apps-2">{brand}</div><p class="motto-line">{E(p['brand_motto'])}</p></section>
-<section class="block"><h2>{E(p['intl_h'])}</h2>{lst(p['intl'])}</section>
-</div>
-"""
+    t=T[lang]
+    story=t['story']
+    title=''.join(t['headline'].split('|'))
+    return f"""{crumbs(lang,'about')}<section class="sec wrap story">
+{label('CHONEX  /  TAINAN, TAIWAN')}<h1>{E(t['story_h'])}</h1>
+<div class="duo"><div>{''.join('<p>'+E(s)+'</p>' for s in story[:3])}</div>
+<div class="years"><strong>16</strong><span>{E(t['years'])}</span></div></div>
+<div class="duo"><figure>{photo(MEDIA['about'],t['platforms'][3],True)}<figcaption>{E(t['illustration'])} · {E(t['platforms'][3])}</figcaption></figure>
+<div>{label('ENGINEERING')}<h2>{E(t['manufacturing'])}</h2>{''.join('<p>'+E(s)+'</p>' for s in story[3:6])}</div></div>
+<div class="manifesto"><a href="{HIPRADV_URL}" rel="noopener" target="_blank">{E(story[6])} ↗</a><br>{E(story[7])}<p>{E(title)}</p></div>
+<h2>{E(t['cooperation'])}</h2>{news(lang)}</section>{band(lang)}"""
+
+
+def block(heading,body,cl=''):
+    return f'<section class="block{cl}"><h2>{E(heading)}</h2>{body}</section>'
+
+
+def lines(items,ordered=False):
+    tag='ol' if ordered else 'ul'
+    return '<'+tag+' class="lines">'+''.join('<li>'+E(s)+'</li>' for s in items)+'</'+tag+'>'
+
+
+def paired(names,descs):
+    return '<div class="paired">'+''.join(f'<article><h3>{E(n)}</h3><p>{E(d)}</p></article>' for n,d in zip(names,descs))+'</div>'
+
+
+def generator(t):
+    g=t['pages']['generator']
+    specs=[g['model'],(t['method'],t['pem']),*g['power'],*g['ac'],g['weight']]
+    tbl='<table><tbody>'+''.join(f'<tr><th scope="row">{E(k)}</th><td>{E(v)}</td></tr>' for k,v in specs)+'</tbody></table>'
+    first=block('H-3 · '+t['gen_types'][0],'<p>'+E(t['gen_use'][0])+'</p>'+dl(g['power'])+tbl+f'<p class="notice">{E(g["runtime"])} {E(t["limit"])}</p><p class="small">{E(g["spec_pending"])}</p>',' spec')
+    return first+block('H-20 / H-80',paired([m+' · '+s for m,s in zip(('H-20','H-80'),t['gen_types'][1:])],t['gen_use'][1:])+f'<p class="notice">{E(t["gen_pending"])}</p>')
+
+
+def microgrid(t):
+    return block(t['grid_h'],f'<strong class="big">500 kW</strong><p class="notice">{E(t["grid_note"])}</p><p>{E(t["grid_use"])}</p>')+block(t['parts_h'],lines(t['parts']))
+
+
+def rental(t):
+    return block(t['names'][2],paired(t['rent_h'],t['rent']))+block(t['process'],lines(t['steps'],True)+f'<p class="notice">{E(t["rent_quote"])}</p>')
+
+
+def charging(t):
+    return block(t['apps_h'],lines(t['charges']))+block(t['parts_h'],lines(t['flow'],True)+f'<p class="notice">{E(t["charge_note"])}</p>')
+
+
+def motor(t):
+    grid='<div class="motors">'+''.join(f'<article><h3>{k}</h3><p>{E(v)}</p></article>' for k,v in zip(MOTORS,t['motor_use']))+'</div>'
+    return block(t['selection'],grid+f'<p>{E(t["motor_request"])}</p>')+block(t['purpose'][5],lines(t['fields'])+f'<p class="notice">{E(t["spec_pending"])}</p>')
+
+
+def hpu(t):
+    out=block(t['hybrid'],f'<p>{E(t["hybrid_p"])}</p><figure>{photo("fixed-wing-uav-hydrogen-cutaway",t["platforms"][2])}<figcaption>{E(t["illustration"])} · {E(t["platforms"][2])}</figcaption></figure>')
+    pics=['x8','fixed-wing-uav-flight','uav-fuelcell-detail','hydrogen-powertrain-testbench','uav-cutaway-detail','uav-control-room','uav-field-maintenance']
+    grid='<div class="gallery">'
+    for pic,name,detail in zip(pics,t['platforms'],t['platform_p']):
+        grid+=f'<article><figure>{photo(pic,name,small=True)}<figcaption>{E(t["illustration"])}</figcaption></figure><h3>{E(name)}</h3><p>{E(detail)}</p></article>'
+    return out+block(t['apps_h'],grid+'</div>')+block(t['custom'],f'<p>{E(t["custom_p"])}</p>')
+
+
+def page_product(lang,page):
+    t=T[lang]
+    d=t['products'][page]
+    intro=t.get({'generator':'gen_intro','charging':'charge_intro','motor':'motor_intro','uav-power':'hpu_intro'}.get(page),d['short'])
+    renderers=dict(zip(PRODUCTS,(generator,microgrid,rental,charging,motor,hpu)))
+    cap=t['expo_alt'] if page=='rental' else t['illustration']+' · '+d['alt']
+    hint=t['export_note'] if page in ('motor','uav-power') else t['h2_note']
+    return f"""{crumbs(lang,page)}
+<section class="product-top wrap duo">
+<div>{label(LABEL[page] if lang!='en' else 'CHONEX POWER SYSTEMS')}<h1>{E(d['tagline'] if page=='uav-power' else d['name'])}</h1><p class="promise">{E(d['name'] if page=='uav-power' else d['tagline'])}</p><p class="lead">{E(intro)}</p>{ctas(lang,page)}</div>
+<figure>{photo(MEDIA[page],d['alt'],True)}<figcaption>{E(cap)}</figcaption></figure></section>
+<div class="alt"><div class="wrap pbody">{renderers[page](t)}
+<div class="closing">{ctas(lang,page)}<p class="small">{E(hint)}</p><a href="{rel(lang,'home')}#products">← {E(t['back_products'])}</a></div>
+</div></div>"""
+
 
 
 def page_contact(lang):
@@ -375,18 +436,24 @@ def page_privacy(lang):
 def render(lang, page):
     kind = PAGE_TYPE[page]
     body = {"home": lambda: page_home(lang), "product": lambda: page_product(lang, page), "about": lambda: page_about(lang),
+            "applications": lambda: page_listing(lang, page), "news": lambda: page_listing(lang, page),
             "contact": lambda: page_contact(lang), "privacy": lambda: page_privacy(lang)}[kind]()
+    if page == "contact":
+        body += '<link rel="stylesheet" href="/assets/inquiry-live.css">\n<script type="module" src="/assets/inquiry-live.mjs"></script>\n'
     return head(lang, page) + header(lang, page) + body + footer(lang)
 
 
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
 
 def build():
+    for name in ("inquiry-core.mjs", "inquiry-ui.mjs", "inquiry-live.mjs", "inquiry-live.css"):
+        with open(os.path.join(ROOT, "_build", "inquiry", "frontend", name), encoding="utf-8") as src:
+            write("assets/" + name, src.read())
     count = 0
     for lang in LANGS:
         for page in PAGES:
@@ -404,7 +471,7 @@ def build():
     # 404 (trilingual)
     write("404.html", f"""<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/assets/site.css"></head><body><main id="main" class="nf"><div class="wrap">
+<link rel="stylesheet" href="/assets/site.css?v=24"></head><body><main id="main" class="nf"><div class="wrap">
 <p class="eyebrow">404</p>
 <h1>{E(NOT_FOUND['zh'][0])}</h1><p><a class="btn btn-primary" href="/">{E(NOT_FOUND['zh'][1])}</a></p>
 <h2 lang="en">{E(NOT_FOUND['en'][0])}</h2><p lang="en"><a class="more" href="/en/">{E(NOT_FOUND['en'][1])} →</a></p>
