@@ -168,9 +168,11 @@ async function withTimeout_(ms,fn){
   try{return await fn(ctrl.signal)}finally{clearTimeout(timer)}
 }
 
+// Older Workers reject redirect:error before making a network request.
+// Manual redirects preserve the block: jsonResponse_ only accepts status 200.
 async function verifyHttp_(fetcher,data){
   return withTimeout_(8000,async signal=>{
-    const res=await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal});
+    const res=await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",redirect:"manual",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal});
     return jsonResponse_(res,8192);
   });
 }
@@ -182,7 +184,7 @@ async function backendHttp_(fetcher,url,envelope){
       const location=res.headers.get("location")||"";
       if(!/^https:\/\/script\.googleusercontent\.com\/macros\/echo\?[^\s#]+$/.test(location))fail_("UPSTREAM_REDIRECT_DENIED");
       if(res.body)try{await res.body.cancel()}catch(_){}
-      res=await fetcher(location,{method:"GET",redirect:"error",signal});
+      res=await fetcher(location,{method:"GET",redirect:"manual",signal});
     }
     return jsonResponse_(res,8192);
   });

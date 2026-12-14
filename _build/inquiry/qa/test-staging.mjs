@@ -40,17 +40,25 @@ assert(html.includes("data-lang")&&!html.includes(pin)&&!script.includes(env.CNX
 new vm.Script(script);
 let posts=0,n=0;
 const fakeFetch=async(url,options)=>{
+  assert.equal(options.redirect,"manual");
   if(url==="https://challenges.cloudflare.com/turnstile/v0/siteverify"){
     const token=JSON.parse(options.body).response;
+    if(token==="invalid-qa-probe")return Response.json({success:false,"error-codes":["invalid-input-response"]});
     assert(token.startsWith("fixture_"));n++;
     return Response.json({success:true,hostname:host,cdata:token.slice(8),action:"cnx_inquiry"});
   }
-  assert.equal(url,env.CNX_APP_SCRIPT_URL);posts++;
+  assert.equal(url,env.CNX_APP_SCRIPT_URL);if(JSON.parse(options.body).body!=="{}")posts++;
   return Response.json(ctx.doPost({postData:{contents:options.body}}));
 };
 const realFetch=globalThis.fetch;
 globalThis.fetch=fakeFetch;
 try{
+  assert.equal((await go("/diagnostics",post)).status,404);
+  const d=await (await go("/diagnostics",{method:"POST",headers:{Origin:base,Cookie:cookie}})).json();
+  assert.equal(d.turnstile,"invalid-input-response");assert.equal(d.script,"INVALID_INPUT");
+  assert.equal(rows.length,1);assert.equal(posts,0);
+  assert(!JSON.stringify(d).includes(env.CNX_RELAY_SECRET));
+  console.log("PASS operator-only negative controls cannot create inquiries");
   function submit(row){
     return go("/api/inquiry",{method:"POST",headers:{Cookie:cookie,Origin:base,"Content-Type":"application/json","CF-Connecting-IP":"192.0.2.1"},body:JSON.stringify({...row,turnstileToken:"fixture_"+row.requestId})});
   }

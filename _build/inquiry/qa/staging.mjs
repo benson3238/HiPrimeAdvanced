@@ -1,5 +1,5 @@
 // Private, short-lived integration harness. Never mount on a production domain.
-import {fetchRelay_,signRelay_,limitedText_} from "../worker/worker.mjs";
+import {fetchRelay_,signRelay_,limitedText_,verifyHttp_,backendHttp_} from "../worker/worker.mjs";
 const TEST_HOST="__EXACT_TEST_HOST__";
 const PUBLIC_SITEKEY="__PUBLIC_WIDGET_KEY__";
 const headers={"Cache-Control":"no-store","Referrer-Policy":"same-origin","X-Frame-Options":"DENY",
@@ -47,7 +47,7 @@ const CLIENT=String.raw`(function browserTest(){
       if(!window.turnstile)return reject(Error("Turnstile 尚未載入"));
       const holder=document.createElement("div");document.querySelector("#widget").append(holder);
       let widget;
-      const timer=setTimeout(()=>finish(null),135000);
+      const timer=setTimeout(()=>finish(null),240000);
       function finish(token){
         clearTimeout(timer);
         if(widget)try{window.turnstile.remove(widget)}catch(_){}
@@ -75,12 +75,43 @@ const CLIENT=String.raw`(function browserTest(){
   for(const b of buttons)b.addEventListener("click",async()=>{
     buttons.forEach(x=>x.disabled=true);status.textContent="正在進行驗證與回讀…";
     try{
-      const out=await Promise.all(b.dataset.lang.split(",").map(send));
-      status.textContent=out.join(" ｜ ");
+      if(b.hasAttribute("data-check")){
+        const r=await fetch("/diagnostics",{method:"POST",credentials:"same-origin",cache:"no-store",redirect:"error",referrerPolicy:"origin"});
+        const info=await r.json();
+        status.textContent="原轉址模式 "+info.mode+" ｜ Turnstile "+info.turnstile+" ｜ Google "+info.script;
+        return;
+      }
+      const langs=b.dataset.lang.split(",");
+      const out=langs.map(lang=>lang+" 等待驗證");
+      await Promise.all(langs.map(async(lang,index)=>{
+        try{out[index]=await send(lang)}catch(_){out[index]=lang+" 未確認收件"}
+        status.textContent=out.join(" ｜ ");
+      }));
     }catch(_){status.textContent="未確認收件，請以相同語系重試。"}
     finally{buttons.forEach(x=>x.disabled=false)}
   });
 })();`;
+// Operator-only negative controls. No valid Turnstile tokens, inquiry
+// content, IDs, keys or addresses are returned by these probes.
+async function diagnostics(env){
+  const result={mode:"supported",turnstile:"no-response",script:"no-response"};
+  try{ new Request("https://example.invalid/",{redirect:"error"}) }
+  catch(_){result.mode="unsupported"}
+  try{
+    const r=await verifyHttp_(fetch,{secret:env.TURNSTILE_SECRET_KEY,response:"invalid-qa-probe"});
+    const code=r?.["error-codes"]?.[0];
+    result.turnstile=r?.success===false&&["invalid-input-response","invalid-input-secret","missing-input-secret","internal-error","bad-request"].includes(code)?code:"unexpected";
+  }catch(e){result.turnstile=e.message==="UPSTREAM_INVALID"?"http-or-json-error":"transport-error"}
+  try{
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(env.CNX_APP_SCRIPT_URL))return result;
+    const ts=Date.now(),body="{}";
+    const sig=await signRelay_(String(ts)+"\n"+body,env.CNX_RELAY_SECRET);
+    const r=await backendHttp_(fetch,env.CNX_APP_SCRIPT_URL,JSON.stringify({v:1,ts,body,sig}));
+    result.script=r?.ok===false&&["INVALID_INPUT","UNAUTHORIZED","DISABLED","WRONG_ACCOUNT","CONFIG_INVALID"].includes(r.code)?r.code:"unexpected";
+  }catch(e){result.script=["UPSTREAM_INVALID","UPSTREAM_REDIRECT_DENIED"].includes(e.message)?e.message:"transport-error"}
+  return result;
+}
+const checkLimit=isolateLimit(3);
 async function runStaging(request,env,host=TEST_HOST,key=PUBLIC_SITEKEY){
   const u=new URL(request.url),secret=env.CNX_RELAY_SECRET;
   const expiry=Number(secret?.split(".")[0]),now=Date.now();
@@ -102,7 +133,11 @@ async function runStaging(request,env,host=TEST_HOST,key=PUBLIC_SITEKEY){
     if(request.method==="GET"&&u.pathname==="/")return webPage('<form method="post" action="/session" autocomplete="off"><label>限時驗收碼<br><input name="access" type="password" maxlength="64" autocomplete="off" required></label><button>進入驗收</button></form>');
     return denied();
   }
-  if(request.method==="GET"&&u.pathname==="/")return webPage('<div id="widget" data-key="'+key+'"></div><button data-lang="zh-TW">繁中驗收</button><button data-lang="en,ja">英文與日文並行驗收</button><p role="status">請選擇語系。重試會沿用原識別碼。</p><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="/qa.js" defer></script>');
+  if(request.method==="POST"&&u.pathname==="/diagnostics"){
+    if(!(await checkLimit.limit({key:"check"})).success)return denied();
+    return response(JSON.stringify(await diagnostics(env)),200,{"Content-Type":"application/json; charset=utf-8"});
+  }
+  if(request.method==="GET"&&u.pathname==="/")return webPage('<div id="widget" data-key="'+key+'"></div><button data-lang="zh-TW">繁中驗收</button><button data-lang="en,ja">英文與日文並行驗收</button><button data-lang="zh-TW,zh-TW,en,ja">三語及重送驗收</button><button data-check>連線檢查</button><p role="status">請選擇語系。重試會沿用原識別碼。</p><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script><script src="/qa.js" defer></script>');
   if(request.method==="GET"&&u.pathname==="/qa.js"){
     return response("const fixtures="+JSON.stringify(languages.map(fixture))+";\n"+CLIENT,200,{"Content-Type":"application/javascript; charset=utf-8"});
   }
