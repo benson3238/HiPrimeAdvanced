@@ -155,7 +155,7 @@ function signGas_(msg,secret){
 }
 
 function storeGas_(cfg){
-  const m=Sheets.Spreadsheets.get(cfg.sheetId,{fields:"properties(title,timeZone),sheets(properties(title,gridProperties(rowCount,columnCount)) )".replace(/ /g,"")});
+  const m=Sheets.Spreadsheets.get(cfg.sheetId,{fields:"properties(title,timeZone),sheets(properties(title,gridProperties(rowCount,columnCount)))"});
   const expected=cfg.mode==="test"?CNX_TEST_TITLE:CNX_PROD_TITLE;
   if(!m.properties||m.properties.title!==expected||m.properties.timeZone!=="Asia/Taipei")fail_("SCHEMA_MISMATCH");
   const sheet=(m.sheets||[]).find(s=>s.properties&&s.properties.title===CNX_TAB);
@@ -196,4 +196,18 @@ function doGet(){return json_({ok:false,code:"METHOD_NOT_ALLOWED"})}
 function doPost(e){
   try{return json_(handle_(e&&e.postData?e.postData.contents:null,config_(),{now:()=>Date.now(),owner:()=>Session.getEffectiveUser().getEmail(),sign:signGas_,open:storeGas_,lock:lockGas_,mail:mailGas_}))}
   catch(_){return json_({ok:false,code:"BACKEND_ERROR"})}
+}
+
+
+// Run manually in the Apps Script editor after private single-file authorization.
+// No writes or mail. If per-file access fails, stop; do not widen OAuth scopes.
+function verifyRuntime_(){
+  const cfg=config_();
+  if(!["test","production"].includes(cfg.mode))fail_("DISABLED");
+  if(!cfg.owner||Session.getEffectiveUser().getEmail()!==cfg.owner)fail_("WRONG_ACCOUNT");
+  if(!cfg.sheetId||!cfg.secret||cfg.secret.length<32)fail_("CONFIG_INVALID");
+  if(signGas_("The quick brown fox jumps over the lazy dog","key")!=="f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8")fail_("HMAC_SELF_TEST_FAILED");
+  const rows=storeGas_(cfg).list();
+  inspectRows_(rows,"",dateKey_(Date.now()));
+  return {ok:true,headerColumns:CNX_HEADERS.length,mode:cfg.mode,writePerformed:false,mailSent:false};
 }
