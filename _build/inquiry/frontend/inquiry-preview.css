@@ -1,0 +1,10 @@
+/* Test preview only; never loaded in default production build. */
+#cnx-online-preview[hidden]{display:none!important}
+#cnx-online-preview{display:block;min-width:0;max-width:100%;box-sizing:border-box;padding:1rem 0;border-top:1px solid #333834;border-bottom:1px solid #333834;margin:1rem 0}
+#cnx-online-preview h2{font-size:1.15rem;line-height:1.4;margin:0 0 .5rem}
+#cnx-online-preview .cnx-intro,#cnx-online-preview [role=status],.cnx-preview-warning{font-size:.875rem;line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
+#cnx-online-preview .cnx-widget{min-width:0;max-width:100%;margin:.75rem 0}
+#cnx-online-preview button{max-width:100%;white-space:normal}
+#cnx-online-preview [role=status]:empty{display:none}
+#cnx-online-preview[data-phase="uncertain"] [role=status],#cnx-online-preview[data-phase="conflict"] [role=status]{color:#E8EAE6;border-left:3px solid #6FC59A;padding-left:.7rem}
+.cnx-preview-warning{padding:.75rem;border:1px solid #333834;color:#E8EAE6}
