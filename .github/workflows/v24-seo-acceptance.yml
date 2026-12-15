@@ -1,0 +1,30 @@
+name: V2.4 SEO isolated acceptance
+on:
+  push:
+    branches: ['qa/v2.4-seo-product-schema-20261215']
+permissions:
+  contents: read
+jobs:
+  seo-site-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 80200287889c313c78c68dc5ad247c4419588cb2
+          persist-credentials: false
+      - name: Verify exact candidate and full static build
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "80200287889c313c78c68dc5ad247c4419588cb2"
+          python3 _build/check_site.py
+          git diff --exit-code
+      - name: Set up isolated browser dependency
+        run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - name: Test full site with all requests intercepted
+        env:
+          CHROME_CHANNEL: chrome
+        run: |
+          google-chrome --version
+          node _build/check_catalog.cjs
+          git diff --exit-code
