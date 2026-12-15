@@ -127,6 +127,22 @@ def check_localization(path, source):
             fail(path, "image missing alt text")
 
 
+def check_structured_data(path, data, canonical):
+    # The four inquiry-only product categories must not emit ineligible Product markup.
+    slug = re.sub(r"^(?:en/|jp/)", "", path).removesuffix("index.html")
+    if slug not in ("generator/", "uav-power/", "motor/", "charging/"):
+        return
+    graph = data["@graph"]
+    if [node["@type"] for node in graph] != ["WebPage", "BreadcrumbList"]:
+        fail(path, "inquiry-only catalog must use WebPage and BreadcrumbList")
+        return
+    webpage, crumbs = graph
+    if webpage["url"] != canonical or webpage["@id"] != canonical + "#webpage":
+        fail(path, "incorrect WebPage canonical reference")
+    if crumbs["itemListElement"][-1]["item"] != canonical:
+        fail(path, "incorrect breadcrumb canonical reference")
+
+
 def static_checks():
     pages = sorted(Path(p).as_posix() for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
     if len(pages) != 36:
@@ -153,7 +169,7 @@ def static_checks():
         titles.setdefault(t, []).append(p); descs.setdefault(d, []).append(p)
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
-                json.loads(m.group(1))
+                check_structured_data(p, json.loads(m.group(1)), exp)
             except Exception as e:
                 fail(p, "JSON-LD invalid", e)
         vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)

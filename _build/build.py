@@ -154,11 +154,10 @@ def jsonld(lang, page):
             chain.append((p["title"].split("｜")[0].split(" | ")[0], url(lang, page)))
         for i, (n, u) in enumerate(chain):
             bc["itemListElement"].append({"@type": "ListItem", "position": i + 1, "name": n, "item": u})
-        if page in ("generator", "uav-power", "motor", "charging"):
-            graph = [{"@type": "Product", "name": t["products"][page]["name"], "description": p["desc"],
-                      "brand": {"@type": "Brand", "name": "CHONEX"}, "manufacturer": {"@id": SITE + "/#org"},
-                      "url": url(lang, page)}, bc]
-        elif page in ("microgrid", "rental"):
+        # B2B catalog pages are inquiry-only. Do not claim eligibility for Google's
+        # Product rich results without a real, visible offer or customer review.
+        # Keep the descriptive WebPage and breadcrumb until eligible product data exists.
+        if page in ("microgrid", "rental"):
             graph = [{"@type": "Service", "name": t["products"][page]["name"], "description": p["desc"],
                       "provider": {"@id": SITE + "/#org"}, "serviceType": T["en"]["products"][page]["name"],
                       "url": url(lang, page)}, bc]
