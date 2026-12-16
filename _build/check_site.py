@@ -10,7 +10,7 @@ import glob, json, os, re, sys, subprocess, xml.dom.minidom
 from html import unescape
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from content import EMAIL, T, PURPOSES, APPLICATIONS, FEATURED
+from content import EMAIL, T, PURPOSES, APPLICATIONS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
@@ -31,7 +31,7 @@ PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "applications", "company", "news", "contact"]
+ANCHORS = ["brand-concept", "products", "company", "news", "contact"]
 
 
 def check_generator_power(path, source, lang, slug):
@@ -96,15 +96,19 @@ def check_localization(path, source):
             fail(path, "expected six product cards")
         if re.findall(r'<a class="card" href="/'+PREFIX[lang]+'([^"]+)"',source) != list(PRODUCT_PATHS):
             fail(path, "incorrect product order")
-        cards = re.findall(r'<a class="app" href="([^"]+)"', source)
-        targets = ['/' + PREFIX[lang] + 'applications/#' + key for key in FEATURED]
-        if (len(set(cards)) != 4 or cards != targets or source.count('class="scene ') != 3
-                or not set(FEATURED).issubset(APPLICATIONS)):
-            fail(path, "home gallery or application links")
+        if source.count('class="scene ') != 3:
+            fail(path, "home gallery count")
+        body = source.partition('<main id="main">')[2].partition('</main>')[0]
+        if any(token in body for token in ('id="applications"', 'class="app"', 'class="apps"',
+                                             'class="application"', '/assets/industry/', '/applications/')):
+            fail(path, "industry applications must stay on the separate guide page")
+        for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
+            menu = source.partition(start)[2].partition(end)[0]
+            for dest in ('#products', 'applications/'):
+                if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
+                    fail(path, "missing or duplicated navigation link", dest)
         if '<strong>' + T[lang.split('-')[0]]['charge_feature'] + '</strong>' not in unescape(source):
             fail(path, "missing charging product feature")
-        if source.count('src="/assets/industry/') != 4:
-            fail(path, "expected four illustrated scenes")
         if 'id="tests"' not in source: fail(path,"legacy fragment missing")
     if slug == "applications/":
         ids = re.findall(r'<article class="application" id="([^"]+)"', source)

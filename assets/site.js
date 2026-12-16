@@ -1,5 +1,15 @@
 /* CHONEX cnxpwr.com — compose an email locally, never submit form data to the site. */
 (function () {
+  // Keep old homepage bookmarks working after moving applications to their own page.
+  if (document.getElementById('products')) {
+    var guide = document.querySelector('.nav a[href$="/applications/"]');
+    var openGuide = function () {
+      if (guide && location.hash === '#applications') location.replace(guide.href);
+    };
+    openGuide();
+    window.addEventListener('hashchange', openGuide);
+  }
+
   var menu = document.querySelector('.mnav');
   if (menu) {
     document.addEventListener('click', function (event) {
