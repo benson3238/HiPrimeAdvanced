@@ -1,13 +1,16 @@
 /* CHONEX cnxpwr.com — compose an email locally, never submit form data to the site. */
 (function () {
-  // Keep old homepage bookmarks working after moving applications to their own page.
+  // Resolve legacy homepage bookmarks to their independent, same-language pages.
   if (document.getElementById('products')) {
     var guide = document.querySelector('.nav a[href$="/applications/"]');
-    var openGuide = function () {
-      if (guide && location.hash === '#applications') location.replace(guide.href);
+    var news = document.querySelector('.nav a[href$="/news/"]');
+    var openLegacy = function () {
+      var target = location.hash === '#applications' ? guide :
+        ['#news', '#tests'].includes(location.hash) ? news : null;
+      if (target) location.replace(target.href);
     };
-    openGuide();
-    window.addEventListener('hashchange', openGuide);
+    openLegacy();
+    window.addEventListener('hashchange', openLegacy);
   }
 
   var menu = document.querySelector('.mnav');
