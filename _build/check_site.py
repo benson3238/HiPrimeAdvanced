@@ -134,8 +134,19 @@ def check_localization(path, source):
             fail(path,"contact product order")
         if re.findall(r'name="purpose" value="([^"]+)"',source) != PURPOSES:
             fail(path,"purpose mismatch")
-    if slug=="uav-power/" and not all(x in source for x in ("x8.webp","uav-fuelcell-detail","hydrogen-powertrain-testbench","uav-cutaway-detail","uav-control-room","uav-field-maintenance","fixed-wing-uav-flight","fixed-wing-uav-hydrogen-cutaway")):
-        fail(path,"HPU image set incomplete")
+    if slug=="uav-power/":
+        expected_gallery = ["x8-sm", "fixed-wing-uav-flight", "uav-flight-secondary",
+                            "uav-fuelcell-detail", "hydrogen-powertrain-testbench",
+                            "uav-cutaway-detail", "uav-control-room", "uav-field-maintenance"]
+        gallery = source.partition('<div class="gallery">')[2].partition('</div>')[0]
+        images = re.findall(r'<img src="/assets/catalog/([^"]+)\.webp"', gallery)
+        if images != expected_gallery or "fixed-wing-uav-hydrogen-cutaway.webp" not in source or "x8.webp" not in source:
+            fail(path, "HPU image set or order incomplete", images)
+        copy = T[lang.split("-")[0]]
+        if (gallery.count('<figcaption>' + copy["illustration"] + '</figcaption>') != len(expected_gallery)
+                or copy["fixedwing_flight_title"] not in unescape(gallery)
+                or copy["fixedwing_flight_detail"] not in unescape(gallery)):
+            fail(path, "HPU illustration caption missing or misleading")
     if slug=="generator/" and (re.search(r'\b(?:20|80)\s*kW',source) or 'H-20' not in source or 'H-80' not in source):
         fail(path,"generator model or unverified power")
     if slug=="charging/" and re.search(r'\d\s*kW',source): fail(path,"unverified charging rating")
