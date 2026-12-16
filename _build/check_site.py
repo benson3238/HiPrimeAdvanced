@@ -31,7 +31,7 @@ PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "company", "news", "contact"]
+ANCHORS = ["brand-concept", "products", "company", "contact"]
 
 
 def check_generator_power(path, source, lang, slug):
@@ -102,14 +102,15 @@ def check_localization(path, source):
         if any(token in body for token in ('id="applications"', 'class="app"', 'class="apps"',
                                              'class="application"', '/assets/industry/', '/applications/')):
             fail(path, "industry applications must stay on the separate guide page")
+        if any(token in body for token in ('id="news"', 'id="tests"', 'class="updates"', 'id="event-', '<time datetime=')):
+            fail(path, "news and technical achievements must stay on the separate news page")
         for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
             menu = source.partition(start)[2].partition(end)[0]
-            for dest in ('#products', 'applications/'):
+            for dest in ('#products', 'applications/', 'news/'):
                 if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
                     fail(path, "missing or duplicated navigation link", dest)
         if '<strong>' + T[lang.split('-')[0]]['charge_feature'] + '</strong>' not in unescape(source):
             fail(path, "missing charging product feature")
-        if 'id="tests"' not in source: fail(path,"legacy fragment missing")
     if slug == "applications/":
         ids = re.findall(r'<article class="application" id="([^"]+)"', source)
         nav = re.search(r'<nav class="app-index".*?</nav>', source, re.S)
@@ -127,7 +128,7 @@ def check_localization(path, source):
             if (re.findall(r'href="([^"]+)"', unescape(block)) != targets
                     or not all(s and s in unescape(block) for s in info[lang.split('-')[0]])):
                 fail(path, "missing localized guide or incorrect product/inquiry links", key)
-    if slug in ("","news/") and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
+    if slug == "news/" and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
         fail(path, "event chronology")
     if slug == "contact/":
         if re.findall(r'<option value="([^"]+)">',source)!=[p[:-1] for p in PRODUCT_PATHS]+["other"]:
@@ -366,6 +367,16 @@ def browser_checks(pages):
                         if await pg.evaluate("document.documentElement.scrollWidth") > 361:
                             fail(prefix, "header overflows at 361px")
                         await pg.set_viewport_size({"width": w, "height": 900})
+                        for fragment, dest in (("#applications", "applications/"), ("#news", "news/"), ("#tests", "news/")):
+                            await pg.goto(base + "/" + prefix + fragment)
+                            await pg.wait_for_url(base + "/" + prefix + dest)
+                            await pg.goto(base + "/" + prefix)
+                            await pg.evaluate("(fragment) => { location.hash = fragment; }", fragment)
+                            await pg.wait_for_url(base + "/" + prefix + dest)
+                        await pg.goto(base + "/" + prefix)
+                        await pg.locator(".mnav summary").click()
+                        await pg.locator('.mnav-panel a[href$="/news/"]').click()
+                        await pg.wait_for_url(base + "/" + prefix + "news/")
                         await check_inquiry(pg, base, prefix)
                 await pg.close()
             await b.close()
