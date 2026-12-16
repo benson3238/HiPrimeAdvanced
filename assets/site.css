@@ -184,7 +184,7 @@ figcaption{color:var(--muted);padding-top:10px;font-size:13px;line-height:1.5}
 .app img{width:100%;height:auto;aspect-ratio:400/194;object-fit:cover}
 .app div{display:flex;flex:1;flex-direction:column;padding:18px 21px 20px;gap:10px}
 .app h3{margin:0}
-.app p{color:#c6d2df;font-size:16px;line-height:1.6}
+.app p{color:#c6d2df;font-size:16px;line-height:1.6;text-wrap:balance}
 .app small{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;font-size:15px;color:var(--brand);font-weight:600}
 .app:hover small,.app-index a:hover span{color:#a7e6ff}
 #applications .section-head{flex-wrap:wrap}
@@ -196,9 +196,10 @@ figcaption{color:var(--muted);padding-top:10px;font-size:13px;line-height:1.5}
 .app-guide{margin:clamp(30px,4vw,56px) 0 24px;gap:24px}
 .application{display:flex;flex-direction:column;min-width:0;background:var(--bg2);padding:clamp(20px,2.45vw,36px);border:1px solid var(--line);border-radius:6px;scroll-margin-top:14px}
 .application:target{border-color:var(--brand);box-shadow:inset 4px 0 0 var(--brand)}
+.application:target:focus-visible{outline-offset:-2px}
 .application h2{color:var(--brand);display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.02em;margin:0 0 18px}
 .application h2:before{content:"";height:2px;width:24px;flex:none;background:currentColor}
-.application h3{font-size:clamp(21px,1.9vw,28px);line-height:1.4;margin:0 0 12px;text-wrap:pretty}
+.application h3{font-size:clamp(21px,1.9vw,28px);line-height:1.4;margin:0 0 12px;text-wrap:balance}
 .application p,.application dd{color:#c8d1dc;font-size:16px;line-height:1.75}
 .application p{margin:0 0 20px}
 .application dl{margin:0 0 24px;border-left:2px solid #496379;padding-left:16px}
