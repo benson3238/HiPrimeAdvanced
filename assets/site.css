@@ -272,8 +272,8 @@ ol.lines li:before{content:"→";font-size:22px;line-height:1;width:auto;backgro
 .motors h3{font-size:40px}
 .gallery figure img{aspect-ratio:16/9}
 .gallery h3{margin-top:19px}
-.gallery article:last-child{grid-column:1/-1}
-.gallery article:last-child img{aspect-ratio:auto}
+.gallery article:last-child:nth-child(odd){grid-column:1/-1}
+.gallery article:last-child:nth-child(odd) img{aspect-ratio:auto}
 @media(max-width:1140px){
  .hero-copy{width:43%}
  .showcase{left:40%}
