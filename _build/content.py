@@ -5,7 +5,7 @@ MEDIA_URL = "https://www.ctee.com.tw/news/20260312701411-431202"
 HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
-PAGE_UPDATED = dict.fromkeys(('home', 'applications'), '2026-12-16')
+PAGE_UPDATED = dict.fromkeys(('home', 'applications', 'uav-power'), '2026-12-16')
 
 # B03：Benson 於 2026-12-14 確認。最大輸出持續時間尚待確認。
 GENERATOR_MODEL = "H-3"
@@ -536,6 +536,8 @@ row('hybrid','氫電混合動力架構','Hybrid power architecture','水素ハ�
 row('hybrid_p','氫燃料電池動力模組（HPU）提供持續電力，緩衝電池因應起飛、爬升等短時負載變化。電力管理系統依飛行階段分配電力，供應無刷馬達及機載設備。','The hydrogen power unit (HPU) supplies continuous power. A buffer battery handles changing loads during takeoff and climb. Power management allocates energy to the motors and onboard equipment throughout the flight.','水素燃料電池モジュール（HPU）が継続的に給電し、離陸・上昇時の負荷変動を蓄電池が補います。電力管理システムが飛行段階に応じてモーターと搭載機器に電力を分配します。')
 row('platforms',['X8 共軸八軸無人機','VTOL 垂直起降定翼無人機','氫燃料電池內部結構','氫能動力測試平台','機艙空間與整合','地面監控與遙測','場域維護與檢查'],['X8 coaxial octocopter','VTOL fixed-wing aircraft','Fuel cell system layout','Hydrogen power test bench','Airframe integration','Ground monitoring','Field access and inspection'],['X8 同軸8ローター機','垂直離着陸固定翼機（VTOL）','燃料電池システムの内部構成','水素動力試験ベンチ','機体への搭載','地上監視・テレメトリー','現場での点検性'])
 row('platform_p',['四臂上下配置八組動力，評估懸停功率、任務載重及供電時間。','垂直起降與定翼巡航的負載不同，需分段評估。圖為定翼平台概念，未展示垂直升力機構。','從機身剖面了解電堆、供氫與散熱模組的相對位置。','在地面比對穩態負載、瞬時需求與散熱條件。','評估儲氫、電堆與緩衝電池占用的空間和重量分布。','規劃飛行資料、供電狀態與任務紀錄的整合。','在配置階段保留檢查空間，配合地勤作業。'],['Four arms carry eight coaxial drives. Review hover demand, payload and duty time together.','Vertical lift and cruise have different power profiles. The fixed-wing concept shown does not depict lift hardware.','See the relative positions of the stack, hydrogen supply and cooling modules.','Compare sustained demand, short load changes and cooling conditions on the ground.','Review space and weight distribution for hydrogen storage, stack and battery.','Plan how to monitor power and record mission data.','Allow room for ground crews to inspect equipment.'],['4本のアームに上下8組の動力を配置。ホバリング電力、搭載量、運転時間を検討します。','離着陸と巡航で異なる負荷を評価します。図は固定翼機の概念図で、垂直揚力機構は示していません。','スタック、水素供給、冷却系の位置関係を断面図で示します。','定常負荷、短時間の負荷変動、放熱条件を地上で比較します。','水素貯蔵、スタック、蓄電池の搭載空間と重量配分を確認します。','飛行情報、電源状態、運用記録の連携を検討します。','地上作業に必要な点検スペースを考慮します。'])
+row('fixedwing_flight_title','定翼巡航平台概念','Fixed-wing cruise concept','固定翼巡航機のイメージ')
+row('fixedwing_flight_detail','圖為定翼飛行平台示意，非實機試飛或續航驗證紀錄。','This image illustrates a fixed-wing flight platform, not evidence of an actual test flight or validated endurance.','固定翼飛行プラットフォームのイメージであり、実機の試験飛行や航続時間の検証記録ではありません。')
 row('custom','客製化動力系統整合','Custom propulsion integration','動力システムの個別設計')
 row('custom_p','請提供機型、可用空間、起飛重量、任務酬載及目標飛行時間。圖像說明整合概念，實際續航依機體、氫氣存量與任務條件評估。','Send the aircraft type, space envelope, takeoff weight, payload and target duration. Illustrations show concepts. Endurance depends on the airframe, available hydrogen and mission.','機種、搭載スペース、離陸重量、搭載量、目標飛行時間をお知らせください。図は構成例です。航続時間は機体、水素搭載量、飛行条件により異なります。')
 row('seo','氫燃料電池發電機、微電網與無人機動力','Hydrogen Power Systems & UAV Propulsion','水素燃料電池発電機・マイクログリッド・ドローン動力')
