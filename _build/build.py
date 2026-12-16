@@ -37,7 +37,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = '24-apps1' if page in ('home', 'applications') else '24'
+    css_version = {'home': '24-split', 'applications': '24-apps1'}.get(page, '24')
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -98,7 +98,7 @@ def header(lang, page):
 """
 
 
-def footer(lang):
+def footer(lang, page):
     t = T[lang]
     prods = "".join('<li><a href="%s">%s</a></li>' % (rel(lang, p), E(t["products"][p]["name"])) for p in PRODUCTS)
     return f"""</main>
@@ -115,7 +115,7 @@ def footer(lang):
 </div>
 <div class="wrap foot-base"><span>© 2026 {E(t['company'])}{'　' if lang!='en' else '. '}{E(t['rights'])}</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
 </footer>
-<script src="/assets/site.js?v=24" defer></script>
+<script src="/assets/site.js?v={'24-split' if page == 'home' else '24'}" defer></script>
 </body>
 </html>
 """
@@ -185,8 +185,8 @@ def label(text):
     return '<p class="eyebrow">'+E(text)+'</p>'
 
 
-def lead(t,english,key,href='',action=None):
-    a=f'<a class="more" href="{href}">{E(action or t["more"])} <span aria-hidden="true">→</span></a>' if href else ''
+def lead(t,english,key,href=''):
+    a=f'<a class="more" href="{href}">{E(t["more"])} <span aria-hidden="true">→</span></a>' if href else ''
     return f'<div class="section-head"><div>{label(english)}<h2>{E(t[key])}</h2></div>{a}</div>'
 
 
@@ -255,21 +255,6 @@ def cards(lang):
     return '<div class="cards">'+''.join(out)+'</div>'
 
 
-def featured_apps(lang):
-    t = T[lang]
-    links = []
-    for slug in FEATURED:
-        name, question, _, _ = APPLICATIONS[slug][lang]
-        href = rel(lang, 'applications') + '#' + slug
-        links.append(
-            f'<a class="app" href="{href}">'
-            f'<img src="/assets/industry/{slug}.svg" alt="{E(name)} · {E(t["illustration"])}" '
-            'width="400" height="194" loading="lazy" decoding="async">'
-            f'<div><h3>{E(name)}</h3><p>{E(question)}</p>'
-            f'<small>{E(t["feature_link"])} <span aria-hidden="true">→</span></small></div></a>')
-    return '<div class="apps">' + '\n'.join(links) + '</div>'
-
-
 def application_guide(lang):
     t = T[lang]
     index, articles = [], []
@@ -313,10 +298,9 @@ def page_home(lang):
     t=T[lang]
     return f"""{hero(lang)}
 <section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SOLUTIONS','six')}{cards(lang)}</div></section>
-<section id="applications" class="sec alt"><div class="wrap">{lead(t,'APPLICATIONS','apps_h',rel(lang,'applications'),t['all_apps'])}{featured_apps(lang)}</div></section>
-<section id="company" class="sec"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
+<section id="company" class="sec alt"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
 <div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
-<section id="news" class="sec alt"><div class="wrap"><span id="tests"></span>{lead(t,'NEWS & EVENTS','news_h',rel(lang,'news'))}{news(lang)}</div></section>
+<section id="news" class="sec"><div class="wrap"><span id="tests"></span>{lead(t,'NEWS & EVENTS','news_h',rel(lang,'news'))}{news(lang)}</div></section>
 {band(lang)}"""
 
 
@@ -471,7 +455,7 @@ def render(lang, page):
             "contact": lambda: page_contact(lang), "privacy": lambda: page_privacy(lang)}[kind]()
     if page == "contact":
         body += '<link rel="stylesheet" href="/assets/inquiry-live.css">\n<script type="module" src="/assets/inquiry-live.mjs"></script>\n'
-    return head(lang, page) + header(lang, page) + body + footer(lang)
+    return head(lang, page) + header(lang, page) + body + footer(lang, page)
 
 
 def write(path, text):

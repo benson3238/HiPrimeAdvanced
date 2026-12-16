@@ -374,15 +374,12 @@ row('apps_intro',
 row('charge_feature','燃料電池發電 · 電力轉換 · 充電控制','Fuel cell power · Conversion · Charge control','燃料電池発電・電力変換・充電制御')
 row('rental_link','查看租賃方式','Explore rental options','レンタルの詳細')
 row('grid_link','查看整合方案','Explore the system','システムの詳細')
-row('feature_link','查看評估重點','What to consider','選定のポイント')
 row('app_index','選擇使用場域','Choose an application','用途を選ぶ')
 row('app_inputs','詢價請提供','For your inquiry','ご相談時にお知らせください')
 row('app_consult','洽詢此方案','Discuss this application','この用途について相談する')
 row('app_top','回到場域選單','Back to applications','用途一覧に戻る')
-row('all_apps','全部產業應用','All applications','用途一覧')
 
 # The same stable IDs identify a scenario across languages and its deep links.
-FEATURED = ('manufacturing', 'semiconductors', 'construction', 'uav')
 APPLICATIONS = {}
 
 
