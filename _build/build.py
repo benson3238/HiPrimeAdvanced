@@ -37,7 +37,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = {'home': '24-split', 'applications': '24-apps1'}.get(page, '24')
+    css_version = {'home': '24-split', 'applications': '24-apps1', 'uav-power': '24-uav-gallery'}.get(page, '24')
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -365,8 +365,10 @@ def motor(t):
 def hpu(t):
     out=block(t['hybrid'],f'<p>{E(t["hybrid_p"])}</p><figure>{photo("fixed-wing-uav-hydrogen-cutaway",t["platforms"][2])}<figcaption>{E(t["illustration"])} · {E(t["platforms"][2])}</figcaption></figure>')
     pics=['x8','fixed-wing-uav-flight','uav-fuelcell-detail','hydrogen-powertrain-testbench','uav-cutaway-detail','uav-control-room','uav-field-maintenance']
+    entries=list(zip(pics,t['platforms'],t['platform_p']))
+    entries.insert(2, ('uav-flight-secondary', t['fixedwing_flight_title'], t['fixedwing_flight_detail']))
     grid='<div class="gallery">'
-    for pic,name,detail in zip(pics,t['platforms'],t['platform_p']):
+    for pic,name,detail in entries:
         grid+=f'<article><figure>{photo(pic,name,small=True)}<figcaption>{E(t["illustration"])}</figcaption></figure><h3>{E(name)}</h3><p>{E(detail)}</p></article>'
     return out+block(t['apps_h'],grid+'</div>')+block(t['custom'],f'<p>{E(t["custom_p"])}</p>')
 
