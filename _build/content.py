@@ -5,6 +5,7 @@ MEDIA_URL = "https://www.ctee.com.tw/news/20260312701411-431202"
 HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
+PAGE_UPDATED = dict.fromkeys(('home', 'applications'), '2026-12-16')
 
 # B03：Benson 於 2026-12-14 確認。最大輸出持續時間尚待確認。
 GENERATOR_MODEL = "H-3"
@@ -338,7 +339,7 @@ row('headline','從地面到天空，|讓氫能成為|真正可用的力量。',
 row('intro','崇瀚動能以台灣精密製造為基礎，整合氫燃料電池、電力控制、能源管理與動力系統，提供從可攜式發電、工業供電、移動能源到無人機動力的多元解決方案。','Built on precision manufacturing in Taiwan, CHONEX combines fuel cells, power electronics and energy management for portable generators, industrial sites, mobile charging and UAV propulsion.','台湾の精密製造を基盤に、水素燃料電池、電力制御、エネルギー管理を統合。可搬型発電機から産業用電源、移動式充電設備、ドローンの動力まで幅広く対応します。')
 row('navtext',['關於我們','產品與解決方案','產業應用','最新消息'],['About','Products & Services','Applications','News'],['会社紹介','製品・ソリューション','用途・業界','ニュース'])
 row('explore','探索產品','Explore products','製品を見る')
-row('six','六大產品與服務','Products & services','6つの製品・サービス')
+row('six','產品與解決方案','Products & services','製品・ソリューション')
 row('more','查看全部','View all','一覧を見る')
 row('illustration','示意圖','Illustration','イメージ')
 row('chooser',['氫燃料電池發電機','移動式氫能充電樁','X8 共軸八軸無人機'],['Fuel cell generator','Mobile charging station','X8 coaxial octocopter'],['水素燃料電池発電機','移動式充電設備','X8 同軸8ローター機'])
@@ -366,10 +367,111 @@ row('shorts',[
 row('taglines',['當電網無法抵達，讓氫能接續電力。','從單一發電設備，進化為完整能源系統。','不必購買設備，也能使用氫能電力。','讓充電設備跟著工作現場移動。','精密製造，從旋轉開始。','讓飛行任務，不再只受限於電池容量。'],['Power where the grid ends.','From one generator to a coordinated energy system.','Access hydrogen power for the time you need it.','Charging that moves with the job.','Precision in every rotation.','Plan flights beyond battery capacity alone.'],['電力網の届かない場所へ、水素の電力を。','単体の発電機から、統合エネルギーシステムへ。','必要な期間だけ、水素の電力を。','現場とともに移動する充電設備。','精密製造は、回転から。','バッテリー容量だけに縛られない飛行へ。'])
 row('hpu_intro','結合氫燃料電池、電池緩衝、電力管理及無刷馬達技術，為工業無人機規劃符合任務負載與飛行時間需求的動力系統。','We evaluate fuel cells, battery buffering, power management and brushless motors against each industrial UAV’s payload and flight profile.','水素燃料電池、バッファー用蓄電池、電力管理、ブラシレスモーターを組み合わせ、産業用ドローンの搭載量と飛行条件に合わせて検討します。')
 row('apps_h','產業應用','Industry applications','業界別の用途')
-row('apps_intro','從使用場域選擇供電方式，查看相關設備和專案評估條件。','Start with your operating environment to find equipment and the information needed for a project review.','使用環境から関連機器と検討に必要な条件を確認できます。')
-row('apps',['工業製造','半導體與高科技產業','營造工程','緊急備援與救災','無人機產業','通訊與偏遠設施','戶外活動','離網能源'],['Manufacturing','Semiconductors & high tech','Construction','Emergency response','Industrial UAVs','Remote telecom sites','Outdoor events','Off-grid facilities'],['工業・製造','半導体・先端産業','建設工事','非常用電源・災害対応','ドローン産業','通信・遠隔施設','屋外イベント','オフグリッド'])
-row('use',['依設備啟動功率與連續負載選型。','盤點關鍵負載、備援時間與既有配電。','按工期及施工地點安排臨時用電。','依救援地點和充電介面評估移動補給。','比對飛行任務、酬載與動力需求。','依站點負載、補給頻率規劃備援。','按活動時段、場地與設備用電規劃租期。','整合發電與儲能，評估離網用電。'],['Compare starting loads and continuous demand.','Map critical loads, backup duration and distribution.','Match temporary power to site access and schedule.','Check field access and charging interfaces.','Compare mission profiles, payload and propulsion needs.','Plan backup for site demand and resupply intervals.','Match the rental period to the event schedule and load.','Coordinate local generation with storage.'],['始動電力と連続負荷で機種を選定。','重要負荷、バックアップ時間、既設配電を確認。','工期と施工場所に応じた仮設電源を検討。','搬入条件と充電端子に合わせた電源を検討。','飛行内容と搭載重量を基に動力を比較。','負荷と補給間隔に応じた予備電源を計画。','会期と会場の電力需要に合わせて手配。','発電と蓄電を組み合わせた独立電源を検討。'])
-APP_TARGETS = ['generator','microgrid','rental','charging','uav-power','generator','rental','microgrid']
+row('apps_intro',
+    '從工廠備援、工地臨時用電到無人機巡檢，依使用場域比較氫能供電與動力方案。選擇您的場域，查看評估重點和詢價所需資料。',
+    'Compare hydrogen power options for factory backup, temporary site power, drone inspections and more. Choose an application to see what to assess and what to send with your inquiry.',
+    '工場の予備電源、工事現場の仮設電源、ドローン点検など、用途別に水素発電・動力システムを比較できます。用途を選ぶと、選定のポイントとご相談に必要な情報を確認できます。')
+row('charge_feature','燃料電池發電 · 電力轉換 · 充電控制','Fuel cell power · Conversion · Charge control','燃料電池発電・電力変換・充電制御')
+row('rental_link','查看租賃方式','Explore rental options','レンタルの詳細')
+row('grid_link','查看整合方案','Explore the system','システムの詳細')
+row('feature_link','查看評估重點','What to consider','選定のポイント')
+row('app_index','選擇使用場域','Choose an application','用途を選ぶ')
+row('app_inputs','詢價請提供','For your inquiry','ご相談時にお知らせください')
+row('app_consult','洽詢此方案','Discuss this application','この用途について相談する')
+row('app_top','回到場域選單','Back to applications','用途一覧に戻る')
+row('all_apps','全部產業應用','All applications','用途一覧')
+
+# The same stable IDs identify a scenario across languages and its deep links.
+FEATURED = ('manufacturing', 'semiconductors', 'construction', 'uav')
+APPLICATIONS = {}
+
+
+def scenario(slug, products, zh, en, ja):
+    # Each translation contains the sector, customer question, assessment and input checklist.
+    APPLICATIONS[slug] = dict(products=products, zh=zh, en=en, ja=ja)
+
+
+scenario('manufacturing', ('generator',),
+    ('工業製造', '多台設備一起啟動，發電機該怎麼選？',
+     '馬達啟動時的功率需求可能高於穩定運轉時。先按啟動順序找出用電高峰，再用常態負載與每班工時評估發電機容量和供氫需求。',
+     '設備清單、電壓與相數、啟動電流、同時運轉台數及每班工時。'),
+    ('Manufacturing', 'How do you size a generator when several machines start together?',
+     'Motors can draw more power at startup than during steady operation. Map the start sequence to identify the peak, then use running loads and shift length to estimate generator capacity and hydrogen needs.',
+     'Equipment list, voltage, phase, starting current, units running together and hours per shift.'),
+    ('工業・製造', '複数の設備を同時に起動する場合、発電機の容量はどう選ぶ？',
+     'モーターの始動時には、定常運転時よりも大きな電力が必要になることがあります。起動順序からピークを把握し、通常の負荷と稼働時間に基づいて発電機の容量と水素の必要量を見積もります。',
+     '設備一覧、電圧・相数、始動電流、同時稼働台数、シフトごとの稼働時間。'))
+scenario('semiconductors', ('microgrid',),
+    ('半導體與高科技產業', '停電時，哪些製程設備需要優先供電？',
+     '先區分需持續運轉和可暫停的設備。依各迴路可容許的中斷時間，評估既有備援電源、儲能與氫能發電如何分工。切換表現須依現場測試確認。',
+     '關鍵負載清單、配電單線圖、容許中斷時間與目標備援時數。'),
+    ('Semiconductors & high tech', 'Which process tools need power first during an outage?',
+     'Separate critical tools from equipment that can pause. Use the interruption each circuit can tolerate to plan how existing backup, batteries and fuel cells share the load. Verify transfer performance on site.',
+     'Critical loads, single-line diagram, allowable interruption and required backup duration.'),
+    ('半導体・先端産業', '停電時にどの製造装置への給電を優先する？',
+     '運転を継続する装置と一時停止できる装置を分けます。回路ごとの許容停電時間に応じて、既設の予備電源、蓄電池、水素発電設備の役割を検討します。電源切替時の動作は現地試験で確認します。',
+     '重要負荷の一覧、単線結線図、許容停電時間、必要なバックアップ時間。'))
+scenario('construction', ('rental',),
+    ('營造工程', '工區隨進度移動，臨時用電怎麼安排？',
+     '把施工期程分成各工區的用電時段，標出機具同時運轉的時間。再依進出場動線、設備移設與氫氣補給條件，評估分階段租賃。',
+     '工地位置、各階段工期、機具功率、每日使用時段和進場限制。'),
+    ('Construction', 'How can temporary power move with the work crew?',
+     'Map each work zone to the construction schedule and note when tools run together. Site access, equipment moves and hydrogen deliveries determine whether a phased rental fits the job.',
+     'Site location, dates for each phase, tool ratings, daily hours and access restrictions.'),
+    ('建設工事', '工程に合わせて作業場所が変わるとき、仮設電源をどう手配する？',
+     '工区ごとに電源が必要な期間と機材を同時に使う時間帯を整理します。搬入経路、機器の移設、水素の補給条件を踏まえ、工程に合わせたレンタルを検討します。',
+     '現場の所在地、工程別の工期、機材の消費電力、使用時間帯、搬入制限。'))
+scenario('emergency', ('charging','generator'),
+    ('緊急備援與救災', '現場沒有固定電源，通訊器材如何輪流充電？',
+     '依通訊器材的使用班次安排電池輪充，核對各類充電器的介面和同時充電需求。若還需供應照明等交流負載，另行評估發電機與補給條件。',
+     '部署地點、電池規格、充電介面、同時充電數量與預計使用時間。'),
+    ('Emergency response', 'How can crews recharge radios away from mains power?',
+     'Plan battery rotation around crew shifts. Check connector types and how many devices must charge at once. For AC loads such as lighting, assess generator capacity and fuel access separately.',
+     'Deployment location, battery specifications, connectors, simultaneous charging needs and operating hours.'),
+    ('非常用電源・災害対応', '常設電源のない現場で通信機器をどう交代で充電する？',
+     '交代勤務に合わせて電池の充電順序を決め、充電端子と同時充電台数を確認します。照明などの交流負荷がある場合は、発電機の容量と燃料の補給条件も別途検討します。',
+     '設置場所、電池仕様、充電端子、同時充電台数、使用予定時間。'))
+scenario('uav', ('uav-power','motor'),
+    ('無人機產業', '巡檢酬載增加，還能飛完原定航線嗎？',
+     '把航線分成起飛、懸停、巡航與返航，逐段比較用電需求。將酬載、動力模組和儲氫系統的重量一起納入，評估馬達匹配與返航所需的預留電量。',
+     '機型、起飛重量、任務酬載、各飛行階段的時間及可用安裝空間。'),
+    ('Industrial UAVs', 'Can a drone complete its inspection route with a heavier payload?',
+     'Compare power demand during takeoff, hover, cruise and return. Account for the payload, power unit and hydrogen storage when assessing motor selection and the energy reserve for the return flight.',
+     'Aircraft type, takeoff weight, payload, time in each flight phase and available mounting space.'),
+    ('ドローン産業', '点検機器が重くなっても予定のルートを飛べる？',
+     '離陸、ホバリング、巡航、帰還の各段階で必要な電力を比較します。搭載機器、動力モジュール、水素貯蔵システムの重量を含めて、モーターの適合性と帰還時に必要な予備電力量を検討します。',
+     '機種、離陸重量、搭載重量、各飛行段階の時間、搭載スペース。'))
+scenario('telecom', ('generator',),
+    ('通訊與偏遠設施', '偏遠基地台兩次補給之間需要多少備援電力？',
+     '將通訊設備的常態用電與散熱負載分開計算，再比對既有電池能支撐的時間、站點交通和補給間隔，估算發電機需接手的時段與用氫量。',
+     '站點位置、日夜負載、現有電池容量、備援時數與可補給頻率。'),
+    ('Remote telecom sites', 'How much backup power does a remote site need between deliveries?',
+     'Separate the radio load from cooling demand. Compare existing battery runtime with site access and delivery intervals to estimate generator hours and hydrogen use.',
+     'Site location, day and night loads, installed battery capacity, backup duration and delivery frequency.'),
+    ('通信・遠隔施設', '山間部の基地局で、次の補給までに必要な予備電力は？',
+     '通信機器と冷却設備の負荷を分けて集計します。既設電池の稼働可能時間と現地へのアクセス、補給間隔から、発電機の運転時間と水素消費量を見積もります。',
+     '所在地、昼夜の負荷、既設電池の容量、必要なバックアップ時間、補給頻度。'))
+scenario('events', ('rental',),
+    ('戶外活動', '從搭台到撤場，哪個時段的用電量最高？',
+     '分別列出搭台、彩排、正式活動和撤場的用電設備。比對音響、燈光與攤位的尖峰時段，再依場地方的進場規定安排租期和設備配置。',
+     '場地平面圖、活動流程、各區用電清單及進撤場時間。'),
+    ('Outdoor events', 'When does power demand peak between setup and teardown?',
+     'List the equipment used during setup, rehearsal, the event and teardown. Check when sound, lighting and vendor loads overlap, then match equipment and rental dates to venue access.',
+     'Site plan, event schedule, equipment loads by zone, and load-in and load-out times.'),
+    ('屋外イベント', '設営から撤収まで、電力需要のピークはいつ？',
+     '設営、リハーサル、本番、撤収の各段階で使う機材を整理します。音響、照明、出店ブースの使用時間が重なる時間帯を把握し、搬入出条件に合わせて機器構成とレンタル期間を検討します。',
+     '会場図、進行表、エリア別の使用機材と消費電力、搬入出の時間。'))
+scenario('off-grid', ('microgrid',),
+    ('離網能源', '白天的太陽能發電如何銜接夜間用電？',
+     '對照逐時用電與太陽能發電紀錄，找出夜間和低日照時段的電力缺口。再依可用儲能容量和供氫條件，評估電池放電與氫能發電的時段。',
+     '逐時用電紀錄、既有發電與儲能容量、預計自主供電時間和補給條件。'),
+    ('Off-grid facilities', 'How can a solar-powered site meet demand after sunset?',
+     'Compare hourly demand with solar generation to find gaps overnight and on cloudy days. Use available battery capacity and hydrogen supply to plan when batteries discharge and fuel cells run.',
+     'Hourly usage, installed generation and storage capacity, required autonomy and fuel access.'),
+    ('オフグリッド', '太陽光発電のない夜間の電力をどう確保する？',
+     '時間ごとの電力需要と太陽光の発電実績を照合し、夜間や日照の少ない時間帯の不足分を把握します。蓄電池の使用可能容量と水素の補給条件から、放電と水素発電の時間帯を検討します。',
+     '時間別の電力使用量、既設の発電・蓄電容量、自立運転の希望時間、補給条件。'))
+
 row('manufacturing','製造與技術實力','Manufacturing & engineering','製造と技術')
 row('experience','上元先進在台南累積十六年 CNC 精密加工、鈑金焊接、真空零組件與設備製造經驗。崇瀚動能以此為基礎，在台灣研發與整合氫燃料電池、電力控制及動力系統。','Our affiliate HiPrime Advanced brings 16 years of CNC machining, sheet metal fabrication, welding, vacuum component and equipment manufacturing experience in Tainan. CHONEX builds on that foundation to develop and integrate fuel cells, power electronics and propulsion systems in Taiwan.','関連会社の上元先進は台南で16年にわたり、CNC精密加工、板金・溶接、真空部品、設備製造に携わってきました。崇瀚動能はこの技術を基盤に、台湾で燃料電池、電力制御、動力システムの開発と統合に取り組んでいます。')
 row('years','年精密製造經驗','years in precision manufacturing','年の精密製造経験')
