@@ -10,7 +10,7 @@ import glob, json, os, re, sys, subprocess, xml.dom.minidom
 from html import unescape
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from content import EMAIL, T, PURPOSES
+from content import EMAIL, T, PURPOSES, APPLICATIONS, FEATURED
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
@@ -96,9 +96,33 @@ def check_localization(path, source):
             fail(path, "expected six product cards")
         if re.findall(r'<a class="card" href="/'+PREFIX[lang]+'([^"]+)"',source) != list(PRODUCT_PATHS):
             fail(path, "incorrect product order")
-        if source.count('class="app"') != 8 or source.count('class="scene ') != 3:
-            fail(path, "home gallery or application count")
+        cards = re.findall(r'<a class="app" href="([^"]+)"', source)
+        targets = ['/' + PREFIX[lang] + 'applications/#' + key for key in FEATURED]
+        if (len(set(cards)) != 4 or cards != targets or source.count('class="scene ') != 3
+                or not set(FEATURED).issubset(APPLICATIONS)):
+            fail(path, "home gallery or application links")
+        if '<strong>' + T[lang.split('-')[0]]['charge_feature'] + '</strong>' not in unescape(source):
+            fail(path, "missing charging product feature")
+        if source.count('src="/assets/industry/') != 4:
+            fail(path, "expected four illustrated scenes")
         if 'id="tests"' not in source: fail(path,"legacy fragment missing")
+    if slug == "applications/":
+        ids = re.findall(r'<article class="application" id="([^"]+)"', source)
+        nav = re.search(r'<nav class="app-index".*?</nav>', source, re.S)
+        links = re.findall(r'href="#([^"]+)"', nav[0]) if nav else []
+        if len(ids) != 8 or ids != list(APPLICATIONS) or links != ids:
+            fail(path, "expected eight indexed application guides")
+        for key, block in re.findall(r'<article class="application" id="([^"]+)"(.*?)</article>', source, re.S):
+            if key not in APPLICATIONS:
+                continue
+            info = APPLICATIONS[key]
+            product = info['products'][0]
+            purpose = 'rental' if product == 'rental' else 'evaluation'
+            targets = ['/' + PREFIX[lang] + p + '/' for p in info['products']]
+            targets.append('/' + PREFIX[lang] + f'contact/?product={product}&purpose={purpose}')
+            if (re.findall(r'href="([^"]+)"', unescape(block)) != targets
+                    or not all(s and s in unescape(block) for s in info[lang.split('-')[0]])):
+                fail(path, "missing localized guide or incorrect product/inquiry links", key)
     if slug in ("","news/") and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
         fail(path, "event chronology")
     if slug == "contact/":

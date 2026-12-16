@@ -37,6 +37,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
+    css_version = '24-apps1' if page in ('home', 'applications') else '24'
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -64,7 +65,7 @@ def head(lang, page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=24">
+<link rel="stylesheet" href="/assets/site.css?v={css_version}">
 <script type="application/ld+json">{json.dumps(jsonld(lang, page), ensure_ascii=False)}</script>
 </head>
 <body class="lang-{lang}">
@@ -184,8 +185,8 @@ def label(text):
     return '<p class="eyebrow">'+E(text)+'</p>'
 
 
-def lead(t,english,key,href=''):
-    a=f'<a class="more" href="{href}">{E(t["more"])} <span aria-hidden="true">→</span></a>' if href else ''
+def lead(t,english,key,href='',action=None):
+    a=f'<a class="more" href="{href}">{E(action or t["more"])} <span aria-hidden="true">→</span></a>' if href else ''
     return f'<div class="section-head"><div>{label(english)}<h2>{E(t[key])}</h2></div>{a}</div>'
 
 
@@ -244,23 +245,54 @@ def cards(lang):
         visual=f'<figure>{photo(MEDIA[key],d["alt"],small=True)}<figcaption>{E(cap)}</figcaption></figure>'
         name=E(d['name'])
         en=label(LABEL[key]) if lang!='en' else ''
-        tag=['H-3  /  H-20  /  H-80','500 kW · '+t['grid_h'],t['rent_h'][0]+' / '+t['rent_h'][1],t['charges'][1],' · '.join(MOTORS),'HPU  /  X8  /  VTOL'][i]
+        tag=['H-3  /  H-20  /  H-80','500 kW · '+t['grid_h'],t['rent_h'][0]+' / '+t['rent_h'][1],t['charge_feature'],' · '.join(MOTORS),'HPU  /  X8  /  VTOL'][i]
+        action = {'rental':t['rental_link'], 'microgrid':t['grid_link']}.get(key, t['learn'])
         details=''
         if key=='generator':
             g=t['pages'][key]
             details='<div>'+dl([*g['power'],g['weight']],'mini')+'<small>'+E(t['ac_short'])+'</small></div>'
-        out.append(f'<a class="card" href="{rel(lang,key)}">{visual}<div class="card-in">{en}<h3>{name}</h3><p>{E(d["short"])}</p><strong>{E(tag)}</strong>{details}<span class="go">{E(t["learn"])} <span>→</span></span></div></a>')
+        out.append(f'<a class="card" href="{rel(lang,key)}">{visual}<div class="card-in">{en}<h3>{name}</h3><p>{E(d["short"])}</p><strong>{E(tag)}</strong>{details}<span class="go">{E(action)} <span>→</span></span></div></a>')
     return '<div class="cards">'+''.join(out)+'</div>'
 
 
-def apps(lang):
-    t=T[lang]
-    media=['generator','hydrogen-microgrid-cabinet','hydrogen-powertrain-testbench','charging','x8','uav-control-room','expo','uav-flight-secondary']
-    out=[]
-    for i,(name,detail,key,img) in enumerate(zip(t['apps'],t['use'],APP_TARGETS,media)):
-        cap=t['expo_alt'] if img=='expo' else t['illustration']
-        out.append(f'<a class="app" href="{rel(lang,key)}">{photo(img,cap+" · "+name,small=True)}<div><h3>{E(name)} <span>↗</span></h3><p>{E(detail)}</p><small>{E(t["products"][key]["name"])}</small></div></a>')
-    return '<div class="apps">'+''.join(out)+'</div>'
+def featured_apps(lang):
+    t = T[lang]
+    links = []
+    for slug in FEATURED:
+        name, question, _, _ = APPLICATIONS[slug][lang]
+        href = rel(lang, 'applications') + '#' + slug
+        links.append(
+            f'<a class="app" href="{href}">'
+            f'<img src="/assets/industry/{slug}.svg" alt="{E(name)} · {E(t["illustration"])}" '
+            'width="400" height="194" loading="lazy" decoding="async">'
+            f'<div><h3>{E(name)}</h3><p>{E(question)}</p>'
+            f'<small>{E(t["feature_link"])} <span aria-hidden="true">→</span></small></div></a>')
+    return '<div class="apps">' + '\n'.join(links) + '</div>'
+
+
+def application_guide(lang):
+    t = T[lang]
+    index, articles = [], []
+    for slug, scenario in APPLICATIONS.items():
+        name, question, assessment, inputs = map(E, scenario[lang])
+        products = scenario['products']
+        key = products[0]
+        purpose = 'rental' if key == 'rental' else 'evaluation'
+        index.append(f'<a href="#{slug}">{name} <span aria-hidden="true">↓</span></a>')
+        related = ''.join(
+            f'<a href="{rel(lang, product)}">{E(t["products"][product]["name"])} <span aria-hidden="true">→</span></a>'
+            for product in products)
+        articles.append(
+            f'<article class="application" id="{slug}" tabindex="-1" aria-labelledby="{slug}-name">\n'
+            f'<h2 id="{slug}-name">{name}</h2><h3>{question}</h3>\n'
+            f'<p>{assessment}</p><dl><dt>{E(t["app_inputs"])}</dt><dd>{inputs}</dd></dl>\n'
+            f'<div class="app-actions"><div>{related}</div>'
+            f'<a class="consult" href="{inquiry(lang,key,purpose)}" aria-label="{E(t["app_consult"])} · {name}">'
+            f'{E(t["app_consult"])} <span aria-hidden="true">↗</span></a></div>\n</article>')
+    return (
+        f'<nav class="app-index" id="sectors" aria-label="{E(t["app_index"])}">' + '\n'.join(index) + '</nav>\n'
+        '<div class="app-guide">' + '\n'.join(articles) + '</div>\n'
+        f'<a class="more" href="#sectors">{E(t["app_top"])} <span aria-hidden="true">↑</span></a>')
 
 
 def news(lang,full=False):
@@ -280,8 +312,8 @@ def news(lang,full=False):
 def page_home(lang):
     t=T[lang]
     return f"""{hero(lang)}
-<section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SERVICES','six')}{cards(lang)}</div></section>
-<section id="applications" class="sec alt"><div class="wrap">{lead(t,'APPLICATIONS','apps_h',rel(lang,'applications'))}{apps(lang)}</div></section>
+<section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SOLUTIONS','six')}{cards(lang)}</div></section>
+<section id="applications" class="sec alt"><div class="wrap">{lead(t,'APPLICATIONS','apps_h',rel(lang,'applications'),t['all_apps'])}{featured_apps(lang)}</div></section>
 <section id="company" class="sec"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
 <div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
 <section id="news" class="sec alt"><div class="wrap"><span id="tests"></span>{lead(t,'NEWS & EVENTS','news_h',rel(lang,'news'))}{news(lang)}</div></section>
@@ -291,7 +323,7 @@ def page_home(lang):
 def page_listing(lang,page):
     t=T[lang]
     key='news' if page=='news' else 'apps'
-    body=news(lang,True) if key=='news' else apps(lang)
+    body=news(lang,True) if key=='news' else application_guide(lang)
     return f"""{crumbs(lang,page)}<section class="sec wrap listing">{label(page.upper())}<h1>{E(t[key+'_h'])}</h1><p class="lead">{E(t[key+'_intro'])}</p>{body}</section>{band(lang)}"""
 
 
@@ -464,7 +496,7 @@ def build():
         for lang in LANGS:
             alts = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
             alts += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url("zh", page)
-            urls.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>" % (url(lang, page), UPDATED, alts))
+            urls.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>" % (url(lang, page), PAGE_UPDATED.get(page, UPDATED), alts))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
     # 404 (trilingual)
