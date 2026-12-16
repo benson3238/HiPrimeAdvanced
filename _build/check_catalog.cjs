@@ -71,6 +71,19 @@ async function test(){
   assert.equal(await p.locator('.mnav[open]').count(),0);
   assert.ok(p.url().endsWith('#products'));
   let links=await p.locator('.directions a').evaluateAll(l=>l.map(a=>a.href));
+  assert.equal(await p.locator('main .updates, main #news, main #tests, main time[datetime]').count(),0);
+  for(let [fragment,dest] of [['#applications','applications/'],['#news','news/'],['#tests','news/']]){
+   await p.goto(home+fragment);
+   await p.waitForURL(home+dest);
+   await p.goto(home);
+   await p.evaluate(f=>{location.hash=f},fragment);
+   await p.waitForURL(home+dest);
+  }
+  await p.goto(home);
+  await p.locator('.mnav summary').click();
+  await p.locator('.mnav-panel a[href$="/news/"]').click();
+  await p.waitForURL(home+'news/');
+  assert.equal(await p.locator('main .updates article').count(),4);
   for(let key of productKeys){
    await p.goto(home+key+'/');
    const set=[...new Set(await p.locator('main .btns a').evaluateAll(l=>l.map(a=>a.href)))];
