@@ -1,4 +1,4 @@
-# Keep prior artwork in version control, outside the V2.4 Pages output.
+# Exclude build/QA sources and retired asset paths from the Pages output.
 exclude:
   - image
   - assets/og-image.png
