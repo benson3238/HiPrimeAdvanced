@@ -31,28 +31,17 @@ APPROVED_ABOUT_PASSAGES = ('2026 年 11 '
  '全場景零碳生態系：')
 
 
-# 2026-12-17: exact suite passages explicitly confirmed for publication by the user.
-APPROVED_SUITE_PASSAGES = ('崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解製氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的零碳動力配置。',
- '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的高效零碳電力。',
- '歡迎提供您的負載需求與使用環境，由崇瀚動能工程團隊為您免費評估最適合的零碳動力配置。',
- '低溫快速啟動、體積緊湊、零碳排（僅排出水），對負載劇烈變化反應極為靈敏。',
- '極致靜音運轉、零碳排無油煙異味，合規進駐室內與人群場域',
- '快速啟停・高機動零碳')
-
-
-APPROVED_APPLICATION_B_CONTACT = '請提供使用地點、負載需求與使用期間，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式零碳動力配置。'
-
-
 # Only the exact lines supplied in the homepage brief, once per line.
+# 2026-12-18: owner approved replacing 零碳 / 合規 / 極致 wording with "不直接排放 CO₂" style copy.
 HOME_PASSAGES = (
-    '我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」。崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC 雙燃料電池技術、電力控制與儲供氫架構，提供從 5kW 可攜式發電、6kW 重載無人機，到 80kW～MW 級工業備援的完整零碳動力系統。',
-    '極致靜音運轉、零碳排無油煙異味，合規進駐室內與人群場域',
-    '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的高效零碳電力。',
-    '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與移動充電樁租賃服務，讓企業與展演主辦方零門檻導入零碳靜音電力。',
-    '崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解產氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的零碳動力配置。',
-    '快速啟停・高機動零碳',
-    '低溫快速啟動、體積緊湊、零碳排（僅排出水），對負載劇烈變化反應靈敏。',
-    '請提供使用地點、負載需求、使用期間或感興趣的機型，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式零碳動力配置。',
+    '我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」。崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC 雙燃料電池技術、電力控制與儲供氫架構，提供從 5kW 可攜式發電、6kW 重載無人機，到 80kW～MW 級工業備援的完整氫能動力系統。',
+    '低噪音運轉、無油煙異味，使用時不直接排放 CO₂',
+    '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。',
+    '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與移動充電樁租賃服務，讓企業與展演主辦方輕鬆導入低噪音的潔淨電力。',
+    '崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解產氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的氫能動力配置。',
+    '快速啟停・高機動',
+    '低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應靈敏。',
+    '請提供使用地點、負載需求、使用期間或感興趣的機型，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式氫能動力配置。',
 )
 
 
@@ -62,14 +51,6 @@ def claim_check_source(path, source):
         for passage in APPROVED_ABOUT_PASSAGES:
             reviewed = passage.replace("首台", "").replace("零碳", "")
             text = text.replace(passage, reviewed, 1)
-    if path == 'index.html':
-        for passage in HOME_PASSAGES:
-            text = text.replace(passage, passage.replace('零碳', ''), 1)
-    if path in ('products/index.html', 'technology/index.html', 'applications/index.html'):
-        for passage in APPROVED_SUITE_PASSAGES:
-            text = text.replace(passage, passage.replace('零碳', ''), 1)
-    if path == 'applications/index.html':
-        text = text.replace(APPROVED_APPLICATION_B_CONTACT, APPROVED_APPLICATION_B_CONTACT.replace('零碳', ''), 1)
     if path == 'news/index.html':
         title = '首台 5kW 移動式氫能充電樁正式發表'
         text = text.replace(title, title.replace('首台', ''), 1)
@@ -242,8 +223,7 @@ def check_localization(path, source):
         notice = T[lang.split("-")[0]][key]
         if not notice or notice not in unescape(source):
             fail(path, "missing supply notice")
-    # Chinese filenames are literal asset references, even in Japanese previews.
-    prose = source.replace('<small class="home-filename">CHONEX_FC-6000_八軸無人機正面.jpeg</small>', '') if not slug else source
+    prose = source
     if lang == "ja" and "無人機" in re.sub(r'<[^>]+>', '', prose):
         fail(path, "use ドローン in Japanese")
     if lang == "en" and re.search(r"\bhydrogen\s+generators?\b", source, re.I):

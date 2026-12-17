@@ -297,9 +297,8 @@ def news_media(item, index, lang):
     if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
         visual = f'<img src="{E(asset)}" alt="{E(item["alt"])}" loading="lazy" decoding="async">'
     else:
-        filename = f'<small>{E(item["filename"])}</small>' if lang == 'zh' else ''
         visual = (f'<div class="news-placeholder" role="img" aria-label="{E(item["alt"])} · {E(item["placeholder"])}">'
-                  f'<span class="news-image-index" aria-hidden="true">{index:02}</span><span>{E(item["placeholder"])}</span>{filename}</div>')
+                  f'<span class="news-image-index" aria-hidden="true">{index:02}</span><span>{E(item["placeholder"])}</span></div>')
     caption = f'<figcaption>{E(item["caption"])}</figcaption>' if item.get('caption') else ''
     return f'<figure class="news-figure" data-image-path="{E(asset)}"><div class="news-image">{visual}</div>{caption}</figure>'
 
@@ -330,10 +329,9 @@ def mapped_media(filename, title, index, lang, scenario=False, caption=''):
         visual = f'<img src="{E(asset)}" alt="{E(title)}" loading="lazy" decoding="async">'
     else:
         pending = SYNC_CONTENT[lang]['imagePending']
-        filename_label = f'<small>{E(filename)}</small>' if lang == 'zh' else ''
         visual = (f'<div class="suite-placeholder" role="img" aria-label="{E(title)} · {E(pending)}">'
                   f'<span class="suite-image-number" aria-hidden="true">{index:02}</span>'
-                  f'<span>{E(pending)}</span>{filename_label}</div>')
+                  f'<span>{E(pending)}</span></div>')
     if scenario:
         note = f'<figcaption>{E(caption)}</figcaption>' if caption else ''
         return f'<figure class="scenario-figure" data-image-path="{E(asset)}"><div class="{frame}">{visual}</div>{note}</figure>'
@@ -436,7 +434,8 @@ def home_media(key, filename, alt, preview=False, caption=''):
         loading = 'eager' if preview and key == 'fc-6000' else 'lazy'
         visual = f'<img src="{E(src)}" alt="{E(alt)}" loading="{loading}" decoding="async">'
     else:
-        visual = home_graphic(key) + f'<small class="home-filename">{E(filename)}</small>'
+        # 2026-12-18: owner asked not to show asset file names to visitors; data-image-path keeps the mapping.
+        visual = home_graphic(key)
     attrs = f' id="preview-{key}"' if preview else ''
     if preview and key != 'fc-6000':
         attrs += ' hidden'
@@ -596,7 +595,7 @@ def about_photo(index, frame=''):
         media = (f'<div class="{media_class}" role="img" aria-label="{E(image["alt"])}（圖片預留）" '
                  f'data-image-path="{E(asset)}"><div class="cx-placeholder">'
                  f'<span class="cx-placeholder-index" aria-hidden="true">{image["index"]}</span>'
-                 f'<strong>{E(image["label"])}</strong><small>{E(image["filename"])}</small></div></div>')
+                 f'<strong>{E(image["label"])}</strong><small>圖片預留</small></div></div>')
     return f'<figure>{media}<figcaption>{E(image["caption"])}</figcaption></figure>'
 
 
