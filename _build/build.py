@@ -34,7 +34,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = {'home': '26-home', 'news': '25-news-six'}.get(page, '25-applications-b')
+    css_version = {'home': '26-home', 'news': '25-news-six', 'about': '27-about-milestones'}.get(page, '25-applications-b')
     theme_color = '#FAFBFD'
     body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else " news-page" if page == "news" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
@@ -600,6 +600,53 @@ def about_photo(index, frame=''):
     return f'<figure>{media}<figcaption>{E(image["caption"])}</figcaption></figure>'
 
 
+def about_photo_i18n(lang, index, frame=''):
+    """en/ja version of about_photo: same mapped file, localized text; placeholders follow news_media."""
+    image = ABOUT_ZH['images'][index]
+    m = ABOUT_MILESTONES[lang]
+    loc = m['images'][index]
+    asset = '/assets/catalog/' + image['filename']
+    media_class = 'cx-media' + (' cx-media-' + frame if frame else '')
+    if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
+        media = (f'<div class="{media_class}"><img src="{E(asset)}" alt="{E(loc["alt"])}" '
+                 'loading="lazy" decoding="async"></div>')
+    else:
+        media = (f'<div class="{media_class}" role="img" aria-label="{E(loc["alt"])} · {E(m["placeholder"])}" '
+                 f'data-image-path="{E(asset)}"><div class="cx-placeholder">'
+                 f'<span class="cx-placeholder-index" aria-hidden="true">{image["index"]}</span>'
+                 f'<strong>{E(loc["label"])}</strong><small>{E(m["placeholder"])}</small></div></div>')
+    return f'<figure>{media}<figcaption>{E(loc["caption"])}</figcaption></figure>'
+
+
+def about_milestones(lang):
+    """en/ja milestones section, mirroring the zh About markup so it shares the .cx-about styles."""
+    m = ABOUT_MILESTONES[lang]
+    def model(item):
+        return '<p class="cx-model"><strong>' + E(m['model_label']) + '</strong>' + E(item['model']) + '</p>'
+    def story(item):
+        return ('<p class="cx-milestone-copy"><span class="cx-story-label">' + E(m['story_label']) + '</span>'
+                + E(item['story']) + '</p>')
+    pair = ''.join('<div>' + about_photo_i18n(lang, i + 1, 'square') + '<p class="cx-product-note"><strong>'
+                   + E(f['title']) + '</strong>' + E(f['body']) + '</p></div>'
+                   for i, f in enumerate(m['second']['features']))
+    read = (f'<p><a class="cx-inline-link" href="{E(MEDIA_URL)}" target="_blank" rel="noopener">'
+            f'{E(m["read"])} <span aria-hidden="true">↗</span></a></p>')
+    return f"""<div class="cx-about">
+<section class="cx-section cx-milestones" id="milestones" aria-labelledby="milestones-title"><div class="cx-wrap">
+<p class="cx-eyebrow">{E(m['eyebrow'])}</p><h2 class="cx-section-title" id="milestones-title">{E(m['title'])}</h2><p class="cx-section-intro">{E(m['intro'])}</p>
+<article class="cx-milestone" id="generation-1" aria-labelledby="generation-1-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">01</span>{E(m['first']['label'])}</p>
+<div class="cx-milestone-split">{about_photo_i18n(lang, 0)}<div><h3 class="cx-milestone-title" id="generation-1-title">{E(m['first']['title'])}</h3>{model(m['first'])}{story(m['first'])}{read}</div></div></article>
+<article class="cx-milestone" id="generation-2" aria-labelledby="generation-2-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">02</span>{E(m['second']['label'])}</p>
+<div class="cx-generation-intro"><div><h3 class="cx-milestone-title" id="generation-2-title">{E(m['second']['title'])}</h3>{model(m['second'])}</div>{story(m['second'])}</div>
+<div class="cx-product-pair">{pair}</div></article>
+<article class="cx-milestone" id="mobile-charging" aria-labelledby="charging-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">03</span>{E(m['charging']['label'])}</p>
+<div class="cx-milestone-split"><div><h3 class="cx-milestone-title" id="charging-title">{E(m['charging']['title'])}</h3>{model(m['charging'])}{story(m['charging'])}</div>{about_photo_i18n(lang, 3, 'portrait')}</div></article></div></section>
+</div>"""
+
+
 def page_about_zh():
     a = ABOUT_ZH
     m = a['milestones']
@@ -664,7 +711,7 @@ def page_about(lang):
 <div class="duo"><figure>{photo(MEDIA['about'],t['platforms'][3],True)}<figcaption>{E(t['illustration'])} · {E(t['platforms'][3])}</figcaption></figure>
 <div>{label('ENGINEERING')}<h2>{E(t['manufacturing'])}</h2>{''.join('<p>'+E(s)+'</p>' for s in story[3:6])}</div></div>
 <div class="manifesto"><a href="{HIPRADV_URL}" rel="noopener" target="_blank">{E(story[6])} ↗</a><br>{E(story[7])}<p>{E(title)}</p></div>
-</section>{band(lang)}"""
+</section>{about_milestones(lang)}{band(lang)}"""
 
 
 def block(heading,body,cl=''):
