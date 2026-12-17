@@ -40,6 +40,9 @@ APPROVED_SUITE_PASSAGES = ('崇瀚動能不拘泥於單一發電硬體，而是�
  '快速啟停・高機動零碳')
 
 
+APPROVED_APPLICATION_B_CONTACT = '請提供使用地點、負載需求與使用期間，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式零碳動力配置。'
+
+
 def claim_check_source(path, source):
     text = unescape(source)
     if path == "about/index.html":
@@ -49,6 +52,8 @@ def claim_check_source(path, source):
     if path in ('index.html', 'products/index.html', 'technology/index.html', 'applications/index.html'):
         for passage in APPROVED_SUITE_PASSAGES:
             text = text.replace(passage, passage.replace('零碳', ''), 1)
+    if path == 'applications/index.html':
+        text = text.replace(APPROVED_APPLICATION_B_CONTACT, APPROVED_APPLICATION_B_CONTACT.replace('零碳', ''), 1)
     return text
 
 

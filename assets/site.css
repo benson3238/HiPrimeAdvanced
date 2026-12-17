@@ -671,7 +671,7 @@ body { background:var(--bg); color:var(--text); line-height:1.7; }
 .technology-uses { padding-top:20px; border-top:1px solid var(--line); }
 .suite-jump { margin-top:32px; }
 .scenario-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; }
-.suite-media-scenario { aspect-ratio:4/3; }
+.suite-media-scenario { aspect-ratio:16/9; }
 .suite-media-scenario .suite-placeholder { padding:18px; gap:8px; }
 .suite-media-scenario .suite-image-number { width:36px; height:36px; font-size:14px; }
 .scenario-copy { padding:22px; }
@@ -699,3 +699,27 @@ body { background:var(--bg); color:var(--text); line-height:1.7; }
 .suite-entry:hover { color:var(--text); border-color:var(--brand); }
 .power-suite #products-title,.power-suite #technology-title { max-width:1100px; margin:0; font-size:clamp(28px,3.15vw,44px); line-height:1.45; }
 @media(max-width:900px) { .suite-entry-grid { grid-template-columns:1fr; } }
+
+/* One literal brand identity; application wall B uses the existing global palette. */
+.logo.brand-identity { flex-direction:row; align-items:baseline; gap:6px; color:var(--text); text-decoration:none; }
+.brand-word { font-family:"Noto Sans TC",Inter,sans-serif; font-size:20px; font-weight:700; letter-spacing:.035em; white-space:nowrap; }
+.brand-local { font-size:12px; font-weight:500; color:var(--muted); white-space:nowrap; }
+.scenario-card { display:flex; flex-direction:column; }
+.scenario-figure { margin:0; background:var(--card); }
+.scenario-figure figcaption { margin:0; padding:9px 16px; border-bottom:1px solid var(--line); color:var(--muted); background:var(--card); font-size:11px; line-height:1.7; }
+.scenario-copy { display:flex; flex:1; flex-direction:column; gap:12px; }
+.scenario-copy h4 { margin:0; font-size:19px; font-weight:700; line-height:1.5; }
+.scenario-copy h4 a { color:var(--text); text-decoration:none; }
+.scenario-copy h4 a:hover { color:var(--brand); }
+.scenario-copy .scenario-value { margin:0; }
+.scenario-copy .scenario-equipment { margin-top:auto; padding:10px 12px; border:1px solid var(--line); border-radius:8px; color:var(--accent-ink); background:var(--bg2); font-size:12px; font-weight:500; line-height:1.7; }
+.app-contact-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:48px; align-items:start; }
+.app-contact-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.app-contact-actions .app-contact-link { width:100%; max-width:none; min-height:50px; padding:14px 16px; color:var(--brand); background:var(--card); border:1px solid var(--line-strong); border-radius:10px; font-size:14px; line-height:1.7; }
+.app-contact-actions .app-contact-link:hover { color:var(--brand-dark); border-color:var(--brand); }
+.app-contact-link:last-child { grid-column:1/-1; }
+.applications-page .site-footer { background:var(--bg); }
+.foot-brand .company-info { line-height:1.7; }
+@media(max-width:900px) { .app-contact-grid { grid-template-columns:1fr; gap:28px; } }
+@media(max-width:640px) { .logo.brand-identity { flex-direction:column; gap:2px; } .brand-word { font-size:18px; } .brand-local { font-size:10px; } .app-contact-actions { grid-template-columns:1fr; } .app-contact-link:last-child { grid-column:auto; } }
+@media(max-width:360px) { .brand-word { font-size:16px; } .brand-local { font-size:9px; } }

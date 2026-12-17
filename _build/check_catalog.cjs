@@ -66,10 +66,16 @@ async function test(){
      if(document.querySelector('.technology-grid')&&main.querySelectorAll('.technology-card').length!==4)fails.push('four technologies');
      if(document.querySelector('.scenario-grid')){
        if(main.querySelectorAll('.scenario-card').length!==12)fails.push('twelve scenarios');
+       if(main.querySelectorAll('.scenario-equipment').length!==12)fails.push('twelve equipment labels');
+       if(main.querySelectorAll('.scenario-copy h4 a[href]').length!==12)fails.push('twelve scenario destinations');
+       for(const frame of main.querySelectorAll('.suite-media-scenario')){
+         const box=frame.getBoundingClientRect();if(Math.abs(box.width/box.height-16/9)>.02)fails.push('scenario frame must be 16:9');
+       }
        const cols=getComputedStyle(document.querySelector('.scenario-grid')).gridTemplateColumns.split(' ').length;
        if(cols!==(innerWidth<=700?1:innerWidth<1200?2:4))fails.push('scenario columns '+cols);
      }
      if(getComputedStyle(document.body).backgroundColor!=='rgb(250, 251, 253)')fails.push('global mist-white background');
+     if([...document.querySelectorAll('.brand-identity')].length!==2||[...document.querySelectorAll('.brand-identity')].some(el=>el.textContent.trim()!=='CHONEX POWER | 崇瀚動能'))fails.push('literal global brand identity');
      if(getComputedStyle(document.body).color!=='rgb(26, 34, 48)')fails.push('global navy text');
      for(const el of main.querySelectorAll('section,article,aside')){
        const values=getComputedStyle(el).backgroundColor.match(/[\d.]+/g)?.map(Number);

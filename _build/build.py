@@ -28,18 +28,15 @@ def rel(lang, page):
 
 
 def logo(lang):
-    return ('<a class="logo" href="%s">'
-            '<span class="logo-word" role="img" aria-label="CHONEX">CH<span class="o"><span class="o-in"><span class="o-g"></span>'
-            '<span class="o-d"></span><span class="o-r"></span></span></span>N<span class="e"><i></i><i></i><i></i></span>'
-            '<span class="x">X</span></span>'
-            '<span class="logo-sub">POWER SYSTEMS <b>|</b> %s</span></a>') % (rel(lang, "home"), E(T[lang]["brand_sub"]))
+    return (f'<a class="logo brand-identity" href="{rel(lang, "home")}" aria-label="CHONEX POWER | 崇瀚動能">'
+            '<span class="brand-word">CHONEX POWER</span><span class="brand-local"> | 崇瀚動能</span></a>')
 
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = '25-independent-pages'
+    css_version = '25-applications-b'
     theme_color = '#FAFBFD'
-    body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else "")
+    body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -53,7 +50,7 @@ def head(lang, page):
 <link rel="canonical" href="{url(lang, page)}">
 {alt}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="崇瀚動能 CHONEX">
+<meta property="og:site_name" content="CHONEX POWER | 崇瀚動能">
 <meta property="og:title" content="{E(p['title'])}">
 <meta property="og:description" content="{E(p['desc'])}">
 <meta property="og:url" content="{url(lang, page)}">
@@ -107,7 +104,7 @@ def footer(lang, page):
 <footer class="site-footer">
 <div class="wrap foot">
 <div class="foot-brand">{logo(lang)}
-<p>{E(t['company'])}<br>{E(t['location'])}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<p class="company-info">崇瀚動能科技股份有限公司｜{E(t['location'])}｜<a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h2>{E(t['foot_products'])}</h2><ul>{prods}</ul></div>
 <div><h2>{E(t['foot_company'])}</h2><ul>
 <li><a href="{rel(lang,'about')}">{E(T[lang]['pages']['about']['title'].split('｜')[0].split(' | ')[0])}</a></li>
@@ -115,9 +112,9 @@ def footer(lang, page):
 <li><a href="{rel(lang,'privacy')}">{E(t['privacy'])}</a></li>
 <li><a href="{LINE_URL}" rel="noopener" target="_blank">{E(t['line'])}</a></li></ul></div>
 </div>
-<div class="wrap foot-base"><span>© 2026 {E(t['company'])}{'　' if lang!='en' else '. '}{E(t['rights'])}</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
+<div class="wrap foot-base"><span>© 2026 崇瀚動能科技股份有限公司 {E(t['rights'])}</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
 </footer>
-<script src="/assets/site.js?v={'24-news-split' if page == 'home' else '24'}" defer></script>
+<script src="/assets/site.js?v=25-applications-b" defer></script>
 </body>
 </html>
 """
@@ -138,14 +135,14 @@ def crumbs(lang, page):
 def jsonld(lang, page):
     t = T[lang]
     p = t["pages"][page]
-    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "崇瀚動能科技股份有限公司", "alternateName": "CHONEX",
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "崇瀚動能科技股份有限公司", "alternateName": "CHONEX POWER",
            "url": SITE + "/", "email": EMAIL,
            "address": {"@type": "PostalAddress", "addressLocality": "Tainan", "addressCountry": "TW"}}
     webpage = {"@type": "WebPage", "@id": url(lang, page) + "#webpage", "url": url(lang, page), "name": p["title"],
                "description": p["desc"], "inLanguage": LANGS[lang]["hreflang"], "isPartOf": {"@id": SITE + "/#website"}}
     graph = []
     if page == "home":
-        graph = [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "崇瀚動能 CHONEX",
+        graph = [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "CHONEX POWER | 崇瀚動能",
                        "publisher": {"@id": SITE + "/#org"}, "inLanguage": ["zh-TW", "en", "ja"]}, webpage]
     else:
         bc = {"@type": "BreadcrumbList", "itemListElement": []}
@@ -229,7 +226,7 @@ def hero(lang):
         views.append(f'<figure class="scene {key}" id="slide-{i}"{hidden}>{img}<figcaption><a href="{rel(lang,key)}">{title} <span>↗</span></a><small>{t["illustration"]}</small></figcaption></figure>')
         buttons.append(f'<button type="button" aria-controls="slide-{i}" aria-label="{title}" aria-pressed="{str(active).lower()}">{photo(MEDIA[key],t["products"][key]["alt"],small=True)}</button>')
     title=''.join('<span>'+E(s)+'</span>' for s in t['headline'].split('|'))
-    over='CHONEX POWER SYSTEMS' if lang=='en' else BRAND
+    over='CHONEX POWER | 崇瀚動能' if lang=='en' else BRAND
     return f"""<section id="brand-concept" class="hero">
 <div class="hero-in">
 <div class="hero-copy">{label(over)}<h1>{title}</h1><p class="lead">{E(t['intro'])}</p>
@@ -296,7 +293,7 @@ def news(lang,full=False):
     return f'<div class="updates"><figure>{photo("expo",t["expo_alt"],full,not full)}<figcaption>{E(t["expo_alt"])}</figcaption></figure><div>{"".join(out)}</div></div>'
 
 
-def mapped_media(filename, title, index, lang, scenario=False):
+def mapped_media(filename, title, index, lang, scenario=False, caption=''):
     asset = '/assets/catalog/' + filename
     frame = 'suite-media' + (' suite-media-scenario' if scenario else '')
     if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
@@ -307,6 +304,9 @@ def mapped_media(filename, title, index, lang, scenario=False):
         visual = (f'<div class="suite-placeholder" role="img" aria-label="{E(title)} · {E(pending)}">'
                   f'<span class="suite-image-number" aria-hidden="true">{index:02}</span>'
                   f'<span>{E(pending)}</span>{filename_label}</div>')
+    if scenario:
+        note = f'<figcaption>{E(caption)}</figcaption>' if caption else ''
+        return f'<figure class="scenario-figure" data-image-path="{E(asset)}"><div class="{frame}">{visual}</div>{note}</figure>'
     return f'<figure class="{frame}" data-image-path="{E(asset)}">{visual}</figure>'
 
 
@@ -345,18 +345,28 @@ def suite_technology(lang, standalone=False):
 
 
 def suite_applications(lang, standalone=False):
-    a = SYNC_CONTENT[lang]
+    a = APPLICATION_B[lang]
     cards = []
-    for i, item in enumerate(a['applications'], 1):
+    for i, item in enumerate(a['cards'], 1):
+        destination = rel(lang, item['targetPage']) + item['targetAnchor']
         cards.append(f'''<article class="scenario-card" id="scenario-{item['id']}" aria-labelledby="scenario-{item['id']}-title">
-{mapped_media(item['filename'], item['title'], i, lang, True)}<div class="scenario-copy">
-<span class="suite-scenario-number" aria-hidden="true">{i:02}</span><h4 id="scenario-{item['id']}-title">{E(item['title'])}</h4>
-<p>{E(item['subtitle'])}</p></div></article>''')
+{mapped_media(item['filename'], item['title'].removesuffix(' ↗'), i, lang, True, item.get('caption',''))}<div class="scenario-copy">
+<span class="suite-scenario-number" aria-hidden="true">{i:02}</span><h4 id="scenario-{item['id']}-title"><a href="{destination}">{E(item['title'])}</a></h4>
+<p class="scenario-value">{E(item['subtitle'])}</p><p class="scenario-equipment">{E(item['equipment'])}</p></div></article>''')
     heading = 'h1' if standalone else 'h2'
     return f'''<section id="applications" class="suite-section suite-surface" aria-labelledby="applications-title"><div class="wrap">
-<p class="suite-kicker">03 / INDUSTRY APPLICATIONS</p><{heading} id="applications-title">{E(a['applicationsTitle'])}</{heading}>
-<p class="suite-intro">{E(a['applicationsIntro'])}</p><h3 class="suite-grid-title">{E(a['applicationsWallTitle'])}</h3>
+<p class="suite-kicker">{E(a['label'])}</p><{heading} id="applications-title">{E(a['title'])}</{heading}>
+<p class="suite-intro">{E(a['intro'])}</p><h3 class="suite-grid-title">{E(SYNC_CONTENT[lang]['applicationsWallTitle'])}</h3>
 <div class="scenario-grid">{''.join(cards)}</div></div></section>'''
+
+
+def application_contact(lang):
+    a = APPLICATION_B[lang]
+    presets = [('', 'quote'), ('rental','rental'), ('microgrid','evaluation'), ('other','oem'), ('other','partner')]
+    buttons = ''.join(f'<a class="btn app-contact-link" href="{inquiry(lang, product, purpose)}">{E(label)}</a>' for label,(product,purpose) in zip(a['actions'],presets))
+    return f'''<section id="contact" class="suite-section suite-alternate suite-cta applications-contact" aria-labelledby="application-contact-title"><div class="wrap app-contact-grid"><div>
+<p class="suite-kicker">{E(a['contactLabel'])}</p><h2 id="application-contact-title">{E(a['contactTitle'])}</h2><p>{E(a['contactIntro'])}</p></div>
+<div class="app-contact-actions">{buttons}</div></div></section>'''
 
 
 def suite_cta(lang, alternate=True):
@@ -399,7 +409,7 @@ def page_home(lang):
 def page_listing(lang, page):
     t = T[lang]
     if page == 'applications':
-        return f'{crumbs(lang,page)}<div class="power-suite">{suite_applications(lang, True)}{suite_cta(lang)}</div>'
+        return f'{crumbs(lang,page)}<div class="power-suite">{suite_applications(lang, True)}{application_contact(lang)}</div>'
     return f'''{crumbs(lang,page)}<section class="sec wrap listing">{label('NEWS')}<h1>{E(t['news_h'])}</h1><p class="lead">{E(t['news_intro'])}</p>{news(lang,True)}</section>{band(lang)}'''
 
 
@@ -544,7 +554,7 @@ def page_product(lang,page):
     hint=t['export_note'] if page in ('motor','uav-power') else t['h2_note']
     return f"""{crumbs(lang,page)}
 <section class="product-top wrap duo">
-<div>{label(LABEL[page] if lang!='en' else 'CHONEX POWER SYSTEMS')}<h1>{E(d['tagline'] if page=='uav-power' else d['name'])}</h1><p class="promise">{E(d['name'] if page=='uav-power' else d['tagline'])}</p><p class="lead">{E(intro)}</p>{ctas(lang,page)}</div>
+<div>{label(LABEL[page] if lang!='en' else 'CHONEX POWER | 崇瀚動能')}<h1>{E(d['tagline'] if page=='uav-power' else d['name'])}</h1><p class="promise">{E(d['name'] if page=='uav-power' else d['tagline'])}</p><p class="lead">{E(intro)}</p>{ctas(lang,page)}</div>
 <figure>{photo(MEDIA[page],d['alt'],True)}<figcaption>{E(cap)}</figcaption></figure></section>
 <div class="alt"><div class="wrap pbody">{renderers[page](t)}
 <div class="closing">{ctas(lang,page)}<p class="small">{E(hint)}</p><a href="{rel(lang,'home')}#products">← {E(t['back_products'])}</a></div>
@@ -649,8 +659,8 @@ def build():
     write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE)
     # 404 (trilingual)
     write("404.html", f"""<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/assets/site.css?v=25-independent-pages"></head><body><main id="main" class="nf"><div class="wrap">
+<meta name="robots" content="noindex"><title>404｜CHONEX POWER | 崇瀚動能</title><link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css?v=25-applications-b"></head><body><main id="main" class="nf"><div class="wrap">
 <p class="eyebrow">404</p>
 <h1>{E(NOT_FOUND['zh'][0])}</h1><p><a class="btn btn-primary" href="/">{E(NOT_FOUND['zh'][1])}</a></p>
 <h2 lang="en">{E(NOT_FOUND['en'][0])}</h2><p lang="en"><a class="more" href="/en/">{E(NOT_FOUND['en'][1])} →</a></p>
