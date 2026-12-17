@@ -148,7 +148,9 @@ def jsonld(lang, page):
     p = t["pages"][page]
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "崇瀚動能科技股份有限公司", "alternateName": "CHONEX POWER",
            "url": SITE + "/", "email": EMAIL,
-           "address": {"@type": "PostalAddress", "addressLocality": "Tainan", "addressCountry": "TW"}}
+           "address": {"@type": "PostalAddress", "addressLocality": "Tainan", "addressCountry": "TW"},
+           "parentOrganization": {"@type": "Organization", "@id": "https://hipradv.com/#organization",
+                                  "name": "上元先進股份有限公司", "url": HIPRADV_URL}}
     webpage = {"@type": "WebPage", "@id": url(lang, page) + "#webpage", "url": url(lang, page), "name": p["title"],
                "description": p["desc"], "inLanguage": LANGS[lang]["hreflang"], "isPartOf": {"@id": SITE + "/#website"}}
     graph = []
@@ -627,12 +629,12 @@ def page_about_zh():
 <section class="cx-section cx-story" id="story" aria-labelledby="story-title"><div class="cx-wrap">
 <p class="cx-eyebrow">01 / OUR ORIGIN</p><h2 class="cx-section-title" id="story-title">{E(a['story']['title'])}</h2>
 <div class="cx-story-layout"><aside class="cx-craft" aria-label="十六年精密製造底蘊"><p class="cx-craft-number">16<span>年</span></p><p class="cx-craft-caption">從微米級工藝，走向潔淨動力。<small>PRECISION MEETS HYDROGEN.</small></p></aside>
-<div class="cx-body-copy">{paragraphs}</div></div></div></section>
+<div class="cx-body-copy">{paragraphs}<p><a class="cx-inline-link" href="{HIPRADV_URL}" target="_blank" rel="noopener">認識母公司上元先進 <span aria-hidden="true">↗</span></a></p></div></div></div></section>
 <section class="cx-section cx-milestones" id="milestones" aria-labelledby="milestones-title"><div class="cx-wrap">
 <p class="cx-eyebrow">02 / ENGINEERING EVOLUTION</p><h2 class="cx-section-title" id="milestones-title">{E(m['title'])}</h2><p class="cx-section-intro">{E(m['intro'])}</p>
 <article class="cx-milestone" id="generation-1" aria-labelledby="generation-1-title">
 <p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">01</span>GENERATION 01 / 第一代破局</p>
-<div class="cx-milestone-split">{about_photo(0)}<div><h3 class="cx-milestone-title" id="generation-1-title">{E(m['first']['title'])}</h3>{model(m['first'])}{story(m['first'])}</div></div></article>
+<div class="cx-milestone-split">{about_photo(0)}<div><h3 class="cx-milestone-title" id="generation-1-title">{E(m['first']['title'])}</h3>{model(m['first'])}{story(m['first'])}<p><a class="cx-inline-link" href="{E(MEDIA_URL)}" target="_blank" rel="noopener">閱讀工商時報報導 <span aria-hidden="true">↗</span></a></p></div></div></article>
 <article class="cx-milestone" id="generation-2" aria-labelledby="generation-2-title">
 <p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">02</span>GENERATION 02 / 第二代進化</p>
 <div class="cx-generation-intro"><div><h3 class="cx-milestone-title" id="generation-2-title">{E(m['second']['title'])}</h3>{model(m['second'])}</div>{story(m['second'])}</div>
