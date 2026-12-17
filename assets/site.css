@@ -689,3 +689,13 @@ body { background:var(--bg); color:var(--text); line-height:1.7; }
 @media(max-width:1199px) { .scenario-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .suite-cta-grid { grid-template-columns:1fr; gap:28px; } .suite-cta .btn { justify-self:start; } }
 @media(max-width:700px) { .system-grid,.technology-grid,.scenario-grid { grid-template-columns:1fr; gap:24px; } .suite-intro { font-size:16px; } .suite-section { scroll-margin-top:82px; } .suite-grid-title { margin-top:32px; } .system-copy,.technology-card { padding:24px; } .suite-hero h1 { font-size:clamp(32px,8vw,48px); } .suite-cta .btn { width:100%; max-width:none; } }
 @media print { .system-grid,.technology-grid,.scenario-grid { display:block; } .system-card,.technology-card,.scenario-card { margin-bottom:18px; break-inside:avoid; box-shadow:none; } .suite-placeholder { position:relative; min-height:100px; } .suite-media { aspect-ratio:auto; } }
+
+/* The homepage offers entries; full systems and technologies live on separate pages. */
+.suite-entry-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:32px; }
+.suite-entry { display:flex; flex-direction:column; gap:16px; padding:28px; color:var(--text); text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+.suite-entry h3 { margin:0; font-size:24px; line-height:1.5; }
+.suite-entry p { margin:0; color:var(--muted); font-size:16px; line-height:1.7; }
+.suite-entry .more { margin-top:auto; padding-top:8px; color:var(--brand); }
+.suite-entry:hover { color:var(--text); border-color:var(--brand); }
+.power-suite #products-title,.power-suite #technology-title { max-width:1100px; margin:0; font-size:clamp(28px,3.15vw,44px); line-height:1.45; }
+@media(max-width:900px) { .suite-entry-grid { grid-template-columns:1fr; } }

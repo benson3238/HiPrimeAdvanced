@@ -46,7 +46,7 @@ def claim_check_source(path, source):
         for passage in APPROVED_ABOUT_PASSAGES:
             reviewed = passage.replace("首台", "").replace("零碳", "")
             text = text.replace(passage, reviewed, 1)
-    if path in ('index.html', 'applications/index.html'):
+    if path in ('index.html', 'products/index.html', 'technology/index.html', 'applications/index.html'):
         for passage in APPROVED_SUITE_PASSAGES:
             text = text.replace(passage, passage.replace('零碳', ''), 1)
     return text
@@ -64,8 +64,8 @@ ORIGIN = "https://cnxpwr.com"
 PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
-PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "technology", "applications", "company", "contact"]
+PATHS = ("", "products/", "technology/", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
+ANCHORS = ["brand-concept", "solutions", "company", "contact"]
 
 
 COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
@@ -158,25 +158,29 @@ def check_localization(path, source):
             fail(path, "homepage H1 changed")
         if re.findall(r'<section id="([^"]+)"', source) != ANCHORS:
             fail(path, "complete suite anchors or section order changed")
-        if re.findall(r'<article class="system-card" id="system-([^"]+)"', source) != ['fc-6000','h2-5000','mobile-5kw','h2-80k']:
-            fail(path, "expected four ordered core systems")
-        if re.findall(r'<article class="technology-card" id="technology-([^"]+)"', source) != ['pemfc','sofc','hybrid','ammonia']:
-            fail(path, "expected four technology pathways")
-        if 'class="scene ' in source or '<a class="card"' in source:
-            fail(path, "legacy home gallery or six-card catalog remained")
-        if '<a class="btn btn-primary suite-jump" href="#applications">' not in source:
-            fail(path, "technology CTA must scroll to the local applications wall")
-        for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
-            menu = source.partition(start)[2].partition(end)[0]
-            for dest in ('#products', '#technology', 'applications/', 'news/'):
-                if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
-                    fail(path, "missing or duplicated navigation link", dest)
-    if slug in ("", "applications/"):
-        scenarios = re.findall(r'<article class="scenario-card" id="scenario-([^"]+)"', source)
-        if scenarios != ['disaster','data-centers','communications','events','inspection','construction','agriculture','cold-chain','defense','ecotourism','research','roadside']:
-            fail(path, "expected twelve ordered application scenarios")
-        if 'class="app-guide"' in source:
-            fail(path, "retired eight-scenario guide remained")
+        if any(token in source for token in ('class="system-card"','class="technology-card"','class="scenario-card"','id="products"','id="technology"')):
+            fail(path, "full content must not remain on the homepage")
+        if source.count('class="suite-entry"') != 3:
+            fail(path, "homepage must link to the three independent overview pages")
+    for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
+        menu = source.partition(start)[2].partition(end)[0]
+        for dest in ('products/', 'technology/', 'applications/', 'news/'):
+            if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
+                fail(path, "missing or duplicated independent-page navigation", dest)
+        if '#products' in menu or '#technology' in menu:
+            fail(path, "navigation must not use homepage product/technology hashes")
+    systems = re.findall(r'<article class="system-card" id="system-([^"]+)"', source)
+    technologies = re.findall(r'<article class="technology-card" id="technology-([^"]+)"', source)
+    scenarios = re.findall(r'<article class="scenario-card" id="scenario-([^"]+)"', source)
+    if systems != (['fc-6000','h2-5000','mobile-5kw','h2-80k'] if slug == 'products/' else []):
+        fail(path, "four core systems belong only on the Products overview")
+    if technologies != (['pemfc','sofc','hybrid','ammonia'] if slug == 'technology/' else []):
+        fail(path, "four technology pathways belong only on the Technology page")
+    expected_scenarios = ['disaster','data-centers','communications','events','inspection','construction','agriculture','cold-chain','defense','ecotourism','research','roadside'] if slug == 'applications/' else []
+    if scenarios != expected_scenarios:
+        fail(path, "twelve scenarios belong only on Applications")
+    if slug == 'technology/' and f'suite-jump" href="/{PREFIX[lang]}applications/#applications"' not in source:
+        fail(path, "technology CTA must link to the independent Applications page")
     if slug == "news/" and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
         fail(path, "event chronology")
     if slug == "contact/":
@@ -234,8 +238,8 @@ def check_structured_data(path, data, canonical):
 
 def static_checks():
     pages = sorted(Path(p).as_posix() for p in glob.glob("**/index.html", recursive=True) if not p.startswith(("_", ".")))
-    if len(pages) != 36:
-        fail("page count", len(pages), "expected 36")
+    if len(pages) != 42:
+        fail("page count", len(pages), "expected 42")
     titles, descs = {}, {}
     for p in pages:
         s = open(p, encoding="utf-8").read()
@@ -282,8 +286,8 @@ def static_checks():
     locations = sorted(node.firstChild.data for node in sitemap.getElementsByTagName("loc"))
     if locations != sorted(ORIGIN + "/" + prefix + slug for prefix in PREFIX.values() for slug in PATHS):
         fail("sitemap URL set differs from approved pages")
-    if open("sitemap.xml", encoding="utf-8").read().count("<loc>") != 36:
-        fail("sitemap url count != 36")
+    if open("sitemap.xml", encoding="utf-8").read().count("<loc>") != 42:
+        fail("sitemap url count != 42")
     if "Sitemap: https://cnxpwr.com/sitemap.xml" not in open("robots.txt").read():
         fail("robots.txt missing sitemap")
     if not os.path.exists("404.html") or "noindex" not in open("404.html", encoding="utf-8").read():
@@ -420,14 +424,14 @@ def browser_checks(pages):
                     for prefix in PREFIX.values():
                         await pg.goto(base + "/" + prefix)
                         await pg.locator(".mnav summary").click()
-                        await pg.locator('.mnav-panel a[href$="#products"]').click()
+                        await pg.locator('.mnav-panel a[href$="/products/"]').click()
                         if await pg.locator(".mnav[open]").count():
                             fail(prefix, "menu covers anchor target")
                         await pg.set_viewport_size({"width": 361, "height": 900})
                         if await pg.evaluate("document.documentElement.scrollWidth") > 361:
                             fail(prefix, "header overflows at 361px")
                         await pg.set_viewport_size({"width": w, "height": 900})
-                        for fragment, dest in (("#applications", "#applications"), ("#news", "news/"), ("#tests", "news/")):
+                        for fragment, dest in (("#products", "products/"), ("#technology", "technology/"), ("#applications", "applications/"), ("#news", "news/"), ("#tests", "news/")):
                             await pg.goto(base + "/" + prefix + fragment)
                             await pg.wait_for_url(base + "/" + prefix + dest)
                             await pg.goto(base + "/" + prefix)

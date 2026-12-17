@@ -49,6 +49,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/about/"/>
   </url>
   <url>
+    <loc>https://cnxpwr.com/products/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/products/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/en/products/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/products/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/jp/products/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/products/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/technology/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/technology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/technology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/technology/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/en/technology/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/technology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/technology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/technology/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/jp/technology/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/technology/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/technology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/technology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/technology/"/>
+  </url>
+  <url>
     <loc>https://cnxpwr.com/generator/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/generator/"/>

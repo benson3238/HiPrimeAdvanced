@@ -20,7 +20,7 @@ async function test(){
  const b=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',headless:true});
  try{
  const errors=[];
- assert.equal(paths.length,36);
+ assert.equal(paths.length,42);
  const widths=[320,361,375,390,768,1024,1280,1920];
  let count=0;
  async function testWidth(w){
@@ -60,10 +60,10 @@ async function test(){
      }
      if(document.querySelector('.system-grid')){
        if(main.querySelectorAll('.system-card').length!==4)fails.push('four systems');
-       if(main.querySelectorAll('.technology-card').length!==4)fails.push('four technologies');
        const cols=getComputedStyle(document.querySelector('.system-grid')).gridTemplateColumns.split(' ').length;
        if(cols!==(innerWidth<=700?1:2))fails.push('system columns '+cols);
      }
+     if(document.querySelector('.technology-grid')&&main.querySelectorAll('.technology-card').length!==4)fails.push('four technologies');
      if(document.querySelector('.scenario-grid')){
        if(main.querySelectorAll('.scenario-card').length!==12)fails.push('twelve scenarios');
        const cols=getComputedStyle(document.querySelector('.scenario-grid')).gridTemplateColumns.split(' ').length;
@@ -90,9 +90,9 @@ async function test(){
   let home=base+prefix;
   await p.goto(home);
   await p.locator('.mnav summary').click();
-  await p.locator('.mnav-panel a[href$="#products"]').click();
+  await p.locator('.mnav-panel a[href$="/products/"]').click();
   assert.equal(await p.locator('.mnav[open]').count(),0);
-  assert.ok(p.url().endsWith('#products'));
+  assert.equal(p.url(),home+'products/');
   assert.equal(await p.locator('#products .updates, #products #collaboration, #products [id^="event-"]').count(),0);
   const suiteCta=await p.locator('.suite-cta a').getAttribute('href');
   assert.equal(suiteCta,prefix+'contact/?product=other&purpose=evaluation');
@@ -100,7 +100,7 @@ async function test(){
   assert.equal(await p.locator('main .updates').count(),0);
   await p.goto(home+'about/');
   assert.equal(await p.locator('main .updates, main #collaboration, main [id^="event-"]').count(),0);
-  for(let [fragment,dest] of [['#applications','#applications'],['#news','news/'],['#tests','news/']]){
+  for(let [fragment,dest] of [['#products','products/'],['#technology','technology/'],['#applications','applications/'],['#news','news/'],['#tests','news/']]){
    await p.goto(home+fragment);
    await p.waitForURL(home+dest);
    await p.goto(home);

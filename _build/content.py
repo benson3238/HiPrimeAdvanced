@@ -18,7 +18,7 @@ GENERATOR_FREQUENCY = "60 Hz"
 GENERATOR_APPROX_WEIGHT = "40 kg"
 
 PRODUCTS = ["generator","microgrid","rental","charging","motor","uav-power"]
-PAGES = ["home","about",*PRODUCTS,"applications","news","contact","privacy"]
+PAGES = ["home","about","products","technology",*PRODUCTS,"applications","news","contact","privacy"]
 SLUG = {k: k + "/" if k != "home" else "" for k in PAGES}
 
 LANGS = {'zh': {'prefix': '', 'html': 'zh-TW', 'hreflang': 'zh-TW', 'label': '繁中', 'og': 'zh_TW'},
@@ -1053,4 +1053,16 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
         'technologyNav': 'コア技術',
         'imagePending': '画像予定位置'}}
 for language, data in SYNC_CONTENT.items():
-    T[language]['nav'].insert(2, (data['technologyNav'], '#technology'))
+    T[language]['nav'] = [(T[language]['navtext'][0], 'about'), (T[language]['navtext'][1], 'products'),
+                          (data['technologyNav'], 'technology'), (T[language]['navtext'][2], 'applications'),
+                          (T[language]['navtext'][3], 'news')]
+
+# Independent overview routes; detailed catalog and inquiry options keep their six categories.
+OVERVIEW_META = {
+ 'zh': ('產品與解決方案｜崇瀚動能 CHONEX', 'CHONEX FC-6000、H2-5000、移動式氫能充電樁與 H2-80K 四大核心動力系統。', '核心技術與能源轉化路線｜崇瀚動能 CHONEX', 'PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。'),
+ 'en': ('Products & Solutions | CHONEX POWER', 'Four core power systems: CHONEX FC-6000, H2-5000, mobile hydrogen charging and H2-80K.', 'Technology & Energy Pathways | CHONEX POWER', 'PEMFC, SOFC, SOFC + PEMFC hybrid systems and ammonia cracking for hydrogen production.'),
+ 'ja': ('製品・ソリューション｜CHONEX POWER', 'CHONEX FC-6000、H2-5000、移動式水素充電設備、H2-80Kの4つの動力システム。', 'コア技術・エネルギー変換｜CHONEX POWER', 'PEMFC、SOFC、SOFC＋PEMFC複合システム、アンモニア分解による水素製造。')}
+for language, values in OVERVIEW_META.items():
+    T[language]['pages']['products'] = dict(title=values[0], desc=values[1])
+    T[language]['pages']['technology'] = dict(title=values[2], desc=values[3])
+PAGE_UPDATED.update(products='2026-12-17', technology='2026-12-17')

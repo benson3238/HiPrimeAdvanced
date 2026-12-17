@@ -37,9 +37,9 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = '25-precision-suite'
+    css_version = '25-independent-pages'
     theme_color = '#FAFBFD'
-    body_class = f"lang-{lang}" + (" about-page" if page == "about" else "")
+    body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -127,7 +127,7 @@ def crumbs(lang, page):
     t = T[lang]
     items = [(t["home_crumb"], rel(lang, "home"))]
     if page in PRODUCTS:
-        items.append((t["products_crumb"], rel(lang, "home") + "#products"))
+        items.append((t["products_crumb"], rel(lang, "products")))
         items.append((t["products"][page]["name"], None))
     else:
         items.append((T[lang]["pages"][page]["title"].split("｜")[0].split(" | ")[0], None))
@@ -151,7 +151,7 @@ def jsonld(lang, page):
         bc = {"@type": "BreadcrumbList", "itemListElement": []}
         chain = [(t["home_crumb"], url(lang, "home"))]
         if page in PRODUCTS:
-            chain.append((t["products_crumb"], url(lang, "home") + "#products"))
+            chain.append((t["products_crumb"], url(lang, "products")))
             chain.append((t["products"][page]["name"], url(lang, page)))
         else:
             chain.append((p["title"].split("｜")[0].split(" | ")[0], url(lang, page)))
@@ -310,7 +310,7 @@ def mapped_media(filename, title, index, lang, scenario=False):
     return f'<figure class="{frame}" data-image-path="{E(asset)}">{visual}</figure>'
 
 
-def suite_products(lang):
+def suite_products(lang, standalone=False):
     a = SYNC_CONTENT[lang]
     cards = []
     for i, item in enumerate(a['products'], 1):
@@ -321,13 +321,14 @@ def suite_products(lang):
 <p class="system-model"><strong>{E(a['modelLabel'])}</strong>{E(item['model'])}</p>
 <p><strong>{E(a['introLabel'])}</strong>{E(item['intro'])}</p>
 <h5>{E(a['highlightsLabel'])}</h5><ul class="suite-points">{points}</ul></div></article>''')
+    heading = 'h1' if standalone else 'h2'
     return f'''<section id="products" class="suite-section suite-surface" aria-labelledby="products-title"><div class="wrap">
-<p class="suite-kicker">01 / PRODUCTS &amp; SOLUTIONS</p><h2 id="products-title">{E(a['productsTitle'])}</h2>
+<p class="suite-kicker">01 / PRODUCTS &amp; SOLUTIONS</p><{heading} id="products-title">{E(a['productsTitle'])}</{heading}>
 <p class="suite-intro">{E(a['productsIntro'])}</p><h3 class="suite-grid-title">{E(a['systemsTitle'])}</h3>
 <div class="system-grid">{''.join(cards)}</div></div></section>'''
 
 
-def suite_technology(lang):
+def suite_technology(lang, standalone=False):
     a = SYNC_CONTENT[lang]
     cards = []
     for i, item in enumerate(a['technologies'], 1):
@@ -335,10 +336,12 @@ def suite_technology(lang):
 <p class="technology-code">{E(item['code'])}</p><h3 id="technology-{item['id']}-title">{E(item['title'])}</h3>
 <p class="suite-tag">{E(item['tag'])}</p><p><strong>{E(a['featuresLabel'])}</strong>{E(item['features'])}</p>
 <p class="technology-uses"><strong>{E(a['usesLabel'])}</strong>{E(item['uses'])}</p></article>''')
+    heading = 'h1' if standalone else 'h2'
+    target = rel(lang, 'applications') + '#applications'
     return f'''<section id="technology" class="suite-section suite-alternate" aria-labelledby="technology-title"><div class="wrap">
-<p class="suite-kicker">02 / TECHNOLOGY &amp; ENERGY PATHWAYS</p><h2 id="technology-title">{E(a['technologyTitle'])}</h2>
+<p class="suite-kicker">02 / TECHNOLOGY &amp; ENERGY PATHWAYS</p><{heading} id="technology-title">{E(a['technologyTitle'])}</{heading}>
 <p class="suite-intro">{E(a['technologyIntro'])}</p><div class="technology-grid">{''.join(cards)}</div>
-<a class="btn btn-primary suite-jump" href="#applications">{E(a['applicationsButton'])}</a></div></section>'''
+<a class="btn btn-primary suite-jump" href="{target}">{E(a['applicationsButton'])}</a></div></section>'''
 
 
 def suite_applications(lang, standalone=False):
@@ -356,11 +359,27 @@ def suite_applications(lang, standalone=False):
 <div class="scenario-grid">{''.join(cards)}</div></div></section>'''
 
 
-def suite_cta(lang):
+def suite_cta(lang, alternate=True):
     a = SYNC_CONTENT[lang]
-    return f'''<section id="contact" class="suite-section suite-alternate suite-cta" aria-labelledby="suite-cta-title"><div class="wrap suite-cta-grid"><div>
+    surface = 'suite-alternate' if alternate else 'suite-surface'
+    return f'''<section id="contact" class="suite-section {surface} suite-cta" aria-labelledby="suite-cta-title"><div class="wrap suite-cta-grid"><div>
 <p class="suite-kicker">LET’S ENGINEER WHAT’S NEXT.</p><h2 id="suite-cta-title">{E(a['ctaTitle'])}</h2><p>{E(a['ctaBody'])}</p></div>
 <a class="btn btn-primary" href="{inquiry(lang, 'other', 'evaluation')}">{E(a['ctaButton'])}<span aria-hidden="true">↗</span></a></div></section>'''
+
+
+def suite_entries(lang):
+    labels = {'zh': ('探索產品、技術與應用', '查看完整內容'), 'en': ('Explore products, technology and applications', 'Explore'), 'ja': ('製品・技術・用途を見る', '詳しく見る')}[lang]
+    cards = []
+    for i, key in enumerate(('products','technology','applications'), 1):
+        title = T[lang]['pages'][key]['title'].split('｜')[0].split(' | ')[0]
+        description = T[lang]['pages'][key]['desc'] if key != 'applications' else SYNC_CONTENT[lang]['applicationsWallTitle']
+        cards.append(f'<a class="suite-entry" href="{rel(lang,key)}"><span class="suite-kicker">0{i}</span><h3>{E(title)}</h3><p>{E(description)}</p><span class="more">{E(labels[1])} →</span></a>')
+    return f'<section id="solutions" class="suite-section suite-surface"><div class="wrap"><h2>{E(labels[0])}</h2><div class="suite-entry-grid">{"".join(cards)}</div></div></section>'
+
+
+def page_overview(lang, page):
+    body = suite_products(lang, True) if page == 'products' else suite_technology(lang, True)
+    return f'{crumbs(lang,page)}<div class="power-suite">{body}{suite_cta(lang, page != "technology")}</div>'
 
 
 def page_home(lang):
@@ -369,9 +388,9 @@ def page_home(lang):
     return f'''<div class="power-suite">
 <section id="brand-concept" class="suite-hero suite-alternate" aria-labelledby="home-title"><div class="wrap">
 <p class="suite-kicker">CHONEX POWER / PRECISION MEETS HYDROGEN</p><h1 id="home-title">{heading}</h1><p class="suite-intro">{E(t['intro'])}</p>
-<div class="btns"><a class="btn btn-primary" href="#products">{E(t['explore'])}<span aria-hidden="true">↓</span></a>
-<a class="btn btn-ghost" href="#technology">{E(SYNC_CONTENT[lang]['technologyNav'])}<span aria-hidden="true">↓</span></a></div></div></section>
-{suite_products(lang)}{suite_technology(lang)}{suite_applications(lang)}
+<div class="btns"><a class="btn btn-primary" href="{rel(lang, 'products')}">{E(t['explore'])}<span aria-hidden="true">↓</span></a>
+<a class="btn btn-ghost" href="{rel(lang, 'technology')}">{E(SYNC_CONTENT[lang]['technologyNav'])}<span aria-hidden="true">↓</span></a></div></div></section>
+{suite_entries(lang)}
 <section id="company" class="suite-company suite-surface"><div class="wrap"><p class="suite-kicker">MADE IN TAIWAN</p>
 <h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang, 'about')}">{E(t['navtext'][0])} →</a></div></section>
 {suite_cta(lang)}</div>'''
@@ -596,6 +615,7 @@ def render(lang, page):
     kind = PAGE_TYPE[page]
     body = {"home": lambda: page_home(lang), "product": lambda: page_product(lang, page), "about": lambda: page_about(lang),
             "applications": lambda: page_listing(lang, page), "news": lambda: page_listing(lang, page),
+            "products": lambda: page_overview(lang, page), "technology": lambda: page_overview(lang, page),
             "contact": lambda: page_contact(lang), "privacy": lambda: page_privacy(lang)}[kind]()
     if page == "contact":
         body += '<link rel="stylesheet" href="/assets/inquiry-live.css">\n<script type="module" src="/assets/inquiry-live.mjs"></script>\n'
@@ -630,7 +650,7 @@ def build():
     # 404 (trilingual)
     write("404.html", f"""<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/assets/site.css?v=25-precision-suite"></head><body><main id="main" class="nf"><div class="wrap">
+<link rel="stylesheet" href="/assets/site.css?v=25-independent-pages"></head><body><main id="main" class="nf"><div class="wrap">
 <p class="eyebrow">404</p>
 <h1>{E(NOT_FOUND['zh'][0])}</h1><p><a class="btn btn-primary" href="/">{E(NOT_FOUND['zh'][1])}</a></p>
 <h2 lang="en">{E(NOT_FOUND['en'][0])}</h2><p lang="en"><a class="more" href="/en/">{E(NOT_FOUND['en'][1])} →</a></p>
