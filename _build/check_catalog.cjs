@@ -43,19 +43,22 @@ async function test(){
      }
      const locale=document.documentElement.lang;
      const headings={'zh-TW':'國際交流與合作',en:'International collaboration',ja:'国際交流と提携'};
-     if(new URL(location.href).pathname.endsWith('/about/')){
-       if(main.querySelector('.updates, #collaboration, [id^="event-"]'))fails.push('collaboration remained on About');
-       if([...main.querySelectorAll('h2,h3')].some(n=>n.textContent.trim()===headings[locale]))fails.push('collaboration heading remained on About');
+     const newsHeadings={'zh-TW':'最新消息與國際交流',en:'News & international collaboration',ja:'ニュース・国際交流'};
+     const prefix={'zh-TW':'/',en:'/en/',ja:'/jp/'}[locale];
+     const pathname=new URL(location.href).pathname;
+     const application=document.querySelector('.nav a[href="'+prefix+'applications/"]');
+     if(application?.nextElementSibling?.getAttribute('href')!==prefix+'news/')fails.push('News must follow Applications in navigation');
+     if(document.querySelector('.cards')||pathname.endsWith('/about/')){
+       if(main.querySelector('.updates, #collaboration, [id^="event-"]'))fails.push('collaboration must not remain on homepage/products or About');
+       if([...main.querySelectorAll('h1,h2,h3')].some(n=>[headings[locale],newsHeadings[locale]].includes(n.textContent.trim())))fails.push('collaboration heading remained outside News');
+     }
+     if(pathname.endsWith('/news/')){
+       const dates=['2026-10','2026-05-13','2026-03-12','2026-02-18'];
+       if(main.querySelector('h1')?.textContent!==newsHeadings[locale])fails.push('combined News heading');
+       if(main.querySelectorAll('.updates').length!==1||main.querySelectorAll('.updates article').length!==4)fails.push('combined News duplicates or missing events');
+       if(JSON.stringify([...main.querySelectorAll('.updates time')].map(n=>n.dateTime))!==JSON.stringify(dates))fails.push('combined News chronology');
      }
      if(document.querySelector('.cards')){
-       const section=document.getElementById('collaboration');
-       if(main.querySelectorAll('#collaboration').length!==1||main.querySelectorAll('.updates').length!==1)fails.push('homepage collaboration count');
-       if(!section||section.querySelector('h2')?.textContent!==headings[locale])fails.push('localized collaboration heading');
-       if(section?.previousElementSibling.id!=='company'||section?.nextElementSibling.id!=='contact')fails.push('collaboration position');
-       const prefix={'zh-TW':'/',en:'/en/',ja:'/jp/'}[locale];
-       const dates=['2026-10','2026-05-13','2026-03-12','2026-02-18'];
-       if(JSON.stringify([...section?.querySelectorAll('time')||[]].map(n=>n.dateTime))!==JSON.stringify(dates))fails.push('collaboration chronology');
-       if(JSON.stringify([...section?.querySelectorAll('h3 a')||[]].map(n=>n.getAttribute('href')))!==JSON.stringify(dates.map(d=>prefix+'news/#event-'+d)))fails.push('collaboration links');
        const cols=getComputedStyle(document.querySelector('.cards')).gridTemplateColumns.split(' ').length;
        if(cols!==(innerWidth<=620?1:innerWidth<=1000?2:3))fails.push('columns '+cols);
        for(let el of document.querySelectorAll('.thumbs button')){
@@ -84,9 +87,9 @@ async function test(){
   await p.locator('.mnav-panel a[href$="#products"]').click();
   assert.equal(await p.locator('.mnav[open]').count(),0);
   assert.ok(p.url().endsWith('#products'));
+  assert.equal(await p.locator('#products .updates, #products #collaboration, #products [id^="event-"]').count(),0);
   let links=await p.locator('.directions a').evaluateAll(l=>l.map(a=>a.href));
-  assert.equal(await p.locator('main .updates').count(),1);
-  assert.equal(await p.locator('#collaboration .updates article').count(),4);
+  assert.equal(await p.locator('main .updates').count(),0);
   await p.goto(home+'about/');
   assert.equal(await p.locator('main .updates, main #collaboration, main [id^="event-"]').count(),0);
   for(let [fragment,dest] of [['#applications','applications/'],['#news','news/'],['#tests','news/']]){

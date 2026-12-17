@@ -53,40 +53,33 @@ PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "company", "collaboration", "contact"]
+ANCHORS = ["brand-concept", "products", "company", "contact"]
 
 
 COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
 COLLABORATION_DATES = ["2026-10", "2026-05-13", "2026-03-12", "2026-02-18"]
 
 
+NEWS_COLLABORATION_HEADINGS = {"zh-TW": "最新消息與國際交流", "en": "News & international collaboration", "ja": "ニュース・国際交流"}
+
+
 def check_collaboration(path, source, lang, slug):
-    if slug not in ("", "about/"):
+    if slug not in ("", "about/", "news/"):
         return
     body = source.partition('<main id="main">')[2].partition('</main>')[0]
-    if slug == "about/":
-        headings = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
-                    for h in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S)]
-        if (COLLABORATION_HEADINGS[lang] in headings
+    headings = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
+                for h in re.findall(r"<h[123][^>]*>(.*?)</h[123]>", body, re.S)]
+    if slug != "news/":
+        if (COLLABORATION_HEADINGS[lang] in headings or NEWS_COLLABORATION_HEADINGS[lang] in headings
                 or any(token in body for token in ('id="collaboration"', 'class="updates"', 'id="event-'))):
-            fail(path, "international collaboration must not remain on About")
+            fail(path, "international collaboration belongs only on the combined News page")
         return
-    sections = re.findall(r'<section id="collaboration"[^>]*>(.*?)</section>', body, re.S)
-    if len(sections) != 1:
-        fail(path, "expected one international collaboration section on homepage")
-        return
-    section = sections[0]
-    titles = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
-              for h in re.findall(r"<h2[^>]*>(.*?)</h2>", section, re.S)]
-    links = re.findall(r'<h3><a href="([^"]+)"', section)
-    expected_links = ['/' + PREFIX[lang] + 'news/#event-' + date for date in COLLABORATION_DATES]
-    if (titles != [COLLABORATION_HEADINGS[lang]]
-            or re.findall(r'<time datetime="([^"]+)"', section) != COLLABORATION_DATES
-            or links != expected_links or section.count('class="updates"') != 1):
-        fail(path, "incorrect collaboration heading, event order or localized detail links")
-    remaining = re.sub(r'<section id="collaboration"[^>]*>.*?</section>', '', body, flags=re.S)
-    if any(token in remaining for token in ('id="news"', 'id="tests"', 'class="updates"', 'id="event-', '<time datetime=')):
-        fail(path, "event summaries must stay inside the approved collaboration section")
+    h1 = re.findall(r'<h1[^>]*>(.*?)</h1>', body, re.S)
+    h1 = [unescape(re.sub(r"<[^>]+>", "", value)).strip() for value in h1]
+    if (h1 != [NEWS_COLLABORATION_HEADINGS[lang]] or body.count('class="updates"') != 1
+            or re.findall(r'<time datetime="([^"]+)"', body) != COLLABORATION_DATES
+            or re.findall(r'<article id="event-([^"]+)"', body) != COLLABORATION_DATES):
+        fail(path, "combined News page must contain one complete four-event chronology")
 
 
 def check_generator_power(path, source, lang, slug):
@@ -142,6 +135,10 @@ def check_localization(path, source):
         fail(path, "wrong hreflang target")
     check_generator_power(path, source, lang, slug)
     check_collaboration(path, source, lang, slug)
+    nav = source.partition('<nav class="nav"')[2].partition('</nav>')[0]
+    nav_links = re.findall(r'href="([^"]+)"', nav)
+    if nav_links[-2:] != ['/' + PREFIX[lang] + 'applications/', '/' + PREFIX[lang] + 'news/']:
+        fail(path, "combined News entry must sit immediately after Applications")
     if not slug:
         heading = re.search(r"<h1>(.*?)</h1>", source, re.S)
         if not heading or unescape(re.sub(r"<[^>]+>", "", heading[1])) != HOME_H1[lang]:

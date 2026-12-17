@@ -6,7 +6,7 @@ HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
 PAGE_UPDATED = dict.fromkeys(('home', 'applications', 'uav-power'), '2026-12-16')
-PAGE_UPDATED.update(home='2026-12-17', about='2026-12-17')
+PAGE_UPDATED.update(home='2026-12-17', about='2026-12-17', news='2026-12-17')
 
 # B03：Benson 於 2026-12-14 確認。最大輸出持續時間尚待確認。
 GENERATOR_MODEL = "H-3"
@@ -473,7 +473,7 @@ scenario('off-grid', ('microgrid',),
 row('manufacturing','製造與技術實力','Manufacturing & engineering','製造と技術')
 row('experience','上元先進在台南累積十六年 CNC 精密加工、鈑金焊接、真空零組件與設備製造經驗。崇瀚動能以此為基礎，在台灣研發與整合氫燃料電池、電力控制及動力系統。','Our affiliate HiPrime Advanced brings 16 years of CNC machining, sheet metal fabrication, welding, vacuum component and equipment manufacturing experience in Tainan. CHONEX builds on that foundation to develop and integrate fuel cells, power electronics and propulsion systems in Taiwan.','関連会社の上元先進は台南で16年にわたり、CNC精密加工、板金・溶接、真空部品、設備製造に携わってきました。崇瀚動能はこの技術を基盤に、台湾で燃料電池、電力制御、動力システムの開発と統合に取り組んでいます。')
 row('years','年精密製造經驗','years in precision manufacturing','年の精密製造経験')
-row('news_h','最新消息與技術實績','News & field experience','ニュース・技術実績')
+row('news_h','最新消息與國際交流','News & international collaboration','ニュース・国際交流')
 row('news_intro','從展會交流、技術來訪到氫能無人機試飛，回顧崇瀚動能的研發與合作紀錄。','Explore CHONEX flight tests, technical exchanges and trade show highlights.','飛行試験、技術交流、展示会での活動をご紹介します。')
 row('expo',('2026-10','台灣國際智慧能源週回顧','回顧台北展會，了解氫能發電、移動供電及設備租賃在不同場域的應用。',None),('2026-10','Energy Taiwan in review','A look back at hydrogen generation, mobile power and equipment rental applications at the Taipei exhibition.',None),('2026-10','台湾国際スマートエネルギー展を振り返って','台北の展示会を振り返り、水素発電、移動電源、機器レンタルの用途をご紹介します。',None))
 row('expo_alt','展會紀錄｜2026.10｜台北｜台灣國際智慧能源週會場','Event photo · Oct 2026 · Taipei · Energy Taiwan venue','展示会記録｜2026年10月｜台北｜台湾国際スマートエネルギー展会場')

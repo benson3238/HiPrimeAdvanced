@@ -302,7 +302,6 @@ def page_home(lang):
 <section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SOLUTIONS','six')}{cards(lang)}</div></section>
 <section id="company" class="sec alt"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
 <div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
-<section id="collaboration" class="sec"><div class="wrap">{lead(t,'INTERNATIONAL COLLABORATION','cooperation')}{news(lang)}</div></section>
 {band(lang)}"""
 
 
