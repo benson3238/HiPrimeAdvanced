@@ -34,9 +34,9 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = '25-applications-b'
+    css_version = '25-news-six' if page == 'news' else '25-applications-b'
     theme_color = '#FAFBFD'
-    body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else "")
+    body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else " news-page" if page == "news" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -279,18 +279,35 @@ def application_guide(lang):
         f'<a class="more" href="#sectors">{E(t["app_top"])} <span aria-hidden="true">↑</span></a>')
 
 
-def news(lang,full=False):
-    t=T[lang]
-    out=[]
-    for date,title,details,link in t['events']:
-        read=f'<a class="more" href="{link[1]}" target="_blank" rel="noopener">{E(link[0])} ↗</a>' if link else ''
-        ident='event-'+date
-        if full:
-            body=f'<h3>{E(title)}</h3><p>{E(details)}</p>{read}'
-        else:
-            body=f'<h3><a href="{rel(lang,"news")}#{ident}">{E(title)} <span>→</span></a></h3>'
-        out.append(f'<article id="{ident}"><time datetime="{date}">{date.replace("-",".")}</time><div>{body}</div></article>')
-    return f'<div class="updates"><figure>{photo("expo",t["expo_alt"],full,not full)}<figcaption>{E(t["expo_alt"])}</figcaption></figure><div>{"".join(out)}</div></div>'
+def news_media(item, index, lang):
+    asset = '/assets/catalog/' + item['filename']
+    if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
+        visual = f'<img src="{E(asset)}" alt="{E(item["alt"])}" loading="lazy" decoding="async">'
+    else:
+        filename = f'<small>{E(item["filename"])}</small>' if lang == 'zh' else ''
+        visual = (f'<div class="news-placeholder" role="img" aria-label="{E(item["alt"])} · {E(item["placeholder"])}">'
+                  f'<span class="news-image-index" aria-hidden="true">{index:02}</span><span>{E(item["placeholder"])}</span>{filename}</div>')
+    caption = f'<figcaption>{E(item["caption"])}</figcaption>' if item.get('caption') else ''
+    return f'<figure class="news-figure" data-image-path="{E(asset)}"><div class="news-image">{visual}</div>{caption}</figure>'
+
+
+def news(lang, full=False):
+    cards = []
+    for index, item in enumerate(NEWS_CONTENT[lang]['items'], 1):
+        read = f'<a class="btn btn-primary news-read-more" href="{E(MEDIA_URL)}" target="_blank" rel="noopener">{E(item["button"])}</a>' if item.get('button') else ''
+        cards.append(f'''<article class="news-card" id="event-{item['date']}" aria-labelledby="news-title-{item['date']}">
+{news_media(item,index,lang)}<div class="news-card-copy"><div class="news-meta"><time datetime="{item['date']}">{item['date'].replace('-', '.')}</time><span class="news-category">{E(item['category'])}</span></div>
+<h3 id="news-title-{item['date']}">{E(item['title'])}</h3><p class="news-summary">{E(item['body'])}</p>{read}</div></article>''')
+    return '<div class="news-grid">'+''.join(cards)+'</div>'
+
+
+def news_contact(lang):
+    a = NEWS_CONTENT[lang]
+    presets = [('', 'quote'), ('rental','rental'), ('microgrid','evaluation'), ('other','oem'), ('other','partner')]
+    buttons = ''.join(f'<a class="btn app-contact-link" href="{inquiry(lang, product, purpose)}">{E(label)}</a>' for label,(product,purpose) in zip(a['actions'],presets))
+    return f'''<section id="contact" class="suite-section suite-alternate suite-cta news-contact" aria-labelledby="news-contact-title"><div class="wrap app-contact-grid"><div>
+<p class="suite-kicker">{E(a['contactLabel'])}</p><h2 id="news-contact-title">{E(a['contactTitle'])}</h2><p>{E(a['contactIntro'])}</p></div>
+<div class="app-contact-actions news-contact-actions">{buttons}</div></div></section>'''
 
 
 def mapped_media(filename, title, index, lang, scenario=False, caption=''):
@@ -407,10 +424,11 @@ def page_home(lang):
 
 
 def page_listing(lang, page):
-    t = T[lang]
     if page == 'applications':
         return f'{crumbs(lang,page)}<div class="power-suite">{suite_applications(lang, True)}{application_contact(lang)}</div>'
-    return f'''{crumbs(lang,page)}<section class="sec wrap listing">{label('NEWS')}<h1>{E(t['news_h'])}</h1><p class="lead">{E(t['news_intro'])}</p>{news(lang,True)}</section>{band(lang)}'''
+    a = NEWS_CONTENT[lang]
+    return f'''{crumbs(lang,page)}<div class="news-page-content"><section class="suite-section suite-surface news-section" aria-labelledby="news-page-title"><div class="wrap">
+<p class="suite-kicker">{E(a['label'])}</p><h1 id="news-page-title">{E(a['title'])}</h1><p class="suite-intro">{E(a['intro'])}</p>{news(lang,True)}</div></section>{news_contact(lang)}</div>'''
 
 
 def about_photo(index, frame=''):

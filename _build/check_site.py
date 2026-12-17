@@ -54,6 +54,9 @@ def claim_check_source(path, source):
             text = text.replace(passage, passage.replace('零碳', ''), 1)
     if path == 'applications/index.html':
         text = text.replace(APPROVED_APPLICATION_B_CONTACT, APPROVED_APPLICATION_B_CONTACT.replace('零碳', ''), 1)
+    if path == 'news/index.html':
+        title = '首台 5kW 移動式氫能充電樁正式發表'
+        text = text.replace(title, title.replace('首台', ''), 1)
     return text
 
 
@@ -74,29 +77,26 @@ ANCHORS = ["brand-concept", "solutions", "company", "contact"]
 
 
 COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
-COLLABORATION_DATES = ["2026-10", "2026-05-13", "2026-03-12", "2026-02-18"]
+COLLABORATION_DATES = ["2026-12", "2026-11", "2026-10", "2026-05-13", "2026-03-12", "2026-02-18"]
 
 
-NEWS_COLLABORATION_HEADINGS = {"zh-TW": "最新消息與國際交流", "en": "News & international collaboration", "ja": "ニュース・国際交流"}
+NEWS_COLLABORATION_HEADINGS = {"zh-TW": "最新消息與技術實績", "en": "News & technical achievements", "ja": "ニュース・技術実績"}
 
 
 def check_collaboration(path, source, lang, slug):
-    if slug not in ("", "about/", "news/"):
-        return
     body = source.partition('<main id="main">')[2].partition('</main>')[0]
-    headings = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
-                for h in re.findall(r"<h[123][^>]*>(.*?)</h[123]>", body, re.S)]
-    if slug != "news/":
-        if (COLLABORATION_HEADINGS[lang] in headings or NEWS_COLLABORATION_HEADINGS[lang] in headings
-                or any(token in body for token in ('id="collaboration"', 'class="updates"', 'id="event-'))):
-            fail(path, "international collaboration belongs only on the combined News page")
+    if slug != 'news/':
+        if any(token in body for token in ('class="updates"','class="news-grid"','class="news-card"','id="event-')):
+            fail(path, 'news chronology belongs only on the independent News page')
         return
-    h1 = re.findall(r'<h1[^>]*>(.*?)</h1>', body, re.S)
-    h1 = [unescape(re.sub(r"<[^>]+>", "", value)).strip() for value in h1]
-    if (h1 != [NEWS_COLLABORATION_HEADINGS[lang]] or body.count('class="updates"') != 1
+    headings = [unescape(re.sub(r'<[^>]+>', '', value)).strip() for value in re.findall(r'<h1[^>]*>(.*?)</h1>',body,re.S)]
+    if (headings != [NEWS_COLLABORATION_HEADINGS[lang]] or body.count('class="news-grid"') != 1
             or re.findall(r'<time datetime="([^"]+)"', body) != COLLABORATION_DATES
-            or re.findall(r'<article id="event-([^"]+)"', body) != COLLABORATION_DATES):
-        fail(path, "combined News page must contain one complete four-event chronology")
+            or re.findall(r'<article class="news-card" id="event-([^"]+)"',body) != COLLABORATION_DATES):
+        fail(path, 'News must contain all six complete articles, newest first, exactly once')
+    captions = {'zh-TW':'展會紀錄｜2026.10｜台北｜台灣國際智慧能源週會場', 'en':'Exhibition record | 2026.10 | Taipei | Energy Taiwan exhibition venue', 'ja':'展示会記録｜2026.10｜台北｜台湾国際スマートエネルギー展会場'}
+    if unescape(body).count(captions[lang]) != 1 or re.findall(r'<figcaption>(.*?)</figcaption>',body,re.S) != [captions[lang]]:
+        fail(path, 'exhibition caption must appear exactly once, in one figcaption')
 
 
 def check_generator_power(path, source, lang, slug):
@@ -186,7 +186,7 @@ def check_localization(path, source):
         fail(path, "twelve scenarios belong only on Applications")
     if slug == 'technology/' and f'suite-jump" href="/{PREFIX[lang]}applications/#applications"' not in source:
         fail(path, "technology CTA must link to the independent Applications page")
-    if slug == "news/" and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
+    if slug == "news/" and re.findall(r'<time datetime="(.*?)"',source) != ["2026-12","2026-11","2026-10","2026-05-13","2026-03-12","2026-02-18"]:
         fail(path, "event chronology")
     if slug == "contact/":
         if re.findall(r'<option value="([^"]+)">',source)!=[p[:-1] for p in PRODUCT_PATHS]+["other"]:

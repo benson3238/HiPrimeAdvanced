@@ -43,20 +43,25 @@ async function test(){
      }
      const locale=document.documentElement.lang;
      const headings={'zh-TW':'國際交流與合作',en:'International collaboration',ja:'国際交流と提携'};
-     const newsHeadings={'zh-TW':'最新消息與國際交流',en:'News & international collaboration',ja:'ニュース・国際交流'};
+     const newsHeadings={'zh-TW':'最新消息與技術實績',en:'News & technical achievements',ja:'ニュース・技術実績'};
      const prefix={'zh-TW':'/',en:'/en/',ja:'/jp/'}[locale];
      const pathname=new URL(location.href).pathname;
      const application=document.querySelector('.nav a[href="'+prefix+'applications/"]');
      if(application?.nextElementSibling?.getAttribute('href')!==prefix+'news/')fails.push('News must follow Applications in navigation');
-     if(document.querySelector('.power-suite')||pathname.endsWith('/about/')){
-       if(main.querySelector('.updates, #collaboration, [id^="event-"]'))fails.push('collaboration must not remain on homepage/products or About');
+     if(!pathname.endsWith('/news/')){
+       if(main.querySelector('.updates, .news-grid, #collaboration, [id^="event-"]'))fails.push('collaboration must not remain on homepage/products or About');
        if([...main.querySelectorAll('h1,h2,h3')].some(n=>[headings[locale],newsHeadings[locale]].includes(n.textContent.trim())))fails.push('collaboration heading remained outside News');
      }
      if(pathname.endsWith('/news/')){
-       const dates=['2026-10','2026-05-13','2026-03-12','2026-02-18'];
+       const dates=['2026-12','2026-11','2026-10','2026-05-13','2026-03-12','2026-02-18'];
        if(main.querySelector('h1')?.textContent!==newsHeadings[locale])fails.push('combined News heading');
-       if(main.querySelectorAll('.updates').length!==1||main.querySelectorAll('.updates article').length!==4)fails.push('combined News duplicates or missing events');
-       if(JSON.stringify([...main.querySelectorAll('.updates time')].map(n=>n.dateTime))!==JSON.stringify(dates))fails.push('combined News chronology');
+       if(main.querySelectorAll('.news-grid').length!==1||main.querySelectorAll('.news-card').length!==6)fails.push('combined News duplicates or missing events');
+       if(JSON.stringify([...main.querySelectorAll('.news-grid time')].map(n=>n.dateTime))!==JSON.stringify(dates))fails.push('combined News chronology');
+     }
+     if(document.querySelector('.news-grid')){
+       const columns=getComputedStyle(document.querySelector('.news-grid')).gridTemplateColumns.split(' ').length;
+       if(columns!==(innerWidth<=760?1:2))fails.push('news responsive columns '+columns);
+       if(main.querySelectorAll('.news-figure figcaption').length!==1)fails.push('one exhibition caption only');
      }
      if(document.querySelector('.system-grid')){
        if(main.querySelectorAll('.system-card').length!==4)fails.push('four systems');
@@ -117,7 +122,7 @@ async function test(){
   await p.locator('.mnav summary').click();
   await p.locator('.mnav-panel a[href$="/news/"]').click();
   await p.waitForURL(home+'news/');
-  assert.equal(await p.locator('main .updates article').count(),4);
+  assert.equal(await p.locator('main .news-card').count(),6);
   for(let key of productKeys){
    await p.goto(home+key+'/');
    const set=[...new Set(await p.locator('main .btns a').evaluateAll(l=>l.map(a=>a.href)))];
