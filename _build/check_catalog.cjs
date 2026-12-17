@@ -46,6 +46,16 @@ async function test(){
      const newsHeadings={'zh-TW':'最新消息與技術實績',en:'News & technical achievements',ja:'ニュース・技術実績'};
      const prefix={'zh-TW':'/',en:'/en/',ja:'/jp/'}[locale];
      const pathname=new URL(location.href).pathname;
+     if(pathname===prefix){
+       for(const [selector,count] of [['.home-picker button',4],['.home-service',2],['.system-card',4],['.technology-card',4],['.system-copy li',12],['#contact .app-contact-link',5],['#service-rental figcaption',1],['figcaption',1]]){
+         if(main.querySelectorAll(selector).length!==count)fails.push('home content '+selector);
+       }
+       for(const selector of ['.technology-grid','.home-services','.home-picker']){
+         const expected=selector==='.home-picker'?(innerWidth<=700?2:4):(innerWidth<=700?1:2);
+         const cols=getComputedStyle(main.querySelector(selector)).gridTemplateColumns.split(' ').length;
+         if(cols!==expected)fails.push('home grid '+selector+' '+cols);
+       }
+     }
      const application=document.querySelector('.nav a[href="'+prefix+'applications/"]');
      if(application?.nextElementSibling?.getAttribute('href')!==prefix+'news/')fails.push('News must follow Applications in navigation');
      if(!pathname.endsWith('/news/')){
@@ -101,8 +111,12 @@ async function test(){
   let home=base+prefix;
   await p.goto(home);
   await p.locator('.mnav summary').click();
-  await p.locator('.mnav-panel a[href$="/products/"]').click();
+  await p.locator('.mnav-panel a[href="#products"]').click();
   assert.equal(await p.locator('.mnav[open]').count(),0);
+  assert.equal(p.url(),home+'#products');
+  await p.locator('#system-fc-6000 .more').click();
+  await p.waitForURL(home+'products/#system-fc-6000');
+  await p.goto(home+'products/');
   assert.equal(p.url(),home+'products/');
   assert.equal(await p.locator('#products .updates, #products #collaboration, #products [id^="event-"]').count(),0);
   const suiteCta=await p.locator('.suite-cta a').getAttribute('href');
@@ -111,7 +125,7 @@ async function test(){
   assert.equal(await p.locator('main .updates').count(),0);
   await p.goto(home+'about/');
   assert.equal(await p.locator('main .updates, main #collaboration, main [id^="event-"]').count(),0);
-  for(let [fragment,dest] of [['#products','products/'],['#technology','technology/'],['#applications','applications/'],['#news','news/'],['#tests','news/']]){
+  for(let [fragment,dest] of [['#products','#products'],['#technology','#technology'],['#applications','applications/'],['#news','news/'],['#tests','news/']]){
    await p.goto(home+fragment);
    await p.waitForURL(home+dest);
    await p.goto(home);

@@ -3,7 +3,8 @@
   // Resolve legacy homepage bookmarks to their independent, same-language pages.
   if (document.body.classList.contains('home-page')) {
     var openLegacy = function () {
-      var route = {'#products':'products', '#technology':'technology', '#applications':'applications', '#news':'news', '#tests':'news'}[location.hash];
+      if (document.getElementById(location.hash.slice(1))) return;
+      var route = {'#applications':'applications', '#news':'news', '#tests':'news'}[location.hash];
       var target = route && document.querySelector('.nav a[href$="/' + route + '/"]');
       if (target) location.replace(target.href);
     };
@@ -27,7 +28,7 @@
     });
   }
 
-  var chooser = document.querySelector('.thumbs');
+  var chooser = document.querySelector('.home-picker, .thumbs');
   if (chooser) {
     var buttons = Array.from(chooser.querySelectorAll('button'));
     function select(button) {

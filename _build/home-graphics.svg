@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="drawing-library">
+<defs>
+  <linearGradient id="shell" x1="0" y1="0" x2=".16" y2="1">
+    <stop stop-color="var(--card)"/><stop offset=".62" stop-color="var(--plate)"/><stop offset="1" stop-color="var(--edge)"/>
+  </linearGradient>
+  <linearGradient id="tank" x2="0" y2="1">
+    <stop stop-color="var(--edge)"/><stop offset=".24" stop-color="var(--card)"/><stop offset=".55" stop-color="var(--plate)"/><stop offset="1" stop-color="var(--steel)"/>
+  </linearGradient>
+  <linearGradient id="rail" x2="0" y2="1">
+    <stop stop-color="var(--pen)"/><stop offset=".27" stop-color="var(--steel)"/><stop offset=".72" stop-color="var(--pen)"/>
+  </linearGradient>
+  <radialGradient id="ground"><stop stop-color="var(--pen)" stop-opacity=".19"/><stop offset="1" stop-color="var(--pen)" stop-opacity="0"/></radialGradient>
+  <g id="blade">
+    <path fill="var(--pen)" d="M2 -2Q44 -9 111 -4L127 0 124 4Q55 8 8 3Z"/>
+    <path d="M9 -1Q59 -6 118 0" stroke="var(--edge)" fill="none"/>
+    <path d="M111 -4L127 0 124 4 111 5Z" fill="var(--brand)" stroke="none"/>
+  </g>
+  <g id="prop">
+    <use href="#blade"/><use href="#blade" transform="rotate(180)"/>
+    <ellipse rx="12" ry="5" fill="var(--plate)"/><ellipse rx="5" ry="3" fill="var(--pen)"/>
+  </g>
+  <g id="engine">
+    <path d="M-21 -18V15Q-17 26 21 16V-18Z" fill="url(#rail)"/>
+    <ellipse cy="-18" rx="21" ry="7" fill="url(#shell)"/>
+    <path d="M-21 -12Q2 -2 21 -12M-21 10Q1 19 21 10" fill="none" stroke="var(--edge)" stroke-width="2"/>
+    <path d="M-7 -27V-19Q0 -14 7 -19V-27M-7 18V27H7V18" fill="var(--edge)"/>
+    <path d="M-18 -8V7M-13 -6V9M-8 -5V10M-3 -5V10M2 -5V10M7 -5V10M12 -6V9M17 -8V7" stroke="var(--steel)" fill="none"/>
+    <g transform="translate(0 -27) rotate(-8)"><use href="#prop"/></g>
+    <g transform="translate(0 27) rotate(12) scale(.83 1)"><use href="#prop"/></g>
+  </g>
+  <g id="boom">
+    <rect x="0" y="-9" width="185" height="18" rx="6" fill="url(#rail)"/>
+    <path d="M18 -9H27V9H18ZM36 -9H43V9H36ZM151 -9H161V9H151Z" fill="var(--edge)"/>
+    <path d="M2 0H177" stroke="var(--plate)" stroke-width="1.1"/>
+    <path d="M119 11H158Q163 11 163 2" fill="none"/>
+  </g>
+  <g id="runner">
+    <path d="M-57 -118L-97 -6Q-100 2 -93 3L83 30Q94 32 103 27L114 22M62 -85L86 30" fill="none" stroke-width="10"/>
+    <path d="M-58 -118L-98 -7Q-100 1 -93 2L83 29Q94 31 103 26L114 21M61 -85L85 29" fill="none" stroke="var(--steel)" stroke-width="3"/>
+    <path d="M-105 -1L-66 6M55 24L94 29" stroke-width="11"/>
+  </g>
+  <g id="tank-group">
+    <rect x="-100" y="-22" width="200" height="44" rx="22" fill="url(#tank)"/>
+    <path d="M-66 -22Q-80 -5 -66 22H-57Q-68 0 -57 -22ZM54 -22Q43 -2 54 22H64Q52 0 64 -22Z" fill="var(--pen)"/>
+    <path d="M-88 -17Q-100 1 -85 19M78 -21Q63 1 78 21M83 -18Q71 0 83 19" fill="none" stroke="var(--steel)"/>
+    <rect x="98" y="-6" width="10" height="12" rx="2" fill="var(--pen)"/>
+    <path d="M104 -7V-15H122V-4H107" fill="var(--plate)"/>
+    <path d="M-38 -14H37" stroke="var(--card)" stroke-width="4"/>
+  </g>
+  <g id="drawing-fc-6000" stroke="var(--pen)" fill="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="395" cy="394" rx="240" ry="34" fill="url(#ground)" stroke="none"/>
+    <g transform="translate(405 212) rotate(-4)">
+      <use href="#runner" transform="translate(38 88) scale(.92)"/>
+      <g transform="translate(-42 -29) rotate(-141) scale(.86 1)"><use href="#boom"/></g>
+      <g transform="translate(55 -33) rotate(-26) scale(.8 1)"><use href="#boom"/></g>
+      <use href="#engine" transform="translate(-163 -128) scale(.82)"/>
+      <use href="#engine" transform="translate(189 -100) scale(-.82 .82)"/>
+      <path d="M-102 -11L5 -58 114 -24V44L38 82 -98 52Z" fill="var(--steel)"/>
+      <path d="M-87 5L72 27V70L39 87 -85 66Z" fill="url(#rail)"/>
+      <path d="M-73 50L46 68M-76 42L46 60M-76 35L46 53M-76 27L46 45" fill="none" stroke="var(--edge)" stroke-width="3"/>
+      <use href="#runner" transform="translate(-46 130) scale(1.02)"/>
+      <path d="M-48 67L-51 85 2 93 16 75Z" fill="var(--pen)"/>
+      <rect x="-37" y="77" width="40" height="32" rx="9" fill="url(#shell)"/>
+      <circle cx="-22" cy="94" r="13" fill="var(--pen)"/><circle cx="-23" cy="94" r="7" fill="var(--steel)"/><circle cx="-25" cy="91" r="3" fill="var(--card)"/>
+      <use href="#tank-group" transform="translate(29 -42) rotate(12) scale(.97)"/>
+      <path d="M-104 -35L-7 -63 117 -31 110 -8 16 32 -104 5Z" fill="url(#shell)"/>
+      <path d="M-104 -35L21 -8 117 -31 119 -12 23 26 -104 1Z" fill="var(--edge)"/>
+      <path d="M-66 -59V-90M60 -34V-69" stroke-width="4"/>
+      <ellipse cx="-66" cy="-92" rx="15" ry="5" fill="url(#shell)"/>
+      <path d="M-114 -18L-1 -53 105 -27 95 9 18 33 -112 12Z" fill="url(#rail)"/>
+      <use href="#tank-group" transform="translate(-22 -28) rotate(12)"/>
+      <g transform="translate(-76 1) rotate(164) scale(.94 1)"><use href="#boom"/></g>
+      <g transform="translate(78 10) rotate(25) scale(.92 1)"><use href="#boom"/></g>
+      <path d="M-120 -13L18 14 104 -10 90 23 24 48 -89 29 -118 11Z" fill="url(#shell)"/>
+      <path d="M-120 -13L18 14 104 -10 75 9 16 26 -95 7Z" fill="var(--card)"/>
+      <path d="M18 14L14 38 24 48 90 23 104 -10 75 9Z" fill="var(--steel)"/>
+      <path d="M-116 -4L14 21 12 30 -111 8Z" fill="var(--brand)" stroke="none"/>
+      <path d="M32 26L76 11M36 32L74 19M39 37L70 26" stroke-width="3"/>
+      <path d="M-61 20L-9 30 -12 37 -61 27Z" fill="var(--pen)"/>
+      <circle cx="-88" cy="14" r="4" fill="var(--accent)"/>
+      <use href="#engine" transform="translate(-243 50) scale(1.03)"/>
+      <use href="#engine" transform="translate(232 82) scale(-1.04 1.04)"/>
+    </g>
+  </g>
+  <pattern id="vents" patternUnits="userSpaceOnUse" width="12" height="11">
+    <path d="M0 3H12" stroke="var(--pen)" stroke-width="4"/>
+    <path d="M0 7H12" stroke="var(--steel)" stroke-width="2"/>
+  </pattern>
+  <g id="wheel">
+    <rect x="-11" y="-23" width="22" height="24" fill="var(--steel)"/><circle r="17" fill="var(--pen)"/>
+    <circle r="11" fill="var(--plate)"/><circle r="4" fill="var(--steel)"/>
+  </g>
+  <g id="console">
+    <rect width="80" height="54" rx="4" fill="var(--pen)"/>
+    <rect x="5" y="6" width="50" height="40" rx="1" fill="var(--info-bg)"/>
+    <path d="M10 29H21L24 18 28 32 34 15 39 29H51" fill="none" stroke="var(--brand)"/>
+    <circle cx="67" cy="17" r="5" fill="var(--accent)"/><circle cx="67" cy="35" r="5" fill="var(--plate)"/>
+  </g>
+  <g id="drawing-h2-5000" fill="var(--card)" stroke="var(--pen)" stroke-width="2.4" stroke-linejoin="round">
+    <ellipse cx="394" cy="385" rx="245" ry="35" fill="url(#ground)" stroke="none"/>
+    <use href="#wheel" x="231" y="352"/><use href="#wheel" x="474" y="391"/><use href="#wheel" x="583" y="334"/>
+    <path d="M189 113L324 66 613 108 496 165Z" fill="url(#shell)"/>
+    <path d="M496 165L613 108V313L496 371Z" fill="var(--steel)"/>
+    <g transform="matrix(1 .16 0 1 189 113)">
+      <rect width="310" height="211" rx="4" fill="url(#shell)"/>
+      <path d="M0 8H309V26H0Z" fill="var(--brand)" stroke="none"/>
+      <rect x="16" y="40" width="165" height="142" rx="5"/>
+      <rect x="28" y="53" width="140" height="116" fill="url(#vents)"/>
+      <use href="#console" x="204" y="43"/>
+      <rect x="202" y="110" width="85" height="72" rx="4" fill="var(--plate)"/>
+      <circle cx="228" cy="146" r="16" fill="var(--steel)"/><circle cx="265" cy="146" r="10"/>
+      <path d="M0 196H310V212H0Z" fill="var(--pen)"/>
+    </g>
+    <g transform="matrix(1 -.48 0 1 499 163)">
+      <rect x="12" y="20" width="90" height="168" fill="var(--edge)"/>
+      <rect x="23" y="56" width="68" height="113" fill="url(#vents)"/>
+      <rect x="37" y="34" width="40" height="10" rx="3" fill="var(--pen)"/>
+    </g>
+    <path d="M222 115V88Q222 80 231 77L307 51Q315 50 315 60V69M510 145V118Q510 110 521 104L580 78Q587 76 587 84V105" fill="none" stroke-width="9"/>
+  </g>
+  <g id="drawing-mobile-5kw" fill="var(--card)" stroke="var(--pen)" stroke-width="2.6" stroke-linejoin="round">
+    <ellipse cx="402" cy="405" rx="218" ry="30" fill="url(#ground)" stroke="none"/>
+    <use href="#wheel" x="276" y="376"/><use href="#wheel" x="444" y="403"/><use href="#wheel" x="534" y="354"/>
+    <path d="M251 70L358 31 550 56 464 102Z" fill="url(#shell)"/>
+    <path d="M464 102L550 56V332L464 378Z" fill="var(--steel)"/>
+    <g transform="matrix(1 .14 0 1 251 70)">
+      <rect width="214" height="279" rx="6" fill="url(#shell)"/>
+      <path d="M0 0H214V14H0Z" fill="var(--brand)" stroke="none"/>
+      <use href="#console" transform="translate(52 27) scale(1.33)"/>
+      <rect x="18" y="112" width="178" height="134" rx="5" fill="var(--pen)"/>
+      <use href="#tank-group" transform="translate(68 181) rotate(-90) scale(.55 1.36)"/>
+      <use href="#tank-group" transform="translate(145 181) rotate(-90) scale(.55 1.36)"/>
+      <path d="M0 262H214V281H0Z" fill="var(--pen)"/>
+    </g>
+    <path d="M501 135C538 83 588 285 553 324Q497 371 488 265V177" stroke-width="11" fill="none"/>
+    <path d="M476 165L505 144 524 158 510 181 506 207 486 217 488 184 476 180Z" fill="url(#shell)"/>
+    <path d="M488 177L503 169" stroke-width="6" stroke="var(--brand)"/>
+    <path d="M256 126L229 121V188L251 195" fill="none" stroke-width="9"/>
+  </g>
+  <g id="drawing-h2-80k" fill="var(--card)" stroke="var(--pen)" stroke-width="2.4" stroke-linejoin="round">
+    <ellipse cx="404" cy="374" rx="341" ry="46" fill="url(#ground)" stroke="none"/>
+    <path d="M68 114L247 62 727 109 570 181Z" fill="url(#shell)"/>
+    <g transform="matrix(1 .13 0 1 68 114)">
+      <rect width="505" height="216" fill="url(#shell)"/>
+      <path d="M0 4H506V20H0Z" fill="var(--brand)" stroke="none"/>
+      <path d="M0 194H506V216H0Z" fill="var(--pen)"/>
+      <rect x="17" y="35" width="117" height="145" rx="3" fill="url(#vents)"/>
+      <rect x="153" y="33" width="110" height="147" rx="2"/>
+      <rect x="270" y="33" width="110" height="147" rx="2"/>
+      <use href="#console" transform="translate(167 49) scale(.76)"/>
+      <rect x="399" y="35" width="89" height="145" rx="3" fill="url(#vents)"/>
+      <path d="M250 92V120M284 92V120" stroke-width="7"/>
+      <path d="M117 204H161M337 204H381" stroke="var(--plate)" stroke-width="6"/>
+    </g>
+    <g transform="matrix(1 -.46 0 1 572 179)">
+      <rect width="155" height="216" fill="var(--steel)"/>
+      <rect x="14" y="22" width="126" height="161" rx="4" fill="url(#vents)"/>
+      <path d="M0 194H155V216H0Z" fill="var(--pen)"/>
+    </g>
+    <path d="M257 85L595 122M217 96L552 135M295 75L628 109" stroke="var(--steel)" fill="none" stroke-width="4"/>
+  </g>
+  <g id="drawing-motor" fill="var(--card)" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round">
+    <ellipse cx="398" cy="389" rx="233" ry="35" fill="url(#ground)" stroke="none"/>
+    <g transform="translate(400 224) rotate(12)">
+      <path d="M-114 79C-194 116 -245 82 -320 173M-114 90C-194 127 -245 93 -320 184M-114 101C-194 138 -245 104 -320 195" fill="none" stroke-width="7"/>
+      <ellipse cy="76" rx="167" ry="79" fill="var(--steel)"/>
+      <path d="M-165 -43V63A165 75 0 0 0 165 63V-43Z" fill="url(#rail)"/>
+      <path d="M-165 23A165 75 0 0 0 165 23" fill="none" stroke="var(--brand)" stroke-width="10"/>
+      <ellipse cy="-43" rx="165" ry="79" fill="url(#shell)"/>
+      <g transform="translate(0 -43) scale(1 .48)">
+        <circle r="140" fill="var(--pen)"/>
+        <path d="M-146 0H146M0 146V-146M103 103L-103 -103M-103 103L103 -103" stroke-width="35" stroke="var(--edge)"/>
+        <circle r="67" fill="var(--card)"/><circle r="52" fill="var(--steel)"/>
+        <circle r="145" fill="none" stroke-width="9" stroke="var(--card)"/>
+      </g>
+      <path d="M-27 -43V-146H27V-43Q2 -15 -27 -43Z" fill="url(#shell)"/>
+      <ellipse cy="-146" rx="27" ry="12"/><ellipse cy="-146" rx="15" ry="6" fill="var(--pen)"/>
+    </g>
+  </g>
+  <g id="drawing-flange" transform="translate(394 220) rotate(-17)" stroke="var(--pen)" stroke-width="2.5" fill="none">
+    <g transform="skewY(7)">
+      <g transform="translate(90 0) scale(.69 1)">
+        <circle r="175" fill="url(#shell)"/><circle r="160"/><circle r="148" stroke-dasharray="1 7"/>
+        <circle r="116" fill="var(--edge)"/><circle r="98" fill="var(--bg)"/>
+        <circle cx="138" cy="0" r="9" transform="rotate(0)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(30)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(60)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(90)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(120)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(150)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(180)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(210)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(240)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(270)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(300)" fill="var(--steel)"/><circle cx="138" cy="0" r="9" transform="rotate(330)" fill="var(--steel)"/>
+      </g>
+      <g transform="translate(-53 0) scale(.69 1)">
+        <path d="M0 -120H91A120 120 0 0 1 91 120H0" fill="url(#tank)"/>
+        <circle r="120" fill="url(#shell)"/><circle r="104"/><circle r="89" fill="var(--edge)"/>
+      </g>
+      <g transform="translate(-174 0) scale(.69 1)">
+        <path d="M0 -78H100A78 78 0 0 1 100 78H0" fill="url(#tank)"/>
+        <circle r="78" fill="url(#shell)"/><circle r="63" fill="var(--steel)"/><circle r="52" fill="var(--bg2)"/>
+      </g>
+      <path d="M-325 0H310M-174 -154V154M90 -208V208" stroke-dasharray="14 5 3 5" stroke="var(--brand)" opacity=".55"/>
+      <path d="M-241 116H -318M-241 -116H -318M-303 -116V116M-309 -110L-297 -122M-309 122L-297 110" stroke="var(--steel)"/>
+    </g>
+  </g>
+</defs>
+</svg>

@@ -34,7 +34,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = '25-news-six' if page == 'news' else '25-applications-b'
+    css_version = {'home': '26-home', 'news': '25-news-six'}.get(page, '25-applications-b')
     theme_color = '#FAFBFD'
     body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else " news-page" if page == "news" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
@@ -76,11 +76,13 @@ def header(lang, page):
     t = T[lang]
     home = rel(lang, "home")
     def navhref(h):
+        if page == 'home' and h in ('products', 'technology'):
+            return '#' + h
         return home + h if h.startswith("#") else rel(lang, h)
     nav = "".join('<a href="%s">%s</a>' % (navhref(h), E(n)) for n, h in t["nav"])
     langs = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
         rel(l, page), LANGS[l]["hreflang"], LANGS[l]["html"], ' aria-current="true"' if l == lang else "", E(LANGS[l]["label"])) for l in LANGS)
-    cta = rel(lang, "contact")
+    cta = '#contact' if page == 'home' else rel(lang, "contact")
     return f"""<header class="site-header">
 <div class="wrap hdr">
 {logo(lang)}
@@ -99,22 +101,31 @@ def header(lang, page):
 
 def footer(lang, page):
     t = T[lang]
-    prods = "".join('<li><a href="%s">%s</a></li>' % (rel(lang, p), E(t["products"][p]["name"])) for p in PRODUCTS)
+    if page == 'home':
+        links = [rel(lang,'products') + '#system-' + p['id'] for p in SYNC_CONTENT[lang]['products']]
+        links.extend((rel(lang,'rental'), rel(lang,'motor')))
+        prods = ''.join(f'<li><a href="{target}">{E(name)}</a></li>' for target, name in zip(links, HOME[lang]['footer']))
+        company = ''.join(f'<li><a href="{rel(lang,key)}">{E(name)}</a></li>' for name,key in t['nav'] if key in ('about','applications','news'))
+        address = f"崇瀚動能科技股份有限公司｜{E(t['location'])}<br>Email："
+    else:
+        company = f"""<li><a href="{rel(lang,'about')}">{E(T[lang]['pages']['about']['title'].split('｜')[0].split(' | ')[0])}</a></li>"""
+        address = f"崇瀚動能科技股份有限公司｜{E(t['location'])}｜"
+        prods = "".join('<li><a href="%s">%s</a></li>' % (rel(lang, p), E(t["products"][p]["name"])) for p in PRODUCTS)
     return f"""</main>
 <footer class="site-footer">
 <div class="wrap foot">
 <div class="foot-brand">{logo(lang)}
-<p class="company-info">崇瀚動能科技股份有限公司｜{E(t['location'])}｜<a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<p class="company-info">{address}<a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h2>{E(t['foot_products'])}</h2><ul>{prods}</ul></div>
 <div><h2>{E(t['foot_company'])}</h2><ul>
-<li><a href="{rel(lang,'about')}">{E(T[lang]['pages']['about']['title'].split('｜')[0].split(' | ')[0])}</a></li>
+{company}
 <li><a href="{rel(lang,'contact')}">{E(t['cta'])}</a></li>
 <li><a href="{rel(lang,'privacy')}">{E(t['privacy'])}</a></li>
 <li><a href="{LINE_URL}" rel="noopener" target="_blank">{E(t['line'])}</a></li></ul></div>
 </div>
 <div class="wrap foot-base"><span>© 2026 崇瀚動能科技股份有限公司 {E(t['rights'])}</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
 </footer>
-<script src="/assets/site.js?v=25-applications-b" defer></script>
+<script src="/assets/site.js?v={'26-home' if page == 'home' else '25-applications-b'}" defer></script>
 </body>
 </html>
 """
@@ -409,18 +420,158 @@ def page_overview(lang, page):
     return f'{crumbs(lang,page)}<div class="power-suite">{body}{suite_cta(lang, page != "technology")}</div>'
 
 
+def home_graphic(key):
+    return (f'<svg class="home-drawing" viewBox="0 0 800 440" aria-hidden="true" focusable="false">'
+            f'<use href="#drawing-{key}"/></svg>')
+
+
+def home_media(key, filename, alt, preview=False, caption=''):
+    path = '/assets/catalog/' + filename
+    available = os.path.isfile(os.path.join(ROOT, path.lstrip('/')))
+    # The current rental photograph is the site's original Energy Taiwan venue photo.
+    src = path if available else '/assets/catalog/expo.webp' if key == 'rental' else None
+    if src:
+        loading = 'eager' if preview and key == 'fc-6000' else 'lazy'
+        visual = f'<img src="{E(src)}" alt="{E(alt)}" loading="{loading}" decoding="async">'
+    else:
+        visual = home_graphic(key) + f'<small class="home-filename">{E(filename)}</small>'
+    attrs = f' id="preview-{key}"' if preview else ''
+    if preview and key != 'fc-6000':
+        attrs += ' hidden'
+    note = f'<figcaption>{E(caption)}</figcaption>' if caption else ''
+    return f'''<figure class="home-figure" data-image-path="{E(path)}"{attrs}>
+<div class="home-visual">{visual}</div>{note}</figure>'''
+
+
+def home_hero(lang):
+    data = HOME[lang]
+    photos, choices = [], []
+    for i, product in enumerate(SYNC_CONTENT[lang]['products']):
+        key = product['id']
+        photos.append(home_media(key, product['filename'], product['model'], preview=True))
+        name, detail = data['preview'][i]
+        choices.append(f'''<button type="button" aria-controls="preview-{key}" aria-pressed="{str(i == 0).lower()}">
+{home_graphic(key)}<span><strong>{E(name)}</strong><span>{E(detail)}</span></span></button>''')
+    heading = ''.join(f'<span>{E(s)}</span>' for s in data['heading'])
+    return f'''<section id="brand-concept" class="home-hero" aria-labelledby="home-title">
+<div class="wrap">
+<div class="home-stage">
+<div class="home-message">
+<p class="home-label" lang="en">{BRAND}</p>
+<h1 id="home-title">{heading}</h1>
+<p class="home-lead">{E(data['intro'])}</p>
+<div class="btns">
+<a class="btn btn-primary" href="#products">{E(data['buttons'][0])}</a>
+<a class="btn btn-ghost" href="#contact">{E(data['buttons'][1])}</a>
+</div>
+</div>
+<div class="home-showcase" aria-live="polite">{''.join(photos)}</div>
+</div>
+<div class="home-picker" role="group" aria-label="{E(data['select'])}">{''.join(choices)}</div>
+</div></section>'''
+
+
+def home_services(lang):
+    data = HOME[lang]
+    event = NEWS_CONTENT[lang]['items'][2]
+    services = []
+    for key, label, filename in [('rental', 'Hydrogen Power Rental', event['filename']),
+                                 ('motor', 'UAV Brushless Motors', '無刷馬達組裝情境.jpg')]:
+        title, intro, *links = data[key]
+        tags = links[0] if key == 'rental' else ' · '.join(MOTORS)
+        caption = event['caption'] if key == 'rental' else ''
+        services.append(f'''<article class="home-service" id="service-{key}">
+{home_media(key, filename, event['alt'] if key == 'rental' else title, caption=caption)}
+<div class="home-service-body">
+<p class="home-label" lang="en">{label}</p><h4>{E(title)}</h4>
+<p>{E(intro)}</p><p class="home-tags">{E(tags)}</p>
+<a class="more" href="{rel(lang,key)}">{E(links[-1])}</a>
+</div></article>''')
+    return f'''<h3 class="home-subtitle">{E(data['servicesTitle'])}</h3>
+<div class="home-services">{''.join(services)}</div>'''
+
+
+def home_products(lang):
+    data, suite = HOME[lang], SYNC_CONTENT[lang]
+    cards = []
+    for i, item in enumerate(suite['products']):
+        key, model = item['id'], item['model']
+        large = key == 'h2-80k'
+        intro = data['largeIntro'] if large else item['intro']
+        points = ''.join(f'<li>{E(point)}</li>' for point in item['highlights'])
+        cards.append(f'''<article class="system-card" id="system-{key}" aria-labelledby="system-{key}-title">
+{home_media(key, item['filename'], model)}
+<div class="system-copy">
+<h3 id="system-{key}-title">{E(item['title'])}</h3>
+<p class="system-model">{E(model)}</p>
+<p>{E(intro)}</p>
+<h4>{E(suite['highlightsLabel'])}</h4><ul class="suite-points">{points}</ul>
+<a class="more" href="{rel(lang,'products')}#system-{key}" aria-label="{E(model)} · {E(data['details'][int(large)])}">{E(data['details'][int(large)])}</a>
+</div></article>''')
+    return f'''<section id="products" class="home-section suite-alternate" aria-labelledby="products-title">
+<div class="wrap">
+<p class="home-label" lang="en">PRODUCTS &amp; SOLUTIONS</p>
+<h2 id="products-title">{E(suite['systemsTitle'])}</h2>
+<p class="home-lead">{E(data['productsIntro'])}</p>
+<div class="system-grid">{''.join(cards)}</div>
+{home_services(lang)}
+</div></section>'''
+
+
+def home_technology(lang):
+    data, suite = HOME[lang], SYNC_CONTENT[lang]
+    icons = (
+        'M13 4 4 24h13l-3 13 20-23H21l5-10Z',
+        'M3 11 20 3l17 8-17 8ZM3 20l17 8 17-8M3 29l17 8 17-8',
+        'M4 11h6q4 0 7 5l6 9q2 4 7 4h6m-6-6 6 6-6 6M4 29h6q4 0 7-5l6-9q2-4 7-4h6m-6-6 6 6-6 6',
+        'M20 13v7m-5 3-6 4m16-4 6 4M20 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10ZM7 36a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm26 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10ZM20 29a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z',
+    )
+    cards = []
+    for i, item in enumerate(suite['technologies']):
+        features, uses = data['technology'][i] if 'technology' in data else (item['features'], item['uses'])
+        key = item['id']
+        cards.append(f'''<article class="technology-card" id="technology-{key}">
+<svg class="home-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="{icons[i]}"/></svg>
+<h3><a href="{rel(lang,'technology')}#technology-{key}">{E(item['title'])}</a></h3>
+<p class="suite-tag">{E(item['tag'])}</p>
+<p>{E(features)}</p>
+<p class="technology-uses"><strong>{E(suite['usesLabel'])}</strong>{E(uses)}</p>
+</article>''')
+    return f'''<section id="technology" class="home-section suite-surface" aria-labelledby="technology-title">
+<div class="wrap">
+<p class="home-label" lang="en">CORE TECHNOLOGIES</p>
+<h2 id="technology-title">{E(suite['technologyTitle'])}</h2>
+<p class="home-lead">{E(data['technologyIntro'])}</p>
+<div class="technology-grid">{''.join(cards)}</div>
+<a class="btn btn-primary suite-jump" href="{rel(lang,'applications')}">{E(data['applications'])}</a>
+</div></section>'''
+
+
 def page_home(lang):
-    t = T[lang]
-    heading = ''.join('<span>' + E(text) + '</span>' for text in t['headline'].split('|'))
-    return f'''<div class="power-suite">
-<section id="brand-concept" class="suite-hero suite-alternate" aria-labelledby="home-title"><div class="wrap">
-<p class="suite-kicker">CHONEX POWER / PRECISION MEETS HYDROGEN</p><h1 id="home-title">{heading}</h1><p class="suite-intro">{E(t['intro'])}</p>
-<div class="btns"><a class="btn btn-primary" href="{rel(lang, 'products')}">{E(t['explore'])}<span aria-hidden="true">↓</span></a>
-<a class="btn btn-ghost" href="{rel(lang, 'technology')}">{E(SYNC_CONTENT[lang]['technologyNav'])}<span aria-hidden="true">↓</span></a></div></div></section>
-{suite_entries(lang)}
-<section id="company" class="suite-company suite-surface"><div class="wrap"><p class="suite-kicker">MADE IN TAIWAN</p>
-<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang, 'about')}">{E(t['navtext'][0])} →</a></div></section>
-{suite_cta(lang)}</div>'''
+    data = HOME[lang]
+    with open(os.path.join(ROOT, '_build', 'home-graphics.svg'), encoding='utf-8') as src:
+        graphics = src.read()
+    presets = [('', 'quote'), ('rental','rental'), ('microgrid','evaluation'), ('other','oem'), ('other','partner')]
+    buttons = ''.join(f'<a class="btn app-contact-link" href="{inquiry(lang, product, purpose)}">{E(label)}</a>'
+                      for label,(product,purpose) in zip(NEWS_CONTENT[lang]['actions'], presets))
+    return f'''{graphics}
+{home_hero(lang)}
+{home_products(lang)}
+{home_technology(lang)}
+<section id="manufacturing" class="home-section suite-alternate" aria-labelledby="manufacturing-title">
+<div class="wrap home-made">
+<div><p class="home-label">{E(data['made'])}</p>
+<h2 id="manufacturing-title">{E(data['manufacturing'])}</h2>
+<p class="home-lead">{E(data['experience'])}</p>
+<div class="btns"><a class="btn btn-primary" href="{rel(lang,'about')}">{E(data['about'])}</a>
+<a class="btn btn-ghost" href="{HIPRADV_URL}" target="_blank" rel="noopener">{E(data['parent'])}</a></div></div>
+{home_graphic('flange')}
+</div></section>
+<section id="contact" class="home-section suite-surface" aria-labelledby="home-contact-title">
+<div class="wrap"><p class="home-label" lang="en">CONTACT</p>
+<h2 id="home-contact-title">{E(data['contact'])}</h2>
+<p class="home-lead">{E(data['consult'])}</p>
+<div class="home-actions">{buttons}</div></div></section>'''
 
 
 def page_listing(lang, page):

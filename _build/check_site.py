@@ -43,13 +43,29 @@ APPROVED_SUITE_PASSAGES = ('崇瀚動能不拘泥於單一發電硬體，而是�
 APPROVED_APPLICATION_B_CONTACT = '請提供使用地點、負載需求與使用期間，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式零碳動力配置。'
 
 
+# Only the exact lines supplied in the homepage brief, once per line.
+HOME_PASSAGES = (
+    '我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」。崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC 雙燃料電池技術、電力控制與儲供氫架構，提供從 5kW 可攜式發電、6kW 重載無人機，到 80kW～MW 級工業備援的完整零碳動力系統。',
+    '極致靜音運轉、零碳排無油煙異味，合規進駐室內與人群場域',
+    '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的高效零碳電力。',
+    '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與移動充電樁租賃服務，讓企業與展演主辦方零門檻導入零碳靜音電力。',
+    '崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解產氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的零碳動力配置。',
+    '快速啟停・高機動零碳',
+    '低溫快速啟動、體積緊湊、零碳排（僅排出水），對負載劇烈變化反應靈敏。',
+    '請提供使用地點、負載需求、使用期間或感興趣的機型，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式零碳動力配置。',
+)
+
+
 def claim_check_source(path, source):
     text = unescape(source)
     if path == "about/index.html":
         for passage in APPROVED_ABOUT_PASSAGES:
             reviewed = passage.replace("首台", "").replace("零碳", "")
             text = text.replace(passage, reviewed, 1)
-    if path in ('index.html', 'products/index.html', 'technology/index.html', 'applications/index.html'):
+    if path == 'index.html':
+        for passage in HOME_PASSAGES:
+            text = text.replace(passage, passage.replace('零碳', ''), 1)
+    if path in ('products/index.html', 'technology/index.html', 'applications/index.html'):
         for passage in APPROVED_SUITE_PASSAGES:
             text = text.replace(passage, passage.replace('零碳', ''), 1)
     if path == 'applications/index.html':
@@ -70,10 +86,10 @@ def fail(*a):
 
 ORIGIN = "https://cnxpwr.com"
 PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
-HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
+HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen power for the ground and the sky.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", "products/", "technology/", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "solutions", "company", "contact"]
+ANCHORS = ["brand-concept", "products", "technology", "manufacturing", "contact"]
 
 
 COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
@@ -163,24 +179,36 @@ def check_localization(path, source):
             fail(path, "homepage H1 changed")
         if re.findall(r'<section id="([^"]+)"', source) != ANCHORS:
             fail(path, "complete suite anchors or section order changed")
-        if any(token in source for token in ('class="system-card"','class="technology-card"','class="scenario-card"','id="products"','id="technology"')):
-            fail(path, "full content must not remain on the homepage")
-        if source.count('class="suite-entry"') != 3:
-            fail(path, "homepage must link to the three independent overview pages")
+        if re.search(r'H-(?:3|20|80)\b|(?:2\.6|3\.0|500)\s*kW|40\s*kg|CHNX|示意圖', source, re.I):
+            fail(path, "retired homepage copy")
+        if source.count('class="home-service"') != 2 or source.count('class="btn app-contact-link"') != 5:
+            fail(path, "homepage services and inquiry presets")
+        if source.count('<figcaption>') != 1 or '<figcaption>' not in source.partition('id="service-rental"')[2].partition('</article>')[0]:
+            fail(path, 'only the rental event photo has a caption')
+        if source.count('aria-controls="preview-') != 4 or source.count('class="system-model"') != 4:
+            fail(path, 'four selectable products and four model descriptions')
+        if lang == 'zh-TW' and any(unescape(source).count(s) != 1 for s in HOME_PASSAGES):
+            fail(path, 'missing or duplicated homepage passages')
+        if 'href="#products"' not in source.partition('class="home-message"')[2] or 'href="#contact"' not in source.partition('class="home-message"')[2]:
+            fail(path, 'missing hero destinations')
+        if f'href="/{PREFIX[lang]}applications/"' not in source.partition('id="technology"')[2].partition('</section>')[0]:
+            fail(path, 'homepage technology CTA must lead to applications')
     for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
         menu = source.partition(start)[2].partition(end)[0]
-        for dest in ('products/', 'technology/', 'applications/', 'news/'):
-            if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
-                fail(path, "missing or duplicated independent-page navigation", dest)
-        if '#products' in menu or '#technology' in menu:
-            fail(path, "navigation must not use homepage product/technology hashes")
+        base = '/' + PREFIX[lang]
+        destinations = [base+'about/', base+'products/' if slug else '#products',
+                        base+'technology/' if slug else '#technology', base+'applications/', base+'news/']
+        if 'mnav-panel' in start:
+            destinations.append(base+'contact/' if slug else '#contact')
+        if re.findall(r'href="([^"]+)"', menu) != destinations:
+            fail(path, 'unexpected desktop or mobile navigation', destinations)
     systems = re.findall(r'<article class="system-card" id="system-([^"]+)"', source)
     technologies = re.findall(r'<article class="technology-card" id="technology-([^"]+)"', source)
     scenarios = re.findall(r'<article class="scenario-card" id="scenario-([^"]+)"', source)
-    if systems != (['fc-6000','h2-5000','mobile-5kw','h2-80k'] if slug == 'products/' else []):
-        fail(path, "four core systems belong only on the Products overview")
-    if technologies != (['pemfc','sofc','hybrid','ammonia'] if slug == 'technology/' else []):
-        fail(path, "four technology pathways belong only on the Technology page")
+    if systems != (['fc-6000','h2-5000','mobile-5kw','h2-80k'] if slug in ('', 'products/') else []):
+        fail(path, "four systems required on Home and Products only")
+    if technologies != (['pemfc','sofc','hybrid','ammonia'] if slug in ('', 'technology/') else []):
+        fail(path, "four pathways required on Home and Technology only")
     expected_scenarios = ['disaster','data-centers','communications','events','inspection','construction','agriculture','cold-chain','defense','ecotourism','research','roadside'] if slug == 'applications/' else []
     if scenarios != expected_scenarios:
         fail(path, "twelve scenarios belong only on Applications")
@@ -214,7 +242,9 @@ def check_localization(path, source):
         notice = T[lang.split("-")[0]][key]
         if not notice or notice not in unescape(source):
             fail(path, "missing supply notice")
-    if lang == "ja" and "無人機" in re.sub(r'<[^>]+>', '', source):
+    # Chinese filenames are literal asset references, even in Japanese previews.
+    prose = source.replace('<small class="home-filename">CHONEX_FC-6000_八軸無人機正面.jpeg</small>', '') if not slug else source
+    if lang == "ja" and "無人機" in re.sub(r'<[^>]+>', '', prose):
         fail(path, "use ドローン in Japanese")
     if lang == "en" and re.search(r"\bhydrogen\s+generators?\b", source, re.I):
         fail(path, "ambiguous English generator name")
@@ -262,7 +292,7 @@ def static_checks():
         # Guard the brand in the rendered page, social tags and structured data.
         if "崇瀚動力" in re.sub(r"\s+", "", unescape(s)) or "CHONEX" not in t:
             fail(p, "wrong company name or missing CHONEX title")
-        if p == "index.html" and ("崇瀚動能 CHONEX" not in t or "崇瀚動能" not in d):
+        if p == "index.html" and ("CHONEX POWER | 崇瀚動能" not in t or "崇瀚動能" not in d):
             fail(p, "homepage title or description is missing the approved Chinese brand")
         titles.setdefault(t, []).append(p); descs.setdefault(d, []).append(p)
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
@@ -429,14 +459,15 @@ def browser_checks(pages):
                     for prefix in PREFIX.values():
                         await pg.goto(base + "/" + prefix)
                         await pg.locator(".mnav summary").click()
-                        await pg.locator('.mnav-panel a[href$="/products/"]').click()
+                        await pg.locator('.mnav-panel a[href="#products"]').click()
+                        await pg.wait_for_url(base + "/" + prefix + "#products")
                         if await pg.locator(".mnav[open]").count():
                             fail(prefix, "menu covers anchor target")
                         await pg.set_viewport_size({"width": 361, "height": 900})
                         if await pg.evaluate("document.documentElement.scrollWidth") > 361:
                             fail(prefix, "header overflows at 361px")
                         await pg.set_viewport_size({"width": w, "height": 900})
-                        for fragment, dest in (("#products", "products/"), ("#technology", "technology/"), ("#applications", "applications/"), ("#news", "news/"), ("#tests", "news/")):
+                        for fragment, dest in (("#products", "#products"), ("#technology", "#technology"), ("#applications", "applications/"), ("#news", "news/"), ("#tests", "news/")):
                             await pg.goto(base + "/" + prefix + fragment)
                             await pg.wait_for_url(base + "/" + prefix + dest)
                             await pg.goto(base + "/" + prefix)
