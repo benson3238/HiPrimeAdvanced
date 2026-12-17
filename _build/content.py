@@ -471,7 +471,7 @@ scenario('off-grid', ('microgrid',),
      '時間別の電力使用量、既設の発電・蓄電容量、自立運転の希望時間、補給条件。'))
 
 row('manufacturing','製造與技術實力','Manufacturing & engineering','製造と技術')
-row('experience','上元先進在台南累積十六年 CNC 精密加工、鈑金焊接、真空零組件與設備製造經驗。崇瀚動能以此為基礎，在台灣研發與整合氫燃料電池、電力控制及動力系統。','Our affiliate HiPrime Advanced brings 16 years of CNC machining, sheet metal fabrication, welding, vacuum component and equipment manufacturing experience in Tainan. CHONEX builds on that foundation to develop and integrate fuel cells, power electronics and propulsion systems in Taiwan.','関連会社の上元先進は台南で16年にわたり、CNC精密加工、板金・溶接、真空部品、設備製造に携わってきました。崇瀚動能はこの技術を基盤に、台湾で燃料電池、電力制御、動力システムの開発と統合に取り組んでいます。')
+row('experience','母公司上元先進在台南累積十六年 CNC 精密加工、鈑金焊接、真空零組件與設備製造經驗。崇瀚動能以此為基礎，在台灣研發與整合氫燃料電池、電力控制及動力系統。','Our parent company, HiPrime Advanced, brings 16 years of CNC machining, sheet metal fabrication, welding, vacuum component and equipment manufacturing experience in Tainan. CHONEX builds on that foundation to develop and integrate fuel cells, power electronics and propulsion systems in Taiwan.','親会社の上元先進は台南で16年にわたり、CNC精密加工、板金・溶接、真空部品、設備製造に携わってきました。崇瀚動能はこの技術を基盤に、台湾で燃料電池、電力制御、動力システムの開発と統合に取り組んでいます。')
 row('years','年精密製造經驗','years in precision manufacturing','年の精密製造経験')
 row('news_h','最新消息與國際交流','News & international collaboration','ニュース・国際交流')
 row('news_intro','從展會交流、技術來訪到氫能無人機試飛，回顧崇瀚動能的研發與合作紀錄。','Explore CHONEX flight tests, technical exchanges and trade show highlights.','飛行試験、技術交流、展示会での活動をご紹介します。')
@@ -486,21 +486,21 @@ row('story_h','從精密製造的鋼鐵底蘊，燃起氫能未來的第一道�
 row('story',[
 '崇瀚動能的故事，並非始於一個能源口號，而是源自台灣台南的工業製造現場。',
 '在精密加工產業中，一個零件的尺寸、一處焊接接合、一個密封面的品質，都可能決定整套設備能否正常運轉。',
-'關係企業上元先進十六年來持續累積 CNC 精密加工、鈑金焊接、真空零組件及設備製造經驗，也讓我們更加理解工程設計與實際製造之間的距離。',
+'母公司上元先進十六年來持續累積 CNC 精密加工、鈑金焊接、真空零組件及設備製造經驗，也讓我們更加理解工程設計與實際製造之間的距離。',
 '當新能源技術逐漸走向工業應用，我們開始思考，是否能透過多年累積的製造能力，讓氫燃料電池不再只是單一能源技術，而是成為服務工業設備、移動載具及高空飛行平台的動力來源。',
 '崇瀚動能因此展開能源與動力系統的發展。',
 '從氫能發電機、微電網、移動式充電設備，到無人機馬達與氫燃料電池動力模組，我們持續探索精密製造與能源技術整合的可能性。',
 '上元先進，專注精密製造。','崇瀚動能，專注能源與動力系統。'],[
 'Our story began on a factory floor in Tainan, Taiwan.',
 'A single dimension, weld or sealing surface can determine whether a whole machine works.',
-'Over 16 years of CNC machining, sheet metal fabrication, welding, vacuum components and equipment manufacturing, our affiliate HiPrime Advanced has learned what it takes to turn a drawing into working equipment.',
+'Over 16 years of CNC machining, sheet metal fabrication, welding, vacuum components and equipment manufacturing, our parent company, HiPrime Advanced, has learned what it takes to turn a drawing into working equipment.',
 'As hydrogen technology moved into industrial use, we asked how that manufacturing experience could help bring fuel cell power to machinery, mobile equipment and aircraft.',
 'That question led CHONEX into energy and propulsion systems.',
 'Today we work on fuel cell generators, microgrids, mobile charging, UAV motors and hydrogen power units.',
 'HiPrime Advanced focuses on precision manufacturing.','CHONEX focuses on energy and propulsion systems.'],[
 '崇瀚動能の歩みは、台湾・台南の製造現場から始まりました。',
 '一つの部品の寸法、溶接部の仕上げ、シール面の精度が、装置全体の動作を左右します。',
-'関連会社の上元先進は、16年にわたるCNC精密加工、板金・溶接、真空部品、設備製造を通じて、設計を実機に落とし込む経験を重ねてきました。',
+'親会社の上元先進は、16年にわたるCNC精密加工、板金・溶接、真空部品、設備製造を通じて、設計を実機に落とし込む経験を重ねてきました。',
 '新しいエネルギー技術が産業に広がる中、その製造技術を生かし、燃料電池を産業設備、移動体、飛行体の動力にできないかと考えました。',
 'ここから、崇瀚動能のエネルギー・動力システム開発が始まりました。',
 '発電機、マイクログリッド、移動式充電設備からドローン用モーターや水素燃料電池モジュールまで、精密製造とエネルギー技術の融合に取り組んでいます。',

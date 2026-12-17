@@ -464,6 +464,8 @@ body.about-page.lang-ja { font-family:"Noto Sans JP","Noto Sans TC",sans-serif; 
 .cx-about .cx-hero-intro { max-width:650px; margin-top:28px; color:var(--muted); font-size:17px; line-height:1.7; }
 .cx-about .cx-hero-link { display:inline-flex; align-items:center; gap:22px; min-height:48px; margin-top:28px; padding-bottom:4px; border-bottom:1px solid var(--line-strong); color:var(--blue); font-size:14px; font-weight:500; }
 .cx-about .cx-hero-link:hover { color:var(--blue-hover); border-color:var(--blue); }
+.cx-inline-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--blue); font-size:15px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.cx-inline-link:hover { color:var(--blue-hover); }
 .cx-about .cx-hydrogen { position:relative; display:grid; place-items:center; width:240px; aspect-ratio:1; border:1px solid var(--line); border-radius:50%; background:var(--paper); }
 .cx-about .cx-hydrogen::before { content:""; position:absolute; inset:18px; border:1px solid var(--line-strong); border-radius:50%; }
 .cx-about .cx-hydrogen::after { content:""; position:absolute; top:28px; width:24px; height:3px; border-radius:2px; background:var(--green); }
