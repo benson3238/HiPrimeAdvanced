@@ -363,3 +363,166 @@ ol.lines li:before{content:"→";font-size:22px;line-height:1;width:auto;backgro
  .scene.charging img,.scene.generator img{height:calc(100% - 67px);object-fit:contain}
  .scene.generator,.scene.charging{background:#0B0D10}
 }
+
+
+/* CHONEX About / 2026-12-17 */
+/* 繁中關於我們：所有新選擇器限定在 .cx-about，不影響其他頁面。 */
+    .cx-about {
+      --ink: #18221d; --muted: #526158; --paper: #f7f8f4; --white: #fff;
+      --dark: #111714; --dark-soft: #1b2520; --green: #c0ef82; --green-ink: #3d6628;
+      --line: #d9dfd7; --dark-line: #354139; --radius: 4px; --width: 1200px;
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased;
+    }
+    .cx-about *, .cx-about *::before, .cx-about *::after { box-sizing: border-box; }
+    .cx-about :where(h1,h2,h3,h4,p,figure,ol,ul) { margin: 0; }
+    .cx-about :where(a) { color: inherit; text-decoration: none; }
+    .cx-about :where(a,button) { -webkit-tap-highlight-color: transparent; }
+    .cx-about a:focus-visible { outline: 3px solid #3175b8; outline-offset: 6px; }
+    .cx-about ::selection { color: var(--dark); background: var(--green); }
+    .cx-about [id] { scroll-margin-top: 120px; }
+    .cx-about .cx-wrap { width: min(var(--width), calc(100% - 96px)); margin-inline: auto; }
+    .cx-about .cx-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: .15em; line-height: 1.5; }
+    .cx-about .cx-eyebrow::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; background: currentColor; }
+    .cx-about .cx-section { padding-block: 112px; }
+    .cx-about .cx-section-title { font-size: clamp(27px, 3.2vw, 40px); font-weight: 700; line-height: 1.55; letter-spacing: -.035em; text-wrap: balance; }
+    .cx-about .cx-body-copy > * + * { margin-top: 24px; }
+    .cx-about .cx-body-copy { color: var(--muted); }
+    .cx-about .cx-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 54px; padding: 14px 24px; border: 1px solid var(--green); border-radius: var(--radius); color: var(--dark); background: var(--green); font-size: 15px; font-weight: 700; line-height: 1.6; transition: background .2s, border-color .2s; }
+    .cx-about .cx-button:hover { background: #d1f6a3; border-color: #d1f6a3; }
+    .cx-about .cx-arrow { font-family: Arial, sans-serif; font-size: 23px; line-height: 1; }
+    /* 首屏：文字主導，右側為純 CSS 氫能示意，非產品照片。 */
+    .cx-about .cx-hero { position: relative; overflow: hidden; color: #f3f6ef; background: var(--dark); }
+    .cx-about .cx-hero-grid { position: relative; display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 54px; padding-top: 84px; padding-bottom: 74px; }
+    .cx-about .cx-page-title { margin-top: 20px; color: #c5cec7; font-size: 15px; font-weight: 500; line-height: 1.8; }
+    .cx-about .cx-hero .cx-eyebrow { color: var(--green); }
+    .cx-about .cx-hero-heading { margin-top: 30px; font-size: clamp(34px, 4.2vw, 58px); font-weight: 700; line-height: 1.4; letter-spacing: -.045em; text-wrap: balance; }
+    .cx-about .cx-hero-heading span { color: var(--green); }
+    .cx-about .cx-hero-intro { max-width: 650px; margin-top: 28px; color: #b7c3ba; font-size: 17px; line-height: 2; }
+    .cx-about .cx-hero-link { display: inline-flex; align-items: center; gap: 22px; min-height: 48px; margin-top: 30px; padding-bottom: 4px; border-bottom: 1px solid #6f826c; color: var(--green); font-size: 14px; }
+    .cx-about .cx-hydrogen { position: relative; display: grid; place-items: center; width: 240px; aspect-ratio: 1; border: 1px solid #43553c; border-radius: 50%; background: radial-gradient(circle, #263b23 0%, transparent 70%); }
+    .cx-about .cx-hydrogen::before { content: ""; position: absolute; inset: 18px; border: 1px dashed #465440; border-radius: 50%; }
+    .cx-about .cx-hydrogen::after { content: ""; position: absolute; inset: -30px; background: linear-gradient(#36472f,#36472f) center/1px 100% no-repeat, linear-gradient(#36472f,#36472f) center/100% 1px no-repeat; }
+    .cx-about .cx-hydrogen-symbol { position: relative; z-index: 1; color: var(--green); font-family: Arial, sans-serif; font-size: 86px; font-weight: 400; letter-spacing: -.07em; line-height: 1; }
+    .cx-about .cx-hydrogen sub { font-size: .45em; }
+    .cx-about .cx-hydrogen-label { position: absolute; bottom: 40px; font-family: Arial, sans-serif; font-size: 9px; letter-spacing: .2em; color: #b8c7b3; }
+    .cx-about .cx-hero-index { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--dark-line); }
+    .cx-about .cx-hero-index div { display: flex; align-items: center; gap: 16px; padding-block: 24px; color: #c5cec7; font-size: 13px; }
+    .cx-about .cx-hero-index span { color: var(--green); font-family: Arial, sans-serif; font-size: 11px; letter-spacing: .1em; }
+    /* 品牌故事：左側工藝註記，右側完整敘事。 */
+    .cx-about .cx-story-layout { display: grid; grid-template-columns: .8fr 1.5fr; gap: 100px; margin-top: 44px; }
+    .cx-about .cx-story .cx-eyebrow, .cx-about .cx-values .cx-eyebrow { color: var(--green-ink); margin-bottom: 18px; }
+    .cx-about .cx-craft-number { font-family: Arial, sans-serif; font-size: clamp(100px, 13vw, 168px); font-weight: 400; line-height: 1; letter-spacing: -.08em; }
+    .cx-about .cx-craft-number span { margin-left: 12px; font-family: "Noto Sans TC", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; }
+    .cx-about .cx-craft-caption { margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .cx-about .cx-craft-caption small { display: block; margin-top: 4px; font-family: Arial, sans-serif; font-size: 10px; letter-spacing: .12em; }
+    .cx-about .cx-story-closing { padding-left: 20px; border-left: 3px solid #74a343; color: var(--ink); font-weight: 500; }
+    /* 里程碑：無虛構年份；以世代與使用者提供的日期區分。 */
+    .cx-about .cx-milestones { color: #edf2eb; background: var(--dark); }
+    .cx-about .cx-milestones .cx-eyebrow { color: var(--green); margin-bottom: 18px; }
+    .cx-about .cx-section-intro { max-width: 760px; margin-top: 24px; color: #bac6bd; }
+    .cx-about .cx-milestone { margin-top: 72px; padding-top: 42px; border-top: 1px solid var(--dark-line); }
+    .cx-about .cx-milestone-label { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; color: var(--green); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+    .cx-about .cx-milestone-label .cx-step { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #5c754d; border-radius: 50%; font-family: Arial, sans-serif; font-weight: 400; letter-spacing: 0; }
+    .cx-about .cx-milestone-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .cx-about .cx-milestone-title { font-size: clamp(24px, 2.4vw, 30px); font-weight: 600; line-height: 1.65; letter-spacing: -.025em; text-wrap: balance; }
+    .cx-about .cx-model { margin-top: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--dark-line); color: #dce8d5; font-size: 14px; }
+    .cx-about .cx-model strong, .cx-about .cx-story-label { color: var(--green); font-weight: 500; }
+    .cx-about .cx-milestone-copy { margin-top: 22px; color: #bac6bd; font-size: 15px; line-height: 2; }
+    .cx-about .cx-generation-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .cx-about .cx-generation-intro .cx-model { border: 0; padding: 0; }
+    .cx-about .cx-generation-intro .cx-milestone-copy { margin-top: 0; }
+    /* 圖 2、3：固定等寬 1:1 影像框；contain 保留整機輪廓。 */
+    .cx-about .cx-product-pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; margin-top: 36px; }
+    .cx-about .cx-product-note { margin-top: 26px; color: #bac6bd; font-size: 15px; line-height: 2; }
+    .cx-about .cx-product-note strong { color: #edf2eb; font-weight: 600; }
+    .cx-about .cx-media { position: relative; isolation: isolate; display: grid; overflow: hidden; aspect-ratio: 4/3; border: 1px solid #d8dfd4; border-radius: var(--radius); background: #edf0e9; }
+    .cx-about .cx-media-square { aspect-ratio: 1; }
+    .cx-about .cx-media-portrait { aspect-ratio: 4/5; }
+    .cx-about .cx-media img { z-index: 1; display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; background: #edf0e9; }
+    .cx-about .cx-media img[hidden] { display: none; }
+    .cx-about .cx-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center; color: #53634f; background: linear-gradient(#d7ded280 1px,transparent 1px) center/36px 36px, linear-gradient(90deg,#d7ded280 1px,transparent 1px) center/36px 36px, #edf0e9; }
+    .cx-about .cx-placeholder-index { display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid #9aaa90; border-radius: 50%; font-family: Arial, sans-serif; font-size: 24px; font-weight: 400; }
+    .cx-about .cx-placeholder strong { font-size: 15px; font-weight: 500; }
+    .cx-about .cx-placeholder small { max-width: 100%; font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; }
+    .cx-about figcaption { padding: 0; margin-top: 12px; color: #acb9ad; font-size: 12px; line-height: 1.8; }
+    /* 核心價值採開放式三欄，避免長文全落入卡片。 */
+    .cx-about .cx-value-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; margin-top: 48px; padding: 0; list-style: none; }
+    .cx-about .cx-value-list li { padding-top: 24px; border-top: 1px solid #b8c5ad; }
+    .cx-about .cx-value-index { color: var(--green-ink); font-family: Arial, sans-serif; font-size: 13px; letter-spacing: .12em; }
+    .cx-about .cx-value-list h3 { margin-top: 24px; margin-bottom: 16px; font-size: 21px; font-weight: 600; line-height: 1.6; }
+    .cx-about .cx-value-list p { color: var(--muted); font-size: 15px; }
+    .cx-about .cx-ecosystem { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--green-ink); font-size: 13px; }
+    .cx-about .cx-ecosystem span:nth-child(even) { color: #7d8d73; }
+    /* 收尾以大片淺綠呼應首屏，提供明確合作入口。 */
+    .cx-about .cx-contact { padding-block: 84px; color: var(--dark); background: #e0edce; }
+    .cx-about .cx-contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; }
+    .cx-about .cx-contact .cx-eyebrow { margin-bottom: 20px; color: var(--green-ink); }
+    .cx-about .cx-contact .cx-section-title { max-width: 720px; }
+    .cx-about .cx-contact p { max-width: 740px; margin-top: 24px; color: #42513a; font-size: 15px; }
+    .cx-about .cx-contact .cx-button { color: #f1f7eb; background: var(--dark); border-color: var(--dark); }
+    .cx-about .cx-contact .cx-button:hover { background: #2b3c27; border-color: #2b3c27; }
+    @media (min-width: 1600px) { .cx-about .cx-hero-grid { padding-top: 108px; padding-bottom: 96px; } }
+    @media (max-width: 1100px) {
+      .cx-about .cx-hero-grid { grid-template-columns: 1fr 190px; gap: 36px; }
+      .cx-about .cx-hydrogen { width: 190px; }
+      .cx-about .cx-hydrogen-symbol { font-size: 72px; }
+      .cx-about .cx-hydrogen-label { bottom: 30px; font-size: 8px; }
+      .cx-about .cx-story-layout { gap: 56px; }
+      .cx-about .cx-milestone-split, .cx-about .cx-generation-intro { gap: 36px; }
+      .cx-about .cx-contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cx-about .cx-contact .cx-button { justify-self: start; }
+    }
+    @media (max-width: 800px) {
+      .cx-about .cx-wrap { width: calc(100% - 48px); }
+      .cx-about .cx-section { padding-block: 76px; }
+      .cx-about .cx-hero-grid { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 48px; }
+      .cx-about .cx-hydrogen { display: none; }
+      .cx-about .cx-hero-heading { max-width: 680px; font-size: clamp(34px,6vw,48px); }
+      .cx-about .cx-story-layout { grid-template-columns: 1fr; gap: 36px; }
+      .cx-about .cx-craft { display: flex; align-items: center; gap: 28px; }
+      .cx-about .cx-craft-number { font-size: 96px; }
+      .cx-about .cx-craft-caption { margin: 0; border: 0; padding: 0; }
+      .cx-about .cx-milestone-split, .cx-about .cx-generation-intro { grid-template-columns: 1fr; gap: 28px; }
+      .cx-about .cx-milestone-split > figure { max-width: 600px; width: 100%; margin-inline: auto; }
+      .cx-about .cx-generation-intro .cx-milestone-copy { margin-top: 0; }
+      .cx-about .cx-value-list { grid-template-columns: 1fr; gap: 28px; }
+      .cx-about .cx-value-list h3 { margin-top: 12px; margin-bottom: 12px; }
+      .cx-about .cx-media-portrait { aspect-ratio: 4/3; }
+    }
+    @media (max-width: 640px) {
+      .cx-about .cx-wrap { width: calc(100% - 40px); }
+      .cx-about [id] { scroll-margin-top: 150px; }
+      .cx-about .cx-section { padding-block: 60px; }
+      .cx-about .cx-hero-grid { padding-top: 44px; padding-bottom: 40px; }
+      .cx-about .cx-page-title { font-size: 12px; }
+      .cx-about .cx-hero-heading { margin-top: 24px; font-size: clamp(30px,7.6vw,44px); line-height: 1.5; }
+      .cx-about .cx-hero-intro { font-size: 15px; }
+      .cx-about .cx-hero-index span { font-size: 9px; letter-spacing: .04em; }
+      .cx-about .cx-hero-index div { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 18px; font-size: 11px; }
+      .cx-about .cx-story-layout { margin-top: 32px; }
+      .cx-about .cx-craft { gap: 20px; }
+      .cx-about .cx-craft-number { font-size: 80px; }
+      .cx-about .cx-craft-number span { font-size: 13px; }
+      .cx-about .cx-craft-caption { font-size: 12px; }
+      .cx-about .cx-craft-caption small { max-width: 160px; font-size: 8px; }
+      .cx-about .cx-body-copy { font-size: 15px; }
+      .cx-about .cx-section-title { font-size: 27px; }
+      .cx-about .cx-milestone { margin-top: 48px; padding-top: 28px; }
+      .cx-about .cx-milestone-title { font-size: 24px; }
+      .cx-about .cx-product-pair { grid-template-columns: 1fr; gap: 36px; }
+      .cx-about .cx-product-note { margin-top: 18px; }
+      .cx-about .cx-contact { padding-block: 60px; }
+      .cx-about .cx-contact .cx-button { width: 100%; gap: 16px; padding-inline: 20px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cx-about *, .cx-about *::before, .cx-about *::after { transition: none !important; animation: none !important; } }
+    @media print {
+      .cx-about .cx-hero-link, .cx-about .cx-hydrogen { display: none; }
+      .cx-about .cx-wrap { width: 100%; }
+      .cx-about .cx-section, .cx-about .cx-contact { padding-block: 24px; }
+      .cx-about .cx-milestone { margin-top: 24px; }
+      .cx-about .cx-milestones, .cx-about .cx-hero, .cx-about .cx-contact { color: #18221d; background: white; }
+      .cx-about :where(p,h1,h2,h3,strong,figcaption,.cx-eyebrow,.cx-model,.cx-milestone-label,.cx-hero-heading span,.cx-hero-index div,.cx-hero-index span) { color: #18221d !important; }
+      .cx-about figure { break-inside: avoid; }
+    }

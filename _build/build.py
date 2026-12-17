@@ -38,6 +38,8 @@ def logo(lang):
 def head(lang, page):
     p = T[lang]["pages"][page]
     css_version = {'home': '24-split', 'applications': '24-apps1', 'uav-power': '24-uav-gallery'}.get(page, '24')
+    if page == "about" and lang == "zh":
+        css_version = "24-about-evolution"
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -300,6 +302,7 @@ def page_home(lang):
 <section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SOLUTIONS','six')}{cards(lang)}</div></section>
 <section id="company" class="sec alt"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
 <div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
+<section id="collaboration" class="sec"><div class="wrap">{lead(t,'INTERNATIONAL COLLABORATION','cooperation')}{news(lang)}</div></section>
 {band(lang)}"""
 
 
@@ -310,7 +313,76 @@ def page_listing(lang,page):
     return f"""{crumbs(lang,page)}<section class="sec wrap listing">{label(page.upper())}<h1>{E(t[key+'_h'])}</h1><p class="lead">{E(t[key+'_intro'])}</p>{body}</section>{band(lang)}"""
 
 
+def about_photo(index, frame=''):
+    """Use only the explicitly mapped photograph; missing originals remain labelled placeholders."""
+    image = ABOUT_ZH['images'][index]
+    asset = '/assets/catalog/' + image['filename']
+    media_class = 'cx-media' + (' cx-media-' + frame if frame else '')
+    if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
+        media = (f'<div class="{media_class}"><img src="{E(asset)}" alt="{E(image["alt"])}" '
+                 'loading="lazy" decoding="async"></div>')
+    else:
+        media = (f'<div class="{media_class}" role="img" aria-label="{E(image["alt"])}（圖片預留）" '
+                 f'data-image-path="{E(asset)}"><div class="cx-placeholder">'
+                 f'<span class="cx-placeholder-index" aria-hidden="true">{image["index"]}</span>'
+                 f'<strong>{E(image["label"])}</strong><small>{E(image["filename"])}</small></div></div>')
+    return f'<figure>{media}<figcaption>{E(image["caption"])}</figcaption></figure>'
+
+
+def page_about_zh():
+    a = ABOUT_ZH
+    m = a['milestones']
+    def model(item):
+        return '<p class="cx-model"><strong>代表機型：</strong>' + E(item['model']) + '</p>'
+    def story(item):
+        return '<p class="cx-milestone-copy"><span class="cx-story-label">里程碑故事：</span>' + E(item['story']) + '</p>'
+    paragraphs = ''.join('<p' + (' class="cx-story-closing"' if i == 3 else '') + '>' + E(p) + '</p>'
+                         for i, p in enumerate(a['story']['paragraphs']))
+    pair = ''.join('<div>' + about_photo(i + 1, 'square') + '<p class="cx-product-note"><strong>'
+                   + E(f['title']) + '</strong>' + E(f['body']) + '</p></div>'
+                   for i, f in enumerate(m['second']['features']))
+    value_labels = ('PRECISION', 'EVOLUTION', 'ECOSYSTEM')
+    values = ''.join(f'<li><span class="cx-value-index" aria-hidden="true">0{i+1} / {value_labels[i]}</span>'
+                     f'<h3>{E(v["title"])}</h3><p>{E(v["body"])}</p></li>'
+                     for i, v in enumerate(a['values']['items']))
+    return f"""{crumbs('zh', 'about')}
+<div class="cx-about">
+<section class="cx-hero" aria-labelledby="page-title"><div class="cx-wrap cx-hero-grid"><div>
+<p class="cx-eyebrow">ABOUT CHONEX / 關於崇瀚動能</p>
+<h1 class="cx-page-title" id="page-title">{E(a['title'])}</h1>
+<h2 class="cx-hero-heading">{E(a['hero']['heading'])}<br><span>{E(a['hero']['accent'])}</span></h2>
+<p class="cx-hero-intro">{E(a['hero']['intro'])}</p>
+<a class="cx-hero-link" href="#milestones">探索研發演進 <span aria-hidden="true">↓</span></a></div>
+<div class="cx-hydrogen" aria-hidden="true"><span class="cx-hydrogen-symbol">H<sub>2</sub></span><span class="cx-hydrogen-label">HYDROGEN / ENERGY</span></div></div>
+<div class="cx-wrap cx-hero-index" aria-hidden="true"><div><span>01 / PRECISION</span>精密製造底蘊</div><div><span>02 / INTEGRATION</span>氫能系統整合</div><div><span>03 / APPLICATION</span>全場景潔淨動力</div></div></section>
+<section class="cx-section cx-story" id="story" aria-labelledby="story-title"><div class="cx-wrap">
+<p class="cx-eyebrow">01 / OUR ORIGIN</p><h2 class="cx-section-title" id="story-title">{E(a['story']['title'])}</h2>
+<div class="cx-story-layout"><aside class="cx-craft" aria-label="十六年精密製造底蘊"><p class="cx-craft-number">16<span>年</span></p><p class="cx-craft-caption">從微米級工藝，走向潔淨動力。<small>PRECISION MEETS HYDROGEN.</small></p></aside>
+<div class="cx-body-copy">{paragraphs}</div></div></div></section>
+<section class="cx-section cx-milestones" id="milestones" aria-labelledby="milestones-title"><div class="cx-wrap">
+<p class="cx-eyebrow">02 / ENGINEERING EVOLUTION</p><h2 class="cx-section-title" id="milestones-title">{E(m['title'])}</h2><p class="cx-section-intro">{E(m['intro'])}</p>
+<article class="cx-milestone" id="generation-1" aria-labelledby="generation-1-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">01</span>GENERATION 01 / 第一代破局</p>
+<div class="cx-milestone-split">{about_photo(0)}<div><h3 class="cx-milestone-title" id="generation-1-title">{E(m['first']['title'])}</h3>{model(m['first'])}{story(m['first'])}</div></div></article>
+<article class="cx-milestone" id="generation-2" aria-labelledby="generation-2-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">02</span>GENERATION 02 / 第二代進化</p>
+<div class="cx-generation-intro"><div><h3 class="cx-milestone-title" id="generation-2-title">{E(m['second']['title'])}</h3>{model(m['second'])}</div>{story(m['second'])}</div>
+<div class="cx-product-pair">{pair}</div></article>
+<article class="cx-milestone" id="mobile-charging" aria-labelledby="charging-title">
+<p class="cx-milestone-label"><span class="cx-step" aria-hidden="true">03</span>2026.11 / 移動式能源補給</p>
+<div class="cx-milestone-split"><div><h3 class="cx-milestone-title" id="charging-title">{E(m['charging']['title'])}</h3>{model(m['charging'])}{story(m['charging'])}</div>{about_photo(3, 'portrait')}</div></article></div></section>
+<section class="cx-section cx-values" id="values" aria-labelledby="values-title"><div class="cx-wrap">
+<p class="cx-eyebrow">03 / WHAT DRIVES US</p><h2 class="cx-section-title" id="values-title">{E(a['values']['title'])}</h2>
+<ol class="cx-value-list" role="list">{values}</ol><p class="cx-ecosystem" aria-hidden="true"><span>發電</span><span>→</span><span>儲能</span><span>→</span><span>補能</span><span>→</span><span>飛行</span></p></div></section>
+<section class="cx-contact" id="contact" aria-labelledby="contact-title"><div class="cx-wrap cx-contact-grid"><div>
+<p class="cx-eyebrow">LET’S ENGINEER WHAT’S NEXT.</p><h2 class="cx-section-title" id="contact-title">{E(a['contact']['title'])}</h2><p>{E(a['contact']['body'])}</p></div>
+<a class="cx-button" href="{rel('zh', 'contact')}">{E(a['contact']['cta'])} <span class="cx-arrow" aria-hidden="true">↗</span></a></div></section>
+</div>"""
+
+
 def page_about(lang):
+    if lang == "zh":
+        return page_about_zh()
     t=T[lang]
     story=t['story']
     title=''.join(t['headline'].split('|'))
@@ -321,7 +393,7 @@ def page_about(lang):
 <div class="duo"><figure>{photo(MEDIA['about'],t['platforms'][3],True)}<figcaption>{E(t['illustration'])} · {E(t['platforms'][3])}</figcaption></figure>
 <div>{label('ENGINEERING')}<h2>{E(t['manufacturing'])}</h2>{''.join('<p>'+E(s)+'</p>' for s in story[3:6])}</div></div>
 <div class="manifesto"><a href="{HIPRADV_URL}" rel="noopener" target="_blank">{E(story[6])} ↗</a><br>{E(story[7])}<p>{E(title)}</p></div>
-<h2>{E(t['cooperation'])}</h2>{news(lang)}</section>{band(lang)}"""
+</section>{band(lang)}"""
 
 
 def block(heading,body,cl=''):

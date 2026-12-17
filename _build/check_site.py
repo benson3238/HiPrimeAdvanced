@@ -18,6 +18,28 @@ BANNED = ["首台", "首創", "零碳", "即將公佈", "UPS", "專利", "Taiwan
           "Patented", "Seal-less", "シールレス", "特許", "純水", "3 倍", "3倍", "> 3", "THD", "J1939", "防爆",
           "Coming Soon", "近日公開", "service@cnxpwr.com", "cdn.tailwindcss.com", "font-awesome",
           "Tailwind CDN", "Font Awesome", "Civilian & Commercial Use Only", "海外不含氫瓶"]
+# 2026-12-17: exact user-supplied About passages only; no site-wide claim exemption.
+APPROVED_ABOUT_PASSAGES = ('2026 年 11 '
+ '月，崇瀚動能正式發表第一台移動式氫能充電樁，由母公司上元先進精密製造支持、崇瀚動能完成系統整合，將產品版圖從「空中載具」與「獨立發電」延伸至「移動式能源補給基礎設施」。結合可視化雙儲氫瓶監測、大螢幕智慧控管與標準化充電槍介面，無需依賴繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的高效零碳電力。',
+ '當全球淨零碳排與無人載具的浪潮迎面而來，我們看見了傳統電池在「高負載」與「長續航」之間的物理瓶頸，也看見了離網場域對低噪音、零排放備援電力的迫切需求。我們不禁思考：「如果將我們最擅長的輕量化結構加工、精密供氫管路整合，結合零碳排的氫燃料電池，能為產業帶來什麼樣的改變？」',
+ '無論是重載氫能無人機專案合作、企業低碳備援電力規劃，或客製化氫能系統整合，歡迎隨時與崇瀚動能工程團隊聯繫，一同開啟零碳動力的新篇章。',
+ '從台灣第一台多軸氫能無人機，到全場景移動式氫能供電系統——崇瀚動能，持續定義高效零碳動力的演進極限。',
+ '圖／工商時報報導紀錄：台灣首台 4kW 多軸氫能無人機與 3kW 氫能發電機',
+ '崇瀚動能首台移動式氫能充電樁（5kW 級距）',
+ '崇瀚動能首台移動式氫能充電樁，5kW 級距',
+ '首台移動式氫能充電樁（5kW 級距）',
+ '全場景零碳生態系：')
+
+
+def claim_check_source(path, source):
+    text = unescape(source)
+    if path == "about/index.html":
+        for passage in APPROVED_ABOUT_PASSAGES:
+            reviewed = passage.replace("首台", "").replace("零碳", "")
+            text = text.replace(passage, reviewed, 1)
+    return text
+
+
 WIDTHS = [320, 375, 390, 768, 1024, 1280, 1920]
 fails = []
 
@@ -31,7 +53,40 @@ PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "company", "contact"]
+ANCHORS = ["brand-concept", "products", "company", "collaboration", "contact"]
+
+
+COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
+COLLABORATION_DATES = ["2026-10", "2026-05-13", "2026-03-12", "2026-02-18"]
+
+
+def check_collaboration(path, source, lang, slug):
+    if slug not in ("", "about/"):
+        return
+    body = source.partition('<main id="main">')[2].partition('</main>')[0]
+    if slug == "about/":
+        headings = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
+                    for h in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", body, re.S)]
+        if (COLLABORATION_HEADINGS[lang] in headings
+                or any(token in body for token in ('id="collaboration"', 'class="updates"', 'id="event-'))):
+            fail(path, "international collaboration must not remain on About")
+        return
+    sections = re.findall(r'<section id="collaboration"[^>]*>(.*?)</section>', body, re.S)
+    if len(sections) != 1:
+        fail(path, "expected one international collaboration section on homepage")
+        return
+    section = sections[0]
+    titles = [unescape(re.sub(r"<[^>]+>", "", h)).strip()
+              for h in re.findall(r"<h2[^>]*>(.*?)</h2>", section, re.S)]
+    links = re.findall(r'<h3><a href="([^"]+)"', section)
+    expected_links = ['/' + PREFIX[lang] + 'news/#event-' + date for date in COLLABORATION_DATES]
+    if (titles != [COLLABORATION_HEADINGS[lang]]
+            or re.findall(r'<time datetime="([^"]+)"', section) != COLLABORATION_DATES
+            or links != expected_links or section.count('class="updates"') != 1):
+        fail(path, "incorrect collaboration heading, event order or localized detail links")
+    remaining = re.sub(r'<section id="collaboration"[^>]*>.*?</section>', '', body, flags=re.S)
+    if any(token in remaining for token in ('id="news"', 'id="tests"', 'class="updates"', 'id="event-', '<time datetime=')):
+        fail(path, "event summaries must stay inside the approved collaboration section")
 
 
 def check_generator_power(path, source, lang, slug):
@@ -86,6 +141,7 @@ def check_localization(path, source):
     if sorted(alternate) != sorted((key, ORIGIN + url) for key, url in expected.items()):
         fail(path, "wrong hreflang target")
     check_generator_power(path, source, lang, slug)
+    check_collaboration(path, source, lang, slug)
     if not slug:
         heading = re.search(r"<h1>(.*?)</h1>", source, re.S)
         if not heading or unescape(re.sub(r"<[^>]+>", "", heading[1])) != HOME_H1[lang]:
@@ -102,8 +158,6 @@ def check_localization(path, source):
         if any(token in body for token in ('id="applications"', 'class="app"', 'class="apps"',
                                              'class="application"', '/assets/industry/', '/applications/')):
             fail(path, "industry applications must stay on the separate guide page")
-        if any(token in body for token in ('id="news"', 'id="tests"', 'class="updates"', 'id="event-', '<time datetime=')):
-            fail(path, "news and technical achievements must stay on the separate news page")
         for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
             menu = source.partition(start)[2].partition(end)[0]
             for dest in ('#products', 'applications/', 'news/'):
@@ -212,9 +266,9 @@ def static_checks():
                 check_structured_data(p, json.loads(m.group(1)), exp)
             except Exception as e:
                 fail(p, "JSON-LD invalid", e)
-        vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+        reviewed_source = claim_check_source(p, s)
         for w in BANNED:
-            if w in vis or w in unescape(s):
+            if w in reviewed_source:
                 fail(p, "banned word", w)
         for href in re.findall(r'(?:href|src)="(/[^"#?]*)', s):
             f = href.lstrip("/")
