@@ -34,7 +34,7 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = {'home': '26-home', 'news': '25-news-six', 'about': '27-about-milestones'}.get(page, '25-applications-b')
+    css_version = {'home': '27-home-summary', 'news': '25-news-six', 'about': '27-about-milestones'}.get(page, '25-applications-b')
     theme_color = '#FAFBFD'
     body_class = f"lang-{lang}" + (" about-page" if page == "about" else " home-page" if page == "home" else " applications-page" if page == "applications" else " news-page" if page == "news" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
@@ -76,8 +76,7 @@ def header(lang, page):
     t = T[lang]
     home = rel(lang, "home")
     def navhref(h):
-        if page == 'home' and h in ('products', 'technology'):
-            return '#' + h
+        # 2026-12-18: the menu opens the standalone pages everywhere, including the home page.
         return home + h if h.startswith("#") else rel(lang, h)
     nav = "".join('<a href="%s">%s</a>' % (navhref(h), E(n)) for n, h in t["nav"])
     langs = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
@@ -493,20 +492,18 @@ def home_services(lang):
 
 
 def home_products(lang):
+    # 2026-12-18: the home page is an overview. Intros and highlights live only on products/,
+    # so the two pages no longer carry the same text.
     data, suite = HOME[lang], SYNC_CONTENT[lang]
     cards = []
     for i, item in enumerate(suite['products']):
         key, model = item['id'], item['model']
         large = key == 'h2-80k'
-        intro = data['largeIntro'] if large else item['intro']
-        points = ''.join(f'<li>{E(point)}</li>' for point in item['highlights'])
         cards.append(f'''<article class="system-card" id="system-{key}" aria-labelledby="system-{key}-title">
 {home_media(key, item['filename'], model)}
 <div class="system-copy">
 <h3 id="system-{key}-title">{E(item['title'])}</h3>
 <p class="system-model">{E(model)}</p>
-<p>{E(intro)}</p>
-<h4>{E(suite['highlightsLabel'])}</h4><ul class="suite-points">{points}</ul>
 <a class="more" href="{rel(lang,'products')}#system-{key}" aria-label="{E(model)} · {E(data['details'][int(large)])}">{E(data['details'][int(large)])}</a>
 </div></article>''')
     return f'''<section id="products" class="home-section suite-alternate" aria-labelledby="products-title">
@@ -529,14 +526,12 @@ def home_technology(lang):
     )
     cards = []
     for i, item in enumerate(suite['technologies']):
-        features, uses = data['technology'][i] if 'technology' in data else (item['features'], item['uses'])
+        # Overview only: name and tag here, features and uses on technology/.
         key = item['id']
         cards.append(f'''<article class="technology-card" id="technology-{key}">
 <svg class="home-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="{icons[i]}"/></svg>
 <h3><a href="{rel(lang,'technology')}#technology-{key}">{E(item['title'])}</a></h3>
 <p class="suite-tag">{E(item['tag'])}</p>
-<p>{E(features)}</p>
-<p class="technology-uses"><strong>{E(suite['usesLabel'])}</strong>{E(uses)}</p>
 </article>''')
     return f'''<section id="technology" class="home-section suite-surface" aria-labelledby="technology-title">
 <div class="wrap">

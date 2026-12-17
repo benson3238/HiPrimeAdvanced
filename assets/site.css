@@ -934,3 +934,5 @@ body { background:var(--bg); color:var(--text); line-height:1.7; }
   .home-hero,.home-page .home-section { padding-block:28px; }
   .home-page .home-service,.home-made { break-inside:avoid; }
 }
+/* 2026-12-18: home is an overview; four compact cards per row on desktop (products/ and technology/ keep two). */
+@media(min-width:1024px) { .home-page .system-grid,.home-page .technology-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .home-page .system-card .home-visual { aspect-ratio:1.45; } }
