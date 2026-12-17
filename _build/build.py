@@ -14,7 +14,7 @@ OUT_DIR = {"zh": "", "en": "en", "ja": "jp"}
 PAGE_TYPE = {key: "product" if key in PRODUCTS else key for key in PAGES}
 FONTS = {
  "zh": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700",
- "en": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900",
+ "en": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700",
  "ja": "family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@400;500;700",
 }
 
@@ -37,10 +37,8 @@ def logo(lang):
 
 def head(lang, page):
     p = T[lang]["pages"][page]
-    css_version = {'home': '24-split', 'applications': '24-apps1', 'uav-power': '24-uav-gallery'}.get(page, '24')
-    if page == "about":
-        css_version = "24-about-precision-light"
-    theme_color = "#FFFFFF" if page == "about" else "#0B0D10"
+    css_version = '25-precision-suite'
+    theme_color = '#FAFBFD'
     body_class = f"lang-{lang}" + (" about-page" if page == "about" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
@@ -298,20 +296,92 @@ def news(lang,full=False):
     return f'<div class="updates"><figure>{photo("expo",t["expo_alt"],full,not full)}<figcaption>{E(t["expo_alt"])}</figcaption></figure><div>{"".join(out)}</div></div>'
 
 
+def mapped_media(filename, title, index, lang, scenario=False):
+    asset = '/assets/catalog/' + filename
+    frame = 'suite-media' + (' suite-media-scenario' if scenario else '')
+    if os.path.isfile(os.path.join(ROOT, asset.lstrip('/'))):
+        visual = f'<img src="{E(asset)}" alt="{E(title)}" loading="lazy" decoding="async">'
+    else:
+        pending = SYNC_CONTENT[lang]['imagePending']
+        filename_label = f'<small>{E(filename)}</small>' if lang == 'zh' else ''
+        visual = (f'<div class="suite-placeholder" role="img" aria-label="{E(title)} · {E(pending)}">'
+                  f'<span class="suite-image-number" aria-hidden="true">{index:02}</span>'
+                  f'<span>{E(pending)}</span>{filename_label}</div>')
+    return f'<figure class="{frame}" data-image-path="{E(asset)}">{visual}</figure>'
+
+
+def suite_products(lang):
+    a = SYNC_CONTENT[lang]
+    cards = []
+    for i, item in enumerate(a['products'], 1):
+        points = ''.join('<li>' + E(value) + '</li>' for value in item['highlights'])
+        cards.append(f'''<article class="system-card" id="system-{item['id']}" aria-labelledby="system-{item['id']}-title">
+{mapped_media(item['filename'], item['model'], i, lang)}<div class="system-copy">
+<p class="suite-kicker">SYSTEM {i:02}</p><h4 id="system-{item['id']}-title">{E(item['title'])}</h4>
+<p class="system-model"><strong>{E(a['modelLabel'])}</strong>{E(item['model'])}</p>
+<p><strong>{E(a['introLabel'])}</strong>{E(item['intro'])}</p>
+<h5>{E(a['highlightsLabel'])}</h5><ul class="suite-points">{points}</ul></div></article>''')
+    return f'''<section id="products" class="suite-section suite-surface" aria-labelledby="products-title"><div class="wrap">
+<p class="suite-kicker">01 / PRODUCTS &amp; SOLUTIONS</p><h2 id="products-title">{E(a['productsTitle'])}</h2>
+<p class="suite-intro">{E(a['productsIntro'])}</p><h3 class="suite-grid-title">{E(a['systemsTitle'])}</h3>
+<div class="system-grid">{''.join(cards)}</div></div></section>'''
+
+
+def suite_technology(lang):
+    a = SYNC_CONTENT[lang]
+    cards = []
+    for i, item in enumerate(a['technologies'], 1):
+        cards.append(f'''<article class="technology-card" id="technology-{item['id']}" aria-labelledby="technology-{item['id']}-title">
+<p class="technology-code">{E(item['code'])}</p><h3 id="technology-{item['id']}-title">{E(item['title'])}</h3>
+<p class="suite-tag">{E(item['tag'])}</p><p><strong>{E(a['featuresLabel'])}</strong>{E(item['features'])}</p>
+<p class="technology-uses"><strong>{E(a['usesLabel'])}</strong>{E(item['uses'])}</p></article>''')
+    return f'''<section id="technology" class="suite-section suite-alternate" aria-labelledby="technology-title"><div class="wrap">
+<p class="suite-kicker">02 / TECHNOLOGY &amp; ENERGY PATHWAYS</p><h2 id="technology-title">{E(a['technologyTitle'])}</h2>
+<p class="suite-intro">{E(a['technologyIntro'])}</p><div class="technology-grid">{''.join(cards)}</div>
+<a class="btn btn-primary suite-jump" href="#applications">{E(a['applicationsButton'])}</a></div></section>'''
+
+
+def suite_applications(lang, standalone=False):
+    a = SYNC_CONTENT[lang]
+    cards = []
+    for i, item in enumerate(a['applications'], 1):
+        cards.append(f'''<article class="scenario-card" id="scenario-{item['id']}" aria-labelledby="scenario-{item['id']}-title">
+{mapped_media(item['filename'], item['title'], i, lang, True)}<div class="scenario-copy">
+<span class="suite-scenario-number" aria-hidden="true">{i:02}</span><h4 id="scenario-{item['id']}-title">{E(item['title'])}</h4>
+<p>{E(item['subtitle'])}</p></div></article>''')
+    heading = 'h1' if standalone else 'h2'
+    return f'''<section id="applications" class="suite-section suite-surface" aria-labelledby="applications-title"><div class="wrap">
+<p class="suite-kicker">03 / INDUSTRY APPLICATIONS</p><{heading} id="applications-title">{E(a['applicationsTitle'])}</{heading}>
+<p class="suite-intro">{E(a['applicationsIntro'])}</p><h3 class="suite-grid-title">{E(a['applicationsWallTitle'])}</h3>
+<div class="scenario-grid">{''.join(cards)}</div></div></section>'''
+
+
+def suite_cta(lang):
+    a = SYNC_CONTENT[lang]
+    return f'''<section id="contact" class="suite-section suite-alternate suite-cta" aria-labelledby="suite-cta-title"><div class="wrap suite-cta-grid"><div>
+<p class="suite-kicker">LET’S ENGINEER WHAT’S NEXT.</p><h2 id="suite-cta-title">{E(a['ctaTitle'])}</h2><p>{E(a['ctaBody'])}</p></div>
+<a class="btn btn-primary" href="{inquiry(lang, 'other', 'evaluation')}">{E(a['ctaButton'])}<span aria-hidden="true">↗</span></a></div></section>'''
+
+
 def page_home(lang):
-    t=T[lang]
-    return f"""{hero(lang)}
-<section id="products" class="sec"><div class="wrap">{lead(t,'PRODUCTS & SOLUTIONS','six')}{cards(lang)}</div></section>
-<section id="company" class="sec alt"><div class="wrap duo"><div class="years"><strong>16</strong><span>{E(t['years'])}</span></div>
-<div>{label('MADE IN TAIWAN')}<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang,'about')}">{E(t['navtext'][0])} →</a></div></div></section>
-{band(lang)}"""
+    t = T[lang]
+    heading = ''.join('<span>' + E(text) + '</span>' for text in t['headline'].split('|'))
+    return f'''<div class="power-suite">
+<section id="brand-concept" class="suite-hero suite-alternate" aria-labelledby="home-title"><div class="wrap">
+<p class="suite-kicker">CHONEX POWER / PRECISION MEETS HYDROGEN</p><h1 id="home-title">{heading}</h1><p class="suite-intro">{E(t['intro'])}</p>
+<div class="btns"><a class="btn btn-primary" href="#products">{E(t['explore'])}<span aria-hidden="true">↓</span></a>
+<a class="btn btn-ghost" href="#technology">{E(SYNC_CONTENT[lang]['technologyNav'])}<span aria-hidden="true">↓</span></a></div></div></section>
+{suite_products(lang)}{suite_technology(lang)}{suite_applications(lang)}
+<section id="company" class="suite-company suite-surface"><div class="wrap"><p class="suite-kicker">MADE IN TAIWAN</p>
+<h2>{E(t['manufacturing'])}</h2><p>{E(t['experience'])}</p><a class="more" href="{rel(lang, 'about')}">{E(t['navtext'][0])} →</a></div></section>
+{suite_cta(lang)}</div>'''
 
 
-def page_listing(lang,page):
-    t=T[lang]
-    key='news' if page=='news' else 'apps'
-    body=news(lang,True) if key=='news' else application_guide(lang)
-    return f"""{crumbs(lang,page)}<section class="sec wrap listing">{label(page.upper())}<h1>{E(t[key+'_h'])}</h1><p class="lead">{E(t[key+'_intro'])}</p>{body}</section>{band(lang)}"""
+def page_listing(lang, page):
+    t = T[lang]
+    if page == 'applications':
+        return f'{crumbs(lang,page)}<div class="power-suite">{suite_applications(lang, True)}{suite_cta(lang)}</div>'
+    return f'''{crumbs(lang,page)}<section class="sec wrap listing">{label('NEWS')}<h1>{E(t['news_h'])}</h1><p class="lead">{E(t['news_intro'])}</p>{news(lang,True)}</section>{band(lang)}'''
 
 
 def about_photo(index, frame=''):
@@ -560,7 +630,7 @@ def build():
     # 404 (trilingual)
     write("404.html", f"""<!DOCTYPE html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>404｜崇瀚動能 CHONEX</title><link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="stylesheet" href="/assets/site.css?v=24"></head><body><main id="main" class="nf"><div class="wrap">
+<link rel="stylesheet" href="/assets/site.css?v=25-precision-suite"></head><body><main id="main" class="nf"><div class="wrap">
 <p class="eyebrow">404</p>
 <h1>{E(NOT_FOUND['zh'][0])}</h1><p><a class="btn btn-primary" href="/">{E(NOT_FOUND['zh'][1])}</a></p>
 <h2 lang="en">{E(NOT_FOUND['en'][0])}</h2><p lang="en"><a class="more" href="/en/">{E(NOT_FOUND['en'][1])} →</a></p>

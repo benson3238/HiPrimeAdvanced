@@ -31,12 +31,24 @@ APPROVED_ABOUT_PASSAGES = ('2026 年 11 '
  '全場景零碳生態系：')
 
 
+# 2026-12-17: exact suite passages explicitly confirmed for publication by the user.
+APPROVED_SUITE_PASSAGES = ('崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解製氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的零碳動力配置。',
+ '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的高效零碳電力。',
+ '歡迎提供您的負載需求與使用環境，由崇瀚動能工程團隊為您免費評估最適合的零碳動力配置。',
+ '低溫快速啟動、體積緊湊、零碳排（僅排出水），對負載劇烈變化反應極為靈敏。',
+ '極致靜音運轉、零碳排無油煙異味，合規進駐室內與人群場域',
+ '快速啟停・高機動零碳')
+
+
 def claim_check_source(path, source):
     text = unescape(source)
     if path == "about/index.html":
         for passage in APPROVED_ABOUT_PASSAGES:
             reviewed = passage.replace("首台", "").replace("零碳", "")
             text = text.replace(passage, reviewed, 1)
+    if path in ('index.html', 'applications/index.html'):
+        for passage in APPROVED_SUITE_PASSAGES:
+            text = text.replace(passage, passage.replace('零碳', ''), 1)
     return text
 
 
@@ -53,7 +65,7 @@ PREFIX = {"zh-TW": "", "en": "en/", "ja": "jp/"}
 HOME_H1 = {"zh-TW":"從地面到天空，讓氫能成為真正可用的力量。", "en":"Hydrogen Power. Engineered for the Real World.", "ja":"地上から空へ。水素の力を、現場で活きる力に。"}
 PRODUCT_PATHS = ("generator/","microgrid/","rental/","charging/","motor/","uav-power/")
 PATHS = ("", *PRODUCT_PATHS, "about/", "applications/", "news/", "contact/", "privacy/")
-ANCHORS = ["brand-concept", "products", "company", "contact"]
+ANCHORS = ["brand-concept", "products", "technology", "applications", "company", "contact"]
 
 
 COLLABORATION_HEADINGS = {"zh-TW": "國際交流與合作", "en": "International collaboration", "ja": "国際交流と提携"}
@@ -84,7 +96,8 @@ def check_collaboration(path, source, lang, slug):
 
 def check_generator_power(path, source, lang, slug):
     # B03, 2026-12-14: check H-3 ratings, simultaneous AC outputs, approximate weight and run time.
-    if slug not in ("", "generator/"):
+    if slug != "generator/":
+        # The new homepage presents H2-5000; H-3 remains independently verified on its detail page.
         return
     generator = T[lang.split("-")[0]]["pages"]["generator"]
     labels = [label for label, _ in generator["power"]]
@@ -140,45 +153,30 @@ def check_localization(path, source):
     if nav_links[-2:] != ['/' + PREFIX[lang] + 'applications/', '/' + PREFIX[lang] + 'news/']:
         fail(path, "combined News entry must sit immediately after Applications")
     if not slug:
-        heading = re.search(r"<h1>(.*?)</h1>", source, re.S)
+        heading = re.search(r"<h1[^>]*>(.*?)</h1>", source, re.S)
         if not heading or unescape(re.sub(r"<[^>]+>", "", heading[1])) != HOME_H1[lang]:
-            fail(path, "frozen homepage H1 changed")
+            fail(path, "homepage H1 changed")
         if re.findall(r'<section id="([^"]+)"', source) != ANCHORS:
-            fail(path, "homepage anchors or section order changed")
-        if source.count('<a class="card"') != 6:
-            fail(path, "expected six product cards")
-        if re.findall(r'<a class="card" href="/'+PREFIX[lang]+'([^"]+)"',source) != list(PRODUCT_PATHS):
-            fail(path, "incorrect product order")
-        if source.count('class="scene ') != 3:
-            fail(path, "home gallery count")
-        body = source.partition('<main id="main">')[2].partition('</main>')[0]
-        if any(token in body for token in ('id="applications"', 'class="app"', 'class="apps"',
-                                             'class="application"', '/assets/industry/', '/applications/')):
-            fail(path, "industry applications must stay on the separate guide page")
+            fail(path, "complete suite anchors or section order changed")
+        if re.findall(r'<article class="system-card" id="system-([^"]+)"', source) != ['fc-6000','h2-5000','mobile-5kw','h2-80k']:
+            fail(path, "expected four ordered core systems")
+        if re.findall(r'<article class="technology-card" id="technology-([^"]+)"', source) != ['pemfc','sofc','hybrid','ammonia']:
+            fail(path, "expected four technology pathways")
+        if 'class="scene ' in source or '<a class="card"' in source:
+            fail(path, "legacy home gallery or six-card catalog remained")
+        if '<a class="btn btn-primary suite-jump" href="#applications">' not in source:
+            fail(path, "technology CTA must scroll to the local applications wall")
         for start, end in (('<nav class="nav"', '</nav>'), ('<div class="mnav-panel"', '</div>')):
             menu = source.partition(start)[2].partition(end)[0]
-            for dest in ('#products', 'applications/', 'news/'):
+            for dest in ('#products', '#technology', 'applications/', 'news/'):
                 if menu.count(f'href="/{PREFIX[lang]}{dest}"') != 1:
                     fail(path, "missing or duplicated navigation link", dest)
-        if '<strong>' + T[lang.split('-')[0]]['charge_feature'] + '</strong>' not in unescape(source):
-            fail(path, "missing charging product feature")
-    if slug == "applications/":
-        ids = re.findall(r'<article class="application" id="([^"]+)"', source)
-        nav = re.search(r'<nav class="app-index".*?</nav>', source, re.S)
-        links = re.findall(r'href="#([^"]+)"', nav[0]) if nav else []
-        if len(ids) != 8 or ids != list(APPLICATIONS) or links != ids:
-            fail(path, "expected eight indexed application guides")
-        for key, block in re.findall(r'<article class="application" id="([^"]+)"(.*?)</article>', source, re.S):
-            if key not in APPLICATIONS:
-                continue
-            info = APPLICATIONS[key]
-            product = info['products'][0]
-            purpose = 'rental' if product == 'rental' else 'evaluation'
-            targets = ['/' + PREFIX[lang] + p + '/' for p in info['products']]
-            targets.append('/' + PREFIX[lang] + f'contact/?product={product}&purpose={purpose}')
-            if (re.findall(r'href="([^"]+)"', unescape(block)) != targets
-                    or not all(s and s in unescape(block) for s in info[lang.split('-')[0]])):
-                fail(path, "missing localized guide or incorrect product/inquiry links", key)
+    if slug in ("", "applications/"):
+        scenarios = re.findall(r'<article class="scenario-card" id="scenario-([^"]+)"', source)
+        if scenarios != ['disaster','data-centers','communications','events','inspection','construction','agriculture','cold-chain','defense','ecotourism','research','roadside']:
+            fail(path, "expected twelve ordered application scenarios")
+        if 'class="app-guide"' in source:
+            fail(path, "retired eight-scenario guide remained")
     if slug == "news/" and re.findall(r'<time datetime="(.*?)"',source) != ["2026-10","2026-05-13","2026-03-12","2026-02-18"]:
         fail(path, "event chronology")
     if slug == "contact/":
@@ -207,7 +205,7 @@ def check_localization(path, source):
         notice = T[lang.split("-")[0]][key]
         if not notice or notice not in unescape(source):
             fail(path, "missing supply notice")
-    if lang == "ja" and "無人機" in source:
+    if lang == "ja" and "無人機" in re.sub(r'<[^>]+>', '', source):
         fail(path, "use ドローン in Japanese")
     if lang == "en" and re.search(r"\bhydrogen\s+generators?\b", source, re.I):
         fail(path, "ambiguous English generator name")
@@ -429,7 +427,7 @@ def browser_checks(pages):
                         if await pg.evaluate("document.documentElement.scrollWidth") > 361:
                             fail(prefix, "header overflows at 361px")
                         await pg.set_viewport_size({"width": w, "height": 900})
-                        for fragment, dest in (("#applications", "applications/"), ("#news", "news/"), ("#tests", "news/")):
+                        for fragment, dest in (("#applications", "#applications"), ("#news", "news/"), ("#tests", "news/")):
                             await pg.goto(base + "/" + prefix + fragment)
                             await pg.wait_for_url(base + "/" + prefix + dest)
                             await pg.goto(base + "/" + prefix)

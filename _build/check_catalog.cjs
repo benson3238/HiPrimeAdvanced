@@ -48,7 +48,7 @@ async function test(){
      const pathname=new URL(location.href).pathname;
      const application=document.querySelector('.nav a[href="'+prefix+'applications/"]');
      if(application?.nextElementSibling?.getAttribute('href')!==prefix+'news/')fails.push('News must follow Applications in navigation');
-     if(document.querySelector('.cards')||pathname.endsWith('/about/')){
+     if(document.querySelector('.power-suite')||pathname.endsWith('/about/')){
        if(main.querySelector('.updates, #collaboration, [id^="event-"]'))fails.push('collaboration must not remain on homepage/products or About');
        if([...main.querySelectorAll('h1,h2,h3')].some(n=>[headings[locale],newsHeadings[locale]].includes(n.textContent.trim())))fails.push('collaboration heading remained outside News');
      }
@@ -58,16 +58,22 @@ async function test(){
        if(main.querySelectorAll('.updates').length!==1||main.querySelectorAll('.updates article').length!==4)fails.push('combined News duplicates or missing events');
        if(JSON.stringify([...main.querySelectorAll('.updates time')].map(n=>n.dateTime))!==JSON.stringify(dates))fails.push('combined News chronology');
      }
-     if(document.querySelector('.cards')){
-       const cols=getComputedStyle(document.querySelector('.cards')).gridTemplateColumns.split(' ').length;
-       if(cols!==(innerWidth<=620?1:innerWidth<=1000?2:3))fails.push('columns '+cols);
-       for(let el of document.querySelectorAll('.thumbs button')){
-         el.click();
-         const scene=document.getElementById(el.getAttribute('aria-controls'));
-         if(scene.hidden||document.querySelectorAll('.scene:not([hidden])').length!==1)fails.push('slides');
-         const a=scene.querySelector('figcaption').getBoundingClientRect(),b=document.querySelector('.thumbs').getBoundingClientRect();
-         if(a.left<b.right && a.bottom>b.top && a.top<b.bottom)fails.push('caption overlap '+el.ariaLabel);
-       }
+     if(document.querySelector('.system-grid')){
+       if(main.querySelectorAll('.system-card').length!==4)fails.push('four systems');
+       if(main.querySelectorAll('.technology-card').length!==4)fails.push('four technologies');
+       const cols=getComputedStyle(document.querySelector('.system-grid')).gridTemplateColumns.split(' ').length;
+       if(cols!==(innerWidth<=700?1:2))fails.push('system columns '+cols);
+     }
+     if(document.querySelector('.scenario-grid')){
+       if(main.querySelectorAll('.scenario-card').length!==12)fails.push('twelve scenarios');
+       const cols=getComputedStyle(document.querySelector('.scenario-grid')).gridTemplateColumns.split(' ').length;
+       if(cols!==(innerWidth<=700?1:innerWidth<1200?2:4))fails.push('scenario columns '+cols);
+     }
+     if(getComputedStyle(document.body).backgroundColor!=='rgb(250, 251, 253)')fails.push('global mist-white background');
+     if(getComputedStyle(document.body).color!=='rgb(26, 34, 48)')fails.push('global navy text');
+     for(const el of main.querySelectorAll('section,article,aside')){
+       const values=getComputedStyle(el).backgroundColor.match(/[\d.]+/g)?.map(Number);
+       if(values&&values.length>=3&&(values.length<4||values[3]>0)&&Math.max(...values.slice(0,3))<200)fails.push('dark panel '+el.className);
      }
      return fails;
    });
@@ -77,7 +83,7 @@ async function test(){
   await page.close();
  }
  for(let i=0;i<widths.length;i+=2)await Promise.all(widths.slice(i,i+2).map(testWidth));
- console.log('Layout, metadata, image decoding, product grid and gallery:',count,'views',errors);
+ console.log('Layout, images, global theme and complete suite:',count,'views',errors);
  const p=await b.newPage({viewport:{width:375,height:840},reducedMotion:'reduce'});
  p.setDefaultTimeout(5200);await mock(p);
  for(let prefix of ['/','/en/','/jp/']){
@@ -88,11 +94,13 @@ async function test(){
   assert.equal(await p.locator('.mnav[open]').count(),0);
   assert.ok(p.url().endsWith('#products'));
   assert.equal(await p.locator('#products .updates, #products #collaboration, #products [id^="event-"]').count(),0);
-  let links=await p.locator('.directions a').evaluateAll(l=>l.map(a=>a.href));
+  const suiteCta=await p.locator('.suite-cta a').getAttribute('href');
+  assert.equal(suiteCta,prefix+'contact/?product=other&purpose=evaluation');
+  let links=[home+'contact/?product=other&purpose=evaluation'];
   assert.equal(await p.locator('main .updates').count(),0);
   await p.goto(home+'about/');
   assert.equal(await p.locator('main .updates, main #collaboration, main [id^="event-"]').count(),0);
-  for(let [fragment,dest] of [['#applications','applications/'],['#news','news/'],['#tests','news/']]){
+  for(let [fragment,dest] of [['#applications','#applications'],['#news','news/'],['#tests','news/']]){
    await p.goto(home+fragment);
    await p.waitForURL(home+dest);
    await p.goto(home);

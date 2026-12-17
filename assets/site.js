@@ -5,7 +5,7 @@
     var guide = document.querySelector('.nav a[href$="/applications/"]');
     var news = document.querySelector('.nav a[href$="/news/"]');
     var openLegacy = function () {
-      var target = location.hash === '#applications' ? guide :
+      var target = location.hash === '#applications' && !document.getElementById('applications') ? guide :
         ['#news', '#tests'].includes(location.hash) ? news : null;
       if (target) location.replace(target.href);
     };
