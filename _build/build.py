@@ -38,8 +38,10 @@ def logo(lang):
 def head(lang, page):
     p = T[lang]["pages"][page]
     css_version = {'home': '24-split', 'applications': '24-apps1', 'uav-power': '24-uav-gallery'}.get(page, '24')
-    if page == "about" and lang == "zh":
-        css_version = "24-about-evolution"
+    if page == "about":
+        css_version = "24-about-precision-light"
+    theme_color = "#FFFFFF" if page == "about" else "#0B0D10"
+    body_class = f"lang-{lang}" + (" about-page" if page == "about" else "")
     alt = "".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANGS[l]["hreflang"], url(l, page)) for l in LANGS)
     alt += '<link rel="alternate" hreflang="x-default" href="%s">' % url("zh", page)
     og_alt = "".join('<meta property="og:locale:alternate" content="%s">' % LANGS[l]["og"] for l in LANGS if l != lang)
@@ -61,7 +63,7 @@ def head(lang, page):
 
 <meta property="og:locale" content="{LANGS[lang]['og']}">{og_alt}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="{theme_color}">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +72,7 @@ def head(lang, page):
 <link rel="stylesheet" href="/assets/site.css?v={css_version}">
 <script type="application/ld+json">{json.dumps(jsonld(lang, page), ensure_ascii=False)}</script>
 </head>
-<body class="lang-{lang}">
+<body class="{body_class}">
 <a class="skip" href="#main">{E(T[lang]['skip'])}</a>
 """
 
