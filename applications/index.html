@@ -67,7 +67,9 @@
   .scenarios{background:var(--surface);border-top:1px solid var(--line);padding:112px 0}
   .sc-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
   .filter{display:flex;gap:8px;flex-wrap:wrap}
-  .filter button{height:36px;padding:0 16px;border-radius:999px;border:1px solid #D5DAE2;background:var(--surface);color:var(--ink-2);font-size:14px;font-weight:500;transition:all .15s}
+  .filter button{min-height:52px;padding:6px 18px;border-radius:14px;border:1px solid #D5DAE2;background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.35;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;transition:all .15s}
+  .filter button small{margin-top:1px;font-size:12px;font-weight:400;color:var(--ink-3)}
+  .filter button[aria-pressed="true"] small{color:rgba(255,255,255,.72)}
   .filter button:hover{border-color:#AEB6C2;color:var(--ink)}
   .filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -183,10 +185,10 @@
         </div>
         <div class="filter" role="group" aria-label="依機型篩選">
           <button type="button" data-f="all" aria-pressed="true">全部</button>
-          <button type="button" data-f="FC-6000" aria-pressed="false">FC-6000</button>
-          <button type="button" data-f="H2-5000" aria-pressed="false">H2-5000</button>
-          <button type="button" data-f="HC-5000" aria-pressed="false">HC-5000</button>
-          <button type="button" data-f="H2-80K" aria-pressed="false">H2-80K</button>
+          <button type="button" data-f="FC-6000" aria-pressed="false">FC-6000<small>氫能無人機</small></button>
+          <button type="button" data-f="H2-5000" aria-pressed="false">H2-5000<small>可攜式發電機</small></button>
+          <button type="button" data-f="HC-5000" aria-pressed="false">HC-5000<small>移動式充電樁</small></button>
+          <button type="button" data-f="H2-80K" aria-pressed="false">H2-80K<small>大型發電機組</small></button>
         </div>
       </div>
 
