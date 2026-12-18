@@ -34,6 +34,7 @@
   .tl-imgs{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
   .tl-imgs.one{grid-template-columns:1fr;max-width:312px}
   .tl-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#EEF1F6}
+  .tl-imgs img.fit{object-fit:contain;background:#fff;border:1px solid var(--line)}
   .flow{margin-top:48px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--ink-3)}
   .flow span{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;color:var(--ink);background:var(--bg)}
   @media (max-width:1080px){.timeline > li{grid-template-columns:1fr;gap:12px}}
@@ -109,6 +110,7 @@
             <h3 id="generation-1-title">奠定台灣氫能飛行與發電基石</h3>
             <p class="tl-models">4kW 多軸氫能無人機 ＆ 3kW 氫能發電機</p>
             <p>從零開始突破重量與散熱的雙重極限，成功整合空冷式燃料電池電堆與輕量化機身，打造出台灣第一台多軸氫能無人機（4kW）與首代 3kW 氫能發電機，並獲《工商時報》報導，證明台灣本土團隊具備從關鍵零件加工到氫能整機系統整合的自主研發實力。</p>
+            <div class="tl-imgs"><img src="/assets/v2/img/gen1-drone.jpg" alt="第一代 4kW 多軸氫能無人機實機" loading="lazy"><img class="fit" src="/assets/v2/img/gen1-generator.jpg" alt="第一代 3kW 氫能發電機" loading="lazy"></div>
             <a class="more" href="https://www.ctee.com.tw/news/20260312701411-431202" rel="noopener">閱讀工商時報報導 ↗</a>
           </div>
         </li>
