@@ -103,7 +103,7 @@
   /* ---------- Responsive ---------- */
   @media (max-width:1080px){
     .nav{display:none}
-    .hero-main{grid-template-columns:1fr}
+    .hero-main{grid-template-columns:minmax(0,1fr)}
     .hero-visual{aspect-ratio:16/10}
     .p-grid{grid-template-columns:repeat(2,1fr)}
     .apps .row{grid-template-columns:1fr;gap:28px}
@@ -112,7 +112,8 @@
     .wrap{padding:0 20px}
     .lang{display:none}
     .eyebrow{font-size:11px;letter-spacing:.1em;white-space:normal}
-    .hero h1{font-size:min(32px,calc((100vw - 40px) / 13.4))}
+    .hero h1{font-size:min(32px,calc((100vw - 40px) / 13.4));font-size:min(32px,calc(100cqi / 13.6))}
+    .hero-copy{container-type:inline-size}
     .hero .lead{font-size:16px}
     .hero .actions .btn{flex:1 1 100%}
     .stats{grid-template-columns:1fr 1fr;row-gap:28px}
