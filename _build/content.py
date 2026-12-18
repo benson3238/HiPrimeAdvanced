@@ -5,8 +5,8 @@ MEDIA_URL = "https://www.ctee.com.tw/news/20260312701411-431202"
 HIPRADV_URL = "https://hipradv.com/"
 SITE = "https://cnxpwr.com"
 UPDATED = "2026-12-14"
-PAGE_UPDATED = dict.fromkeys(('home', 'applications', 'uav-power'), '2026-12-16')
-PAGE_UPDATED.update(home='2026-12-17', about='2026-12-17', news='2026-12-17')
+PAGE_UPDATED = dict.fromkeys(('home','about','products','technology','applications','news','charging','contact'), '2026-12-18')
+PAGE_UPDATED['uav-power'] = '2026-12-16'
 
 # B03：Benson 於 2026-12-14 確認。最大輸出持續時間尚待確認。
 GENERATOR_MODEL = "H-3"
@@ -343,26 +343,26 @@ row('explore','探索產品','Explore products','製品を見る')
 row('six','產品與解決方案','Products & services','製品・ソリューション')
 row('more','查看全部','View all','一覧を見る')
 row('illustration','示意圖','Illustration','イメージ')
-row('chooser',['氫燃料電池發電機','移動式氫能充電樁','X8 共軸八軸無人機'],['Fuel cell generator','Mobile charging station','X8 coaxial octocopter'],['水素燃料電池発電機','移動式充電設備','X8 同軸8ローター機'])
-row('alt',['氫燃料電池發電機外觀','戶外氫能微電網機櫃','台北能源展會場','白黑色移動充電樁與透明視窗','無刷馬達組裝情境','X8 共軸八軸氫能無人機正面'],['Fuel cell generator enclosure','Outdoor microgrid cabinets','Energy Taiwan venue','Mobile charger with a transparent front panel','Brushless motor assembly illustration','Front view of a hydrogen-powered coaxial X8'],['水素燃料電池発電機の外観','屋外マイクログリッド設備','台湾国際スマートエネルギー展の会場','透明窓のある移動式充電設備','ブラシレスモーターの組立イメージ','水素を動力とする同軸8ローター機の正面'])
-row('names',['氫燃料電池發電機','氫能微電網與客製能源整合','氫能設備租賃服務','移動式氫能充電樁','無人機無刷馬達','無人機氫燃料電池動力模組'],list(LABEL.values()),['水素燃料電池発電機','水素マイクログリッドと個別設計','水素発電設備レンタル','移動式水素発電充電ステーション','ドローン用ブラシレスモーター','ドローン用水素燃料電池動力モジュール'])
+row('chooser',['氫燃料電池發電機','HC-5000 移動式氫能充電樁','X8 共軸八軸無人機'],['Fuel cell generator','HC-5000 mobile charging station','X8 coaxial octocopter'],['水素燃料電池発電機','HC-5000 移動式充電設備','X8 同軸8ローター機'])
+row('alt',['氫燃料電池發電機外觀','戶外氫能微電網機櫃','台北能源展會場','HC-5000 移動式氫能充電樁的黑白機身與透明視窗','無刷馬達組裝情境','X8 共軸八軸氫能無人機正面'],['Fuel cell generator enclosure','Outdoor microgrid cabinets','Energy Taiwan venue','HC-5000 mobile hydrogen charging station with a transparent front panel','Brushless motor assembly illustration','Front view of a hydrogen-powered coaxial X8'],['水素燃料電池発電機の外観','屋外マイクログリッド設備','台湾国際スマートエネルギー展の会場','透明窓のある HC-5000 移動式水素充電ステーション','ブラシレスモーターの組立イメージ','水素を動力とする同軸8ローター機の正面'])
+row('names',['氫燃料電池發電機','氫能微電網與客製能源整合','氫能設備租賃服務','HC-5000 5kW 移動式氫能充電樁','無人機無刷馬達','無人機氫燃料電池動力模組'],[('HC-5000 5kW ' + name) if key == 'charging' else name for key, name in LABEL.items()],['水素燃料電池発電機','水素マイクログリッドと個別設計','水素発電設備レンタル','HC-5000 5kW 移動式水素充電ステーション','ドローン用ブラシレスモーター','ドローン用水素燃料電池動力モジュール'])
 row('shorts',[
 '從小型可攜式設備到大型工業能源需求，提供不同功率級距的氫能發電解決方案。',
 '結合氫燃料電池、儲能及能源管理系統，為企業規劃客製化能源供應架構。',
 '依照使用期間與用電需求，提供短期、長期及專案型氫能設備租賃評估。',
-'讓能源補給設備跟隨工作現場移動，降低對固定充電設施的依賴。',
+'HC-5000 讓能源補給設備跟隨工作現場移動，降低對固定充電設施的依賴。',
 '提供五款無刷馬達系列，支援多軸無人機、工業載具與客製動力選型。',
 '結合氫燃料電池、緩衝電池及電力管理技術，探索無人機長航時動力應用。'],[
 'Compare portable and industrial fuel cell generators for work sites and backup power.',
 'Plan fuel cell generation, battery storage and energy management around the load at your site.',
 'Assess short-term, long-term and project rentals against your schedule and power needs.',
-'Bring electric charging to field teams working beyond fixed charging infrastructure.',
+'The HC-5000 brings electric charging to field teams working beyond fixed charging infrastructure.',
 'Compare five motor series for multirotor aircraft and industrial platforms.',
 'Explore how a fuel cell, a buffer battery and power management work together on longer missions.'],[
 '可搬型から産業用まで、負荷と現場に適した水素発電設備を検討します。',
 '水素燃料電池、蓄電池、エネルギー管理を組み合わせ、需要に応じた電源構成を設計します。',
 '期間と電力需要に合わせ、短期・長期・案件単位でレンタルを検討します。',
-'固定充電設備のない作業現場に、移動式の充電環境を届けます。',
+'HC-5000 は、固定充電設備のない作業現場に移動式の充電環境を届けます。',
 'マルチコプターや産業用機体向けに、5シリーズから動力を選定します。',
 '水素燃料電池、バッファー用蓄電池、電力管理を組み合わせ、長時間飛行への応用を検討します。'])
 row('taglines',['當電網無法抵達，讓氫能接續電力。','從單一發電設備，進化為完整能源系統。','不必購買設備，也能使用氫能電力。','讓充電設備跟著工作現場移動。','精密製造，從旋轉開始。','讓飛行任務，不再只受限於電池容量。'],['Power where the grid ends.','From one generator to a coordinated energy system.','Access hydrogen power for the time you need it.','Charging that moves with the job.','Precision in every rotation.','Plan flights beyond battery capacity alone.'],['電力網の届かない場所へ、水素の電力を。','単体の発電機から、統合エネルギーシステムへ。','必要な期間だけ、水素の電力を。','現場とともに移動する充電設備。','精密製造は、回転から。','バッテリー容量だけに縛られない飛行へ。'])
@@ -496,14 +496,14 @@ row('story',[
 'Over 16 years of CNC machining, sheet metal fabrication, welding, vacuum components and equipment manufacturing, our parent company, HiPrime Advanced, has learned what it takes to turn a drawing into working equipment.',
 'As hydrogen technology moved into industrial use, we asked how that manufacturing experience could help bring fuel cell power to machinery, mobile equipment and aircraft.',
 'That question led CHONEX into energy and propulsion systems.',
-'Today we work on fuel cell generators, microgrids, mobile charging, UAV motors and hydrogen power units.',
+'Today we work on fuel cell generators, microgrids, HC-5000 mobile charging stations, UAV motors and hydrogen power units.',
 'HiPrime Advanced focuses on precision manufacturing.','CHONEX focuses on energy and propulsion systems.'],[
 '崇瀚動能の歩みは、台湾・台南の製造現場から始まりました。',
 '一つの部品の寸法、溶接部の仕上げ、シール面の精度が、装置全体の動作を左右します。',
 '親会社の上元先進は、16年にわたるCNC精密加工、板金・溶接、真空部品、設備製造を通じて、設計を実機に落とし込む経験を重ねてきました。',
 '新しいエネルギー技術が産業に広がる中、その製造技術を生かし、燃料電池を産業設備、移動体、飛行体の動力にできないかと考えました。',
 'ここから、崇瀚動能のエネルギー・動力システム開発が始まりました。',
-'発電機、マイクログリッド、移動式充電設備からドローン用モーターや水素燃料電池モジュールまで、精密製造とエネルギー技術の融合に取り組んでいます。',
+'発電機、マイクログリッド、HC-5000 移動式水素充電ステーションからドローン用モーターや水素燃料電池モジュールまで、精密製造とエネルギー技術の融合に取り組んでいます。',
 '上元先進は精密製造を担います。','崇瀚動能はエネルギー・動力システムを担います。'])
 row('cooperation','國際交流與合作','International collaboration','国際交流と提携')
 row('gen_intro','以 PEM 氫燃料電池為核心，透過氫氣與氧氣的電化學反應產生電力，使用端不直接排放二氧化碳。','PEM fuel cells generate electricity through an electrochemical reaction between hydrogen and oxygen, with no direct CO₂ emissions at the point of use.','固体高分子形燃料電池（PEM）は水素と酸素の電気化学反応で発電し、使用時に二酸化炭素を直接排出しません。')
@@ -523,7 +523,7 @@ row('rent',['適合展覽、戶外活動、工程臨時供電、設備測試及�
 row('process','租賃流程','Rental process','レンタルの流れ')
 row('steps',['需求確認','負載評估','設備選型','氫氣供應規劃','報價與合約','設備部署','租期服務','設備回收'],['Define needs','Assess load','Select equipment','Plan fuel supply','Quote & contract','Deploy','Provide support','Collect equipment'],['要件確認','負荷評価','機種選定','水素供給計画','見積・契約','設置','期間中の支援','回収'])
 row('rent_quote','租賃報價依設備、租期、氫氣用量、運輸、部署及技術服務條件確認。','Quotes depend on equipment, duration, hydrogen use, transport, deployment and technical support.','機器、期間、水素使用量、輸送、設置、技術支援の条件によりお見積もりします。')
-row('charge_intro','結合氫燃料電池發電、電力轉換、充電控制及移動部署設計，為遠離固定電網的設備提供電力。','A mobile fuel cell system converts hydrogen into electricity and controls charging for equipment away from grid connections.','水素燃料電池発電、電力変換、充電制御を移動型設備に統合し、電力網から離れた機器に給電します。')
+row('charge_intro','HC-5000 結合氫燃料電池發電、電力轉換、充電控制及移動部署設計，為遠離固定電網的設備提供電力。','The HC-5000 mobile fuel cell system converts hydrogen into electricity and controls charging for equipment away from grid connections.','HC-5000 は水素燃料電池発電、電力変換、充電制御を移動型設備に統合し、電力網から離れた機器に給電します。')
 row('charges',['無人機野外作業基地與地面充電','農業與工業巡檢','偏遠工程及戶外設備','緊急救援與通訊支援','客製化移動載具充電'],['UAV field bases and ground charging','Agricultural and industrial inspection','Remote work sites and outdoor equipment','Emergency and communications support','Custom charging for mobile platforms'],['ドローンの屋外拠点と地上充電','農業・産業点検','遠隔工事現場・屋外機器','災害救援・通信支援','移動体向けの個別充電設計'])
 row('flow',['氫氣供應系統','氫燃料電池發電系統','電力轉換與能源管理','儲能緩衝系統（依配置）','充電管理與輸出介面','無人機及其他移動設備'],['Hydrogen supply','Fuel cell generation','Power conversion and energy management','Battery buffer, if specified','Charging control and output interface','UAVs and mobile equipment'],['水素供給','水素燃料電池発電','電力変換・エネルギー管理','蓄電バッファー（構成による）','充電制御・出力端子','ドローン・移動機器'])
 row('charge_note','充電輸出功率、燃料電池額定功率及儲能配置分別評估。詢價時請提供電池規格、充電介面及同時充電的設備數量。','Charging output, rated fuel cell power and battery storage are assessed separately. Send battery specifications, connector type and the number of devices to charge at once.','充電出力、燃料電池の定格出力、蓄電構成は個別に評価します。電池仕様、端子、同時充電台数をお知らせください。')
@@ -590,9 +590,9 @@ ABOUT_ZH = {'title': '關於我們｜崇瀚動能科技 CHONEX POWER',
                                          'body': '輸出功率提升至 '
                                                  '5kW，在維持極致緊湊體積的同時，強化了散熱風道、工業級防護外殼與智能數位監控介面，成為離網施工、緊急救災與大型戶外活動低噪音、零排放的可靠電力心臟。'}]},
                 'charging': {'title': '2026 年 11 月｜打通能源補給最後一哩路',
-                             'model': '首台移動式氫能充電樁（5kW 級距）',
+                             'model': '首台移動式氫能充電樁 HC-5000（5kW 級距）',
                              'story': '2026 年 11 '
-                                      '月，崇瀚動能正式發表第一台移動式氫能充電樁，由母公司上元先進精密製造支持、崇瀚動能完成系統整合，將產品版圖從「空中載具」與「獨立發電」延伸至「移動式能源補給基礎設施」。結合可視化雙儲氫瓶監測、大螢幕智慧控管與標準化充電槍介面，無需依賴繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。'}},
+                                      '月，崇瀚動能正式發表第一台移動式氫能充電樁 HC-5000，由母公司上元先進精密製造支持、崇瀚動能完成系統整合，將產品版圖從「空中載具」與「獨立發電」延伸至「移動式能源補給基礎設施」。結合可視化雙儲氫瓶監測、大螢幕智慧控管與標準化充電槍介面，無需依賴繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。'}},
  'images': [{'filename': '工商時報_第一代4kW無人機與3kW發電機合照.jpg',
              'alt': '工商時報報導紀錄中的第一代 4kW 多軸氫能無人機與 3kW 氫能發電機合照',
              'caption': '圖／工商時報報導紀錄：台灣首台 4kW 多軸氫能無人機與 3kW 氫能發電機',
@@ -609,14 +609,14 @@ ABOUT_ZH = {'title': '關於我們｜崇瀚動能科技 CHONEX POWER',
              'label': '地面 / H2-5000',
              'index': '03'},
             {'filename': '5kW移動式氫能充電樁.jpeg',
-             'alt': '崇瀚動能首台移動式氫能充電樁，5kW 級距',
-             'caption': '崇瀚動能首台移動式氫能充電樁（5kW 級距）',
-             'label': '移動式氫能充電樁',
+             'alt': '崇瀚動能首台移動式氫能充電樁 HC-5000，5kW 級距',
+             'caption': '崇瀚動能首台移動式氫能充電樁 HC-5000（5kW 級距）',
+             'label': 'HC-5000 移動式氫能充電樁',
              'index': '04'}],
  'values': {'title': '我們的核心價值',
             'items': [{'title': '半導體級工藝底蘊：',
                        'body': '從一顆精密閥件到整機結構，承襲母體團隊 16 年精密製造與高氣密品管標準，將工業級可靠度注入每一套氫能系統。'},
-                      {'title': '快速迭代的工程實力：', 'body': '從 4kW 到 6kW、從發電機到移動式充電樁，我們以實戰需求驅動每一次技術升級，拒絕停留在紙上談兵。'},
+                      {'title': '快速迭代的工程實力：', 'body': '從 4kW 到 6kW、從發電機到 HC-5000 移動式充電樁，我們以實戰需求驅動每一次技術升級，拒絕停留在紙上談兵。'},
                       {'title': '全場景氫能生態系：', 'body': '串聯「發電、儲能、補能、飛行」，為企業、工業場域與政府單位提供真正可落地的氫能解決方案。'}]},
  'contact': {'title': '準備好迎接無續航焦慮的潔淨動力了嗎？',
              'body': '無論是重載氫能無人機專案合作、企業低碳備援電力規劃，或客製化氫能系統整合，歡迎隨時與崇瀚動能工程團隊聯繫，一同開啟氫能動力的新篇章。',
@@ -649,8 +649,8 @@ ABOUT_MILESTONES = {
                                  'body': 'Output rises to 5kW in a compact body, with improved cooling airflow, an industrial-grade protective enclosure and a digital monitoring interface. It supplies low-noise power with no direct CO₂ emissions at the point of use for off-grid construction, emergency response and large outdoor events.'}]},
         'charging': {'label': '2026.11 / MOBILE ENERGY SUPPLY',
                      'title': 'November 2026: Closing the last mile of energy supply',
-                     'model': 'Our first mobile hydrogen charging station (5kW class)',
-                     'story': 'In November 2026, CHONEX launched its first mobile hydrogen charging station. Supported by precision manufacturing at parent company HiPrime Advanced and integrated by CHONEX, it extends our range from aerial vehicles and standalone generation to mobile energy-supply infrastructure. Visible pressure monitoring for dual hydrogen cylinders, a large smart-control display and a standard charging connector let it charge electric vehicles, drone fleets and temporary sites on demand, without waiting for fixed grid upgrades.'},
+                     'model': 'HC-5000, our first mobile hydrogen charging station (5kW class)',
+                     'story': 'In November 2026, CHONEX launched the HC-5000, its first mobile hydrogen charging station. Supported by precision manufacturing at parent company HiPrime Advanced and integrated by CHONEX, it extends our range from aerial vehicles and standalone generation to mobile energy-supply infrastructure. Visible pressure monitoring for dual hydrogen cylinders, a large smart-control display and a standard charging connector let it charge electric vehicles, drone fleets and temporary sites on demand, without waiting for fixed grid upgrades.'},
         'images': [{'alt': 'First-generation 4kW hydrogen UAV and 3kW hydrogen fuel cell generator',
                     'caption': 'From Commercial Times coverage: first-generation 4kW hydrogen multirotor and 3kW hydrogen fuel cell generator',
                     'label': 'Generation 1: hydrogen flight and power'},
@@ -660,9 +660,9 @@ ABOUT_MILESTONES = {
                    {'alt': 'H2-5000 5kW portable hydrogen fuel cell generator',
                     'caption': 'H2-5000 5kW portable hydrogen fuel cell generator',
                     'label': 'On the ground / H2-5000'},
-                   {'alt': '5kW mobile hydrogen charging station',
-                    'caption': "CHONEX's first mobile hydrogen charging station (5kW class)",
-                    'label': 'Mobile hydrogen charging station'}]},
+                   {'alt': 'HC-5000 5kW mobile hydrogen charging station',
+                    'caption': "HC-5000, CHONEX's first mobile hydrogen charging station (5kW class)",
+                    'label': 'HC-5000 mobile hydrogen charging station'}]},
  'ja': {'eyebrow': 'ENGINEERING EVOLUTION',
         'title': '研究開発のマイルストーン',
         'intro': '実験室のデータにとどまらず、世代ごとの迅速な改良を重ね、水素動力を実際の産業・商用の現場へ一歩ずつ広げてきました。',
@@ -684,8 +684,8 @@ ABOUT_MILESTONES = {
                                  'body': '出力を5kWに高めつつコンパクトな筐体を維持し、冷却風路、産業用保護筐体、デジタル監視インターフェースを強化しました。使用時にCO₂を直接排出しない低騒音の電源として、オフグリッドの工事現場、緊急災害対応、大型屋外イベントに対応します。'}]},
         'charging': {'label': '2026.11 / 移動式エネルギー補給',
                      'title': '2026年11月｜エネルギー補給のラストワンマイルをつなぐ',
-                     'model': '崇瀚動能初の移動式水素充電ステーション（5kW級）',
-                     'story': '2026年11月、崇瀚動能は初の移動式水素充電ステーションを発表しました。親会社である上元先進の精密製造と崇瀚動能のシステム統合により、製品領域を「飛行体」と「単独発電」から「移動式エネルギー補給インフラ」へ広げています。水素容器2本の圧力可視化、大型スマート制御画面、標準化された充電コネクターを備え、固定式の電力網増強を待たずに、電動車両、ドローン群、仮設現場へ必要な場所で充電を提供します。'},
+                     'model': '崇瀚動能初の移動式水素充電ステーション HC-5000（5kW級）',
+                     'story': '2026年11月、崇瀚動能は初の移動式水素充電ステーション「HC-5000」を発表しました。親会社である上元先進の精密製造と崇瀚動能のシステム統合により、製品領域を「飛行体」と「単独発電」から「移動式エネルギー補給インフラ」へ広げています。水素容器2本の圧力可視化、大型スマート制御画面、標準化された充電コネクターを備え、固定式の電力網増強を待たずに、電動車両、ドローン群、仮設現場へ必要な場所で充電を提供します。'},
         'images': [{'alt': '第1世代4kW水素ドローンと3kW水素燃料電池発電機',
                     'caption': '工商時報の報道より：第1世代4kW水素マルチロータードローンと3kW水素燃料電池発電機',
                     'label': '第1世代：水素による飛行と発電'},
@@ -695,9 +695,9 @@ ABOUT_MILESTONES = {
                    {'alt': 'H2-5000 5kW可搬型水素燃料電池発電機',
                     'caption': 'H2-5000 5kW可搬型水素燃料電池発電機',
                     'label': '地上 / H2-5000'},
-                   {'alt': '5kW移動式水素充電ステーション',
-                    'caption': '崇瀚動能初の移動式水素充電ステーション（5kW級）',
-                    'label': '移動式水素充電ステーション'}]}}
+                   {'alt': 'HC-5000 5kW移動式水素充電ステーション',
+                    'caption': '崇瀚動能初の移動式水素充電ステーション HC-5000（5kW級）',
+                    'label': 'HC-5000 移動式水素充電ステーション'}]}}
 
 
 # 2026-12-17: complete suite copy confirmed by the user for public release.
@@ -726,7 +726,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                                      '內建智能數位監控介面，操作直覺且具備多重安全防護']},
                      {'id': 'mobile-5kw',
                       'title': '打破電網限制的能源站',
-                      'model': '移動式氫能充電樁（5kW 級距）',
+                      'model': 'HC-5000（5kW 移動式氫能充電樁）',
                       'filename': '5kW移動式氫能充電樁.jpeg',
                       'intro': '串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。',
                       'highlights': ['整合可視化雙儲氫瓶壓力監測，即時掌握剩餘能源狀態',
@@ -750,7 +750,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                           'title': 'PEMFC 質子交換膜燃料電池',
                           'tag': '快速啟停・高機動',
                           'features': '低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應極為靈敏。',
-                          'uses': 'CHONEX FC-6000 氫能無人機、H2-5000 可攜式發電機、5kW 移動式氫能充電樁、災區與工地應急電源。'},
+                          'uses': 'CHONEX FC-6000 氫能無人機、H2-5000 可攜式發電機、HC-5000 5kW 移動式氫能充電樁、災區與工地應急電源。'},
                          {'id': 'sofc',
                           'code': 'SOFC',
                           'title': 'SOFC 固態氧化物燃料電池',
@@ -797,7 +797,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                           'filename': '高單價工業與能源巡檢.jpg'},
                          {'id': 'construction',
                           'title': '企業 ESG 與重型綠色工地',
-                          'subtitle': '80kW 扛下主力負載，5kW 充電樁隨推隨充',
+                          'subtitle': '80kW 扛下主力負載，HC-5000 5kW 充電樁隨推隨充',
                           'filename': '企業ESG與重型綠色工地.jpg'},
                          {'id': 'agriculture',
                           'title': '農漁牧業高價值備援',
@@ -865,7 +865,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                       'id': 'h2-5000',
                       'filename': 'H2-5000_5kW發電機.jpeg'},
                      {'title': 'An energy station beyond grid constraints',
-                      'model': 'Mobile hydrogen charging station (5kW class)',
+                      'model': 'HC-5000 (5kW mobile hydrogen charging station)',
                       'intro': 'Connect generation, storage and last-mile charging without a lengthy fixed-grid '
                                'expansion application. Deliver clean, mobile charging for electric '
                                'vehicles, drone fleets and temporary sites.',
@@ -903,7 +903,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                           'tag': 'Rapid start/stop · Mobile clean power',
                           'features': 'Low-temperature rapid startup, compact size and no direct CO₂ emissions—only '
                                       'water—with highly responsive output under rapidly changing loads.',
-                          'uses': 'CHONEX FC-6000 hydrogen UAVs, H2-5000 portable generators, 5kW mobile hydrogen '
+                          'uses': 'CHONEX FC-6000 hydrogen UAVs, H2-5000 portable generators, HC-5000 5kW mobile hydrogen '
                                   'chargers, and emergency power for disaster areas and construction sites.',
                           'id': 'pemfc',
                           'code': 'PEMFC'},
@@ -969,7 +969,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                           'id': 'inspection',
                           'filename': '高單價工業與能源巡檢.jpg'},
                          {'title': 'Corporate ESG and heavy green construction',
-                          'subtitle': '80kW supports primary loads while 5kW chargers move wherever charging is needed',
+                          'subtitle': '80kW supports primary loads while HC-5000 5kW chargers move wherever charging is needed',
                           'id': 'construction',
                           'filename': '企業ESG與重型綠色工地.jpg'},
                          {'title': 'High-value agricultural and aquaculture backup',
@@ -1028,7 +1028,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                       'id': 'h2-5000',
                       'filename': 'H2-5000_5kW發電機.jpeg'},
                      {'title': '電力網の制約を越えるエネルギー拠点',
-                      'model': '移動式水素充電ステーション（5kW級）',
+                      'model': 'HC-5000（5kW移動式水素充電ステーション）',
                       'intro': '発電・蓄電・充電のラストワンマイルを接続。固定式電力網の煩雑な増強申請を行わずに、電動車両、ドローン群、仮設現場へ、移動して充電できるクリーンな電力を提供します。',
                       'highlights': ['水素容器2本の圧力を可視化し、残りのエネルギーをリアルタイムで把握',
                                      '大型スマート制御画面と標準化した充電コネクターで、簡単かつ迅速に操作',
@@ -1050,7 +1050,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
         'technologies': [{'title': 'PEMFC 固体高分子形燃料電池',
                           'tag': '迅速な起動停止・機動的なクリーン電源',
                           'features': '低温で迅速に起動し、コンパクトで、使用時にCO₂を直接排出せず水のみを排出。急激な負荷変動にも極めて高い応答性を備えます。',
-                          'uses': 'CHONEX FC-6000水素ドローン、H2-5000可搬型発電機、5kW移動式水素充電ステーション、被災地・建設現場の緊急電源。',
+                          'uses': 'CHONEX FC-6000水素ドローン、H2-5000可搬型発電機、HC-5000 5kW移動式水素充電ステーション、被災地・建設現場の緊急電源。',
                           'id': 'pemfc',
                           'code': 'PEMFC'},
                          {'title': 'SOFC 固体酸化物形燃料電池',
@@ -1096,7 +1096,7 @@ SYNC_CONTENT = {'zh': {'productsTitle': '我們不跟電網比一度電多少錢
                           'id': 'inspection',
                           'filename': '高單價工業與能源巡檢.jpg'},
                          {'title': '企業ESGと大型グリーン建設現場',
-                          'subtitle': '80kWが主要負荷を担い、5kW充電設備は必要な場所へ移動',
+                          'subtitle': '80kWが主要負荷を担い、HC-5000 5kW充電設備は必要な場所へ移動',
                           'id': 'construction',
                           'filename': '企業ESG與重型綠色工地.jpg'},
                          {'title': '農林水産・畜産の重要設備バックアップ',
@@ -1135,13 +1135,12 @@ for language, data in SYNC_CONTENT.items():
 
 # Independent overview routes; detailed catalog and inquiry options keep their six categories.
 OVERVIEW_META = {
- 'zh': ('產品與解決方案｜崇瀚動能 CHONEX', 'CHONEX FC-6000、H2-5000、移動式氫能充電樁與 H2-80K 四大核心動力系統。', '核心技術與能源轉化路線｜崇瀚動能 CHONEX', 'PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。'),
- 'en': ('Products & Solutions | CHONEX POWER', 'Four core power systems: CHONEX FC-6000, H2-5000, mobile hydrogen charging and H2-80K.', 'Technology & Energy Pathways | CHONEX POWER', 'PEMFC, SOFC, SOFC + PEMFC hybrid systems and ammonia cracking for hydrogen production.'),
- 'ja': ('製品・ソリューション｜CHONEX POWER', 'CHONEX FC-6000、H2-5000、移動式水素充電設備、H2-80Kの4つの動力システム。', 'コア技術・エネルギー変換｜CHONEX POWER', 'PEMFC、SOFC、SOFC＋PEMFC複合システム、アンモニア分解による水素製造。')}
+ 'zh': ('產品與解決方案｜崇瀚動能 CHONEX', 'CHONEX FC-6000、H2-5000、HC-5000 移動式氫能充電樁與 H2-80K 四大核心動力系統。', '核心技術與能源轉化路線｜崇瀚動能 CHONEX', 'PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。'),
+ 'en': ('Products & Solutions | CHONEX POWER', 'Four core power systems: CHONEX FC-6000, H2-5000, HC-5000 mobile hydrogen charging stations and H2-80K.', 'Technology & Energy Pathways | CHONEX POWER', 'PEMFC, SOFC, SOFC + PEMFC hybrid systems and ammonia cracking for hydrogen production.'),
+ 'ja': ('製品・ソリューション｜CHONEX POWER', 'CHONEX FC-6000、H2-5000、HC-5000 移動式水素充電ステーション、H2-80Kの4つの動力システム。', 'コア技術・エネルギー変換｜CHONEX POWER', 'PEMFC、SOFC、SOFC＋PEMFC複合システム、アンモニア分解による水素製造。')}
 for language, values in OVERVIEW_META.items():
     T[language]['pages']['products'] = dict(title=values[0], desc=values[1])
     T[language]['pages']['technology'] = dict(title=values[2], desc=values[3])
-PAGE_UPDATED.update(products='2026-12-17', technology='2026-12-17')
 
 
 # 2026-12-17: Application wall B, exact user copy and localized equivalents.
@@ -1152,7 +1151,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                  '12 大關鍵場域。',
         'cards': [{'title': '災難救援與社區微電網 ↗',
                    'subtitle': '斷路斷電時，80kW 進駐即點亮災區與生命線。',
-                   'equipment': 'H2-80K／H2-5000／移動式氫能充電樁',
+                   'equipment': 'H2-80K／H2-5000／HC-5000 移動式氫能充電樁',
                    'id': 'disaster',
                    'filename': '災難救援與社區微電網.jpg',
                    'targetPage': 'products',
@@ -1187,8 +1186,8 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetPage': 'products',
                    'targetAnchor': '#system-fc-6000'},
                   {'title': '企業 ESG 與重型綠色工地 ↗',
-                   'subtitle': '80kW 扛下主力負載，5kW 充電樁隨推隨充，免拉臨時電線。',
-                   'equipment': 'H2-80K／5kW 移動式氫能充電樁',
+                   'subtitle': '80kW 扛下主力負載，HC-5000 5kW 充電樁隨推隨充，免拉臨時電線。',
+                   'equipment': 'H2-80K／HC-5000 5kW 移動式氫能充電樁',
                    'id': 'construction',
                    'filename': '企業ESG與重型綠色工地.jpg',
                    'targetPage': 'products',
@@ -1230,7 +1229,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetAnchor': '#technology-ammonia'},
                   {'title': '電動車與道路救援 ↗',
                    'subtitle': '偏鄉沒電顧路，免拖吊直接現場補電。',
-                   'equipment': '5kW 移動式氫能充電樁',
+                   'equipment': 'HC-5000 5kW 移動式氫能充電樁',
                    'id': 'roadside',
                    'filename': '電動車與道路救援.jpg',
                    'targetPage': 'products',
@@ -1247,7 +1246,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                  'swaps consume too much labor, these are 12 settings where hydrogen makes the difference.',
         'cards': [{'title': 'Disaster relief and community microgrids ↗',
                    'subtitle': 'When roads and power fail, deploy 80kW to restore light and essential services.',
-                   'equipment': 'H2-80K / H2-5000 / Mobile hydrogen charging',
+                   'equipment': 'H2-80K / H2-5000 / HC-5000 mobile hydrogen charging station',
                    'id': 'disaster',
                    'filename': '災難救援與社區微電網.jpg',
                    'targetPage': 'products',
@@ -1284,9 +1283,9 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetPage': 'products',
                    'targetAnchor': '#system-fc-6000'},
                   {'title': 'Corporate ESG and heavy green construction ↗',
-                   'subtitle': '80kW supports primary loads while 5kW chargers move into position, without '
+                   'subtitle': '80kW supports primary loads while HC-5000 5kW chargers move into position, without '
                                'temporary power cables.',
-                   'equipment': 'H2-80K / 5kW mobile hydrogen charging',
+                   'equipment': 'H2-80K / HC-5000 5kW mobile hydrogen charging station',
                    'id': 'construction',
                    'filename': '企業ESG與重型綠色工地.jpg',
                    'targetPage': 'products',
@@ -1331,7 +1330,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetAnchor': '#technology-ammonia'},
                   {'title': 'Electric vehicles and roadside assistance ↗',
                    'subtitle': 'Restore power on site in remote areas without towing a stranded vehicle.',
-                   'equipment': '5kW mobile hydrogen charging',
+                   'equipment': 'HC-5000 5kW mobile hydrogen charging station',
                    'id': 'roadside',
                    'filename': '電動車與道路救援.jpg',
                    'targetPage': 'products',
@@ -1351,7 +1350,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
         'intro': '世界の水素先進国の実践に学び、水素を安価な家庭用電力網と直接競わせるのではなく、「停電損失が電気代を大幅に上回る」「送電線の接続に時間がかかる」「騒音・排気ガスが規制に適合しない」「電池交換の往復に人手と費用がかかる」場面に活用します。水素が真価を発揮する12の重要な用途をご紹介します。',
         'cards': [{'title': '災害救援と地域マイクログリッド ↗',
                    'subtitle': '道路・電力の途絶時に80kWを投入し、被災地とライフラインを照らす。',
-                   'equipment': 'H2-80K／H2-5000／移動式水素充電設備',
+                   'equipment': 'H2-80K／H2-5000／HC-5000 移動式水素充電ステーション',
                    'id': 'disaster',
                    'filename': '災難救援與社區微電網.jpg',
                    'targetPage': 'products',
@@ -1386,8 +1385,8 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetPage': 'products',
                    'targetAnchor': '#system-fc-6000'},
                   {'title': '企業ESGと大型グリーン建設現場 ↗',
-                   'subtitle': '80kWが主要負荷を担い、5kW充電設備は必要な場所へ移動。仮設電線も不要。',
-                   'equipment': 'H2-80K／5kW移動式水素充電設備',
+                   'subtitle': '80kWが主要負荷を担い、HC-5000 5kW充電設備は必要な場所へ移動。仮設電線も不要。',
+                   'equipment': 'H2-80K／HC-5000 5kW移動式水素充電ステーション',
                    'id': 'construction',
                    'filename': '企業ESG與重型綠色工地.jpg',
                    'targetPage': 'products',
@@ -1429,7 +1428,7 @@ APPLICATION_B = {'brand': 'CHONEX POWER | 崇瀚動能',
                    'targetAnchor': '#technology-ammonia'},
                   {'title': '電気自動車とロードサービス ↗',
                    'subtitle': '地方での電欠にも、けん引せず現場で直接充電。',
-                   'equipment': '5kW移動式水素充電設備',
+                   'equipment': 'HC-5000 5kW移動式水素充電ステーション',
                    'id': 'roadside',
                    'filename': '電動車與道路救援.jpg',
                    'targetPage': 'products',
@@ -1453,7 +1452,7 @@ for language, values in {
 # 2026-12-17: complete six-item News copy supplied by the user.
 NEWS_CONTENT = {'zh': {'label': 'NEWS',
         'title': '最新消息與技術實績',
-        'intro': '從國際展會交流、日本買家來訪、實機試飛報導，到第二代氫能產品線與移動充電樁發表，回顧崇瀚動能的研發與合作紀錄。',
+        'intro': '從國際展會交流、日本買家來訪、實機試飛報導，到第二代氫能產品線與 HC-5000 移動式氫能充電樁發表，回顧崇瀚動能的研發與合作紀錄。',
         'items': [{'date': '2026-12',
                    'category': '技術里程碑',
                    'title': '產品線全面邁入第二代，佈局 80kW～MW 級與 SOFC 雙軌架構',
@@ -1465,10 +1464,10 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
                    'placeholder': '概念圖預留'},
                   {'date': '2026-11',
                    'category': '產品發表',
-                   'title': '首台 5kW 移動式氫能充電樁正式發表',
-                   'body': '由母公司上元先進精密製造支持、崇瀚動能完成系統整合，推出整合可視化雙儲氫瓶壓力監測與大螢幕智慧控管介面的移動式氫能充電樁，打通無電網工地、道路救援與臨時場域的最後一哩補能。',
+                   'title': '首台 5kW 移動式氫能充電樁 HC-5000 正式發表',
+                   'body': '由母公司上元先進精密製造支持、崇瀚動能完成系統整合，推出整合可視化雙儲氫瓶壓力監測與大螢幕智慧控管介面的 HC-5000 移動式氫能充電樁，打通無電網工地、道路救援與臨時場域的最後一哩補能。',
                    'filename': '5kW移動式氫能充電樁.jpeg',
-                   'alt': '5kW 移動式氫能充電樁',
+                   'alt': 'HC-5000 5kW 移動式氫能充電樁',
                    'placeholder': '圖片預留'},
                   {'date': '2026-10',
                    'category': '展會紀錄',
@@ -1502,13 +1501,13 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
                    'placeholder': '圖片預留'}],
         'contactLabel': 'CONTACT',
         'contactTitle': '技術詢價與合作洽談',
-        'contactIntro': '請提供使用地點、負載需求、使用期間或感興趣的機型（如 CHONEX FC-6000、H2-5000、5kW 移動式充電樁或 H2-80K），方便工程團隊為您快速評估。',
+        'contactIntro': '請提供使用地點、負載需求、使用期間或感興趣的機型（如 CHONEX FC-6000、H2-5000、HC-5000 5kW 移動式氫能充電樁或 H2-80K），方便工程團隊為您快速評估。',
         'actions': ['設備採購 ↗', '設備租賃 ↗', '客製化能源專案 ↗', 'OEM／ODM 合作 ↗', '國際代理與通路合作 ↗']},
  'en': {'label': 'NEWS',
         'title': 'News & technical achievements',
         'intro': 'Explore CHONEX research and cooperation milestones, from international exhibitions, Japanese '
                  'buyer visits and reported flight tests to our second-generation hydrogen product line and '
-                 'mobile charging launches.',
+                 'the launch of the HC-5000 mobile hydrogen charging station.',
         'items': [{'category': 'Technical milestone',
                    'title': 'Second-generation products and plans for 80kW-to-MW systems with PEMFC and SOFC '
                             'pathways',
@@ -1522,13 +1521,13 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
                    'date': '2026-12',
                    'filename': 'H2-80K與第二代產品線概念圖.jpg'},
                   {'category': 'Product launch',
-                   'title': 'First 5kW mobile hydrogen charging station officially launched',
+                   'title': 'CHONEX launches the HC-5000, its first 5kW mobile hydrogen charging station',
                    'body': 'Supported by precision manufacturing at parent company HiPrime Advanced and '
-                           'integrated by CHONEX, the mobile hydrogen charging station combines visible pressure '
+                           'integrated by CHONEX, the HC-5000 mobile hydrogen charging station combines visible pressure '
                            'monitoring for dual hydrogen cylinders with a large smart-control display. It closes '
                            'the last-mile charging gap at off-grid construction sites, roadside assistance '
                            'locations and temporary sites.',
-                   'alt': '5kW mobile hydrogen charging station',
+                   'alt': 'HC-5000 5kW mobile hydrogen charging station',
                    'placeholder': 'Image placeholder',
                    'date': '2026-11',
                    'filename': '5kW移動式氫能充電樁.jpeg'},
@@ -1573,7 +1572,7 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
         'contactLabel': 'CONTACT',
         'contactTitle': 'Technical inquiries and cooperation',
         'contactIntro': 'Share your location, load requirements, operating period or the model you are interested '
-                        'in—such as CHONEX FC-6000, H2-5000, 5kW mobile charging or H2-80K—to help our '
+                        'in—such as CHONEX FC-6000, H2-5000, the HC-5000 5kW mobile charging station or H2-80K—to help our '
                         'engineering team assess your request quickly.',
         'actions': ['Equipment purchase ↗',
                     'Equipment rental ↗',
@@ -1582,7 +1581,7 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
                     'International distribution and channel partnerships ↗']},
  'ja': {'label': 'NEWS',
         'title': 'ニュース・技術実績',
-        'intro': '国際展示会での交流、日本のバイヤーの来訪、実機飛行試験の報道から、第2世代の水素製品ラインと移動式充電設備の発表まで、崇瀚動能の研究開発・協力の歩みをご紹介します。',
+        'intro': '国際展示会での交流、日本のバイヤーの来訪、実機飛行試験の報道から、第2世代の水素製品ラインと移動式水素充電ステーション「HC-5000」の発表まで、崇瀚動能の研究開発・協力の歩みをご紹介します。',
         'items': [{'category': '技術マイルストーン',
                    'title': '製品ラインが第2世代へ。80kW～MW級とSOFCの2方式構成を計画',
                    'body': '第1世代の4kWドローンと3kW発電機に続き、CHONEX '
@@ -1592,9 +1591,9 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
                    'date': '2026-12',
                    'filename': 'H2-80K與第二代產品線概念圖.jpg'},
                   {'category': '製品発表',
-                   'title': '初の5kW移動式水素充電ステーションを正式発表',
-                   'body': '親会社である上元先進の精密製造と崇瀚動能のシステム統合により、水素容器2本の圧力可視化と大型スマート制御画面を備えた移動式水素充電ステーションを発表。電力網のない工事現場、ロードサービス、仮設現場のラストワンマイル充電をつなぎます。',
-                   'alt': '5kW移動式水素充電ステーション',
+                   'title': '初の5kW移動式水素充電ステーション「HC-5000」を正式発表',
+                   'body': '親会社である上元先進の精密製造と崇瀚動能のシステム統合により、水素容器2本の圧力可視化と大型スマート制御画面を備えた移動式水素充電ステーション「HC-5000」を発表。電力網のない工事現場、ロードサービス、仮設現場のラストワンマイル充電をつなぎます。',
+                   'alt': 'HC-5000 5kW移動式水素充電ステーション',
                    'placeholder': '画像予定位置',
                    'date': '2026-11',
                    'filename': '5kW移動式氫能充電樁.jpeg'},
@@ -1631,7 +1630,7 @@ NEWS_CONTENT = {'zh': {'label': 'NEWS',
         'contactLabel': 'CONTACT',
         'contactTitle': '技術相談・協力に関するお問い合わせ',
         'contactIntro': '使用場所、負荷要件、使用期間、ご関心のある機種（CHONEX '
-                        'FC-6000、H2-5000、5kW移動式充電設備、H2-80Kなど）をお知らせください。技術チームが迅速に評価します。',
+                        'FC-6000、H2-5000、HC-5000 5kW移動式水素充電ステーション、H2-80Kなど）をお知らせください。技術チームが迅速に評価します。',
         'actions': ['設備購入 ↗', '設備レンタル ↗', '個別エネルギー案件 ↗', 'OEM／ODM協力 ↗', '海外代理店・販売パートナー ↗']}}
 for language, data in NEWS_CONTENT.items():
     T[language]['news_h'] = data['title']
@@ -1644,22 +1643,22 @@ for language, data in NEWS_CONTENT.items():
 HOME = {
     'zh': {
         'title': 'CHONEX POWER | 崇瀚動能｜氫能發電、移動充電與重載無人機',
-        'desc': '崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC，提供 5kW 可攜式發電、移動充電、6kW 重載無人機與 80kW～MW 級工業備援。',
+        'desc': '崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC，提供 5kW 可攜式發電、HC-5000 移動式氫能充電樁、6kW 重載無人機與 80kW～MW 級工業備援。',
         'heading': ('從地面到天空，讓氫能', '成為真正可用的力量。'),
         'intro': '我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」。崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC 雙燃料電池技術、電力控制與儲供氫架構，提供從 5kW 可攜式發電、6kW 重載無人機，到 80kW～MW 級工業備援的完整氫能動力系統。',
         'buttons': ('探索四大主力產品 ↓', '預約技術詢價 ↗'),
         'select': '切換主視覺產品',
         'preview': (('CHONEX FC-6000', '（6kW 八軸重載氫能無人機）'), ('H2-5000', '（5kW 可攜式氫能發電機）'),
-                    ('5kW', ' 移動式氫能充電樁'), ('H2-80K', '（80kW～MW 級大型氫能發電機組）')),
+                    ('HC-5000', '（5kW 移動式氫能充電樁）'), ('H2-80K', '（80kW～MW 級大型氫能發電機組）')),
         'productsIntro': '當停電損失遠高於電費、電網擴容緩不濟急，或場域對噪音與零廢氣有嚴格要求時，氫能是值得優先評估的方案。',
         'largeIntro': '採模組化、即插即用架構設計，支援 PEMFC 與 SOFC 雙技術路線，專為 AI 資料中心與半導體備援、大型重型工地、冷鏈倉儲與災區微電網打造，為重視低噪音、無黑煙的場域提供柴油發電機組以外的備援電力選項。',
         'details': ('查看產品詳情 →','查看整合方案 →'),
         'servicesTitle': '專案租賃服務與關鍵動力零組件',
-        'rental': ('氫能設備租賃服務', '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與移動充電樁租賃服務，讓企業與展演主辦方輕鬆導入低噪音的潔淨電力。', '短期租賃 · 長期租賃 · 專案整合', '查看租賃方式 →'),
+        'rental': ('氫能設備租賃服務', '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與 HC-5000 移動式氫能充電樁租賃服務，讓企業與展演主辦方輕鬆導入低噪音的潔淨電力。', '短期租賃 · 長期租賃 · 專案整合', '查看租賃方式 →'),
         'motor': ('無人機無刷馬達系列（5 款工業級動力選型）', '自主開發與精密製造五款高效率無刷馬達系列，已於日本京都展會進行實機運轉展示，支援多軸無人機、重載工業載具與 OEM／ODM 客製化動力整合。', '查看馬達規格 →'),
         'technologyIntro': '崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解產氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的氫能動力配置。',
         'technology': (
-            ('低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應靈敏。', 'CHONEX FC-6000 無人機、H2-5000 可攜式發電機、5kW 移動式充電樁、工地與災區應急電源。'),
+            ('低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應靈敏。', 'CHONEX FC-6000 無人機、H2-5000 可攜式發電機、HC-5000 5kW 移動式氫能充電樁、工地與災區應急電源。'),
             ('高發電效率且燃料彈性大（適用氫氣、天然氣、生質氣／沼氣），可結合餘熱回收實現熱電共生（CHP）或驅動製冷（CCHP 冷熱電三聯供）。', 'H2-80K～MW 級大型發電機組、醫院／飯店／食品廠熱電共生、AI 資料中心與冷鏈倉儲穩定基載。'),
             ('由 SOFC 負責 24 小時高效率穩定基載與餘熱回收，並由 PEMFC 承接瞬間湧現的尖峰負載與應急快速啟動，大幅提升系統動態反應速度與電堆壽命。', '負載劇烈波動的 AI 算力中心、半導體廠區微電網、大型工業園區不斷電核心。'),
             ('以容易常溫液化儲運的「氨（NH₃）」作為氫氣載體，透過現場氨裂解技術即產即用高純度氫氣，大幅降低長距離高壓氫氣鋼瓶運輸與儲存門檻；亦支援農畜牧沼氣轉化發電。', '港口與離島獨立微電網、大型加氫據點、工業園區集中供氫與長期固定式發電系統。')),
@@ -1670,21 +1669,21 @@ HOME = {
         'about': '認識崇瀚動能與品牌理念 →', 'parent': '前往上元先進官網 ↗',
         'contact': '不確定您的場域適合 5kW、80kW 還是 MW 級系統？',
         'consult': '請提供使用地點、負載需求、使用期間或感興趣的機型，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式氫能動力配置。',
-        'footer': ('CHONEX FC-6000 氫能無人機', 'H2-5000 可攜式氫能發電機', '5kW 移動式氫能充電樁', 'H2-80K 大型氫能發電機組', '氫能設備租賃服務', '無人機無刷馬達系列'),
+        'footer': ('CHONEX FC-6000 氫能無人機', 'H2-5000 可攜式氫能發電機', 'HC-5000 5kW 移動式氫能充電樁', 'H2-80K 大型氫能發電機組', '氫能設備租賃服務', '無人機無刷馬達系列'),
     },
     'en': {
         'title': 'Hydrogen Power, Mobile Charging & Heavy-Lift UAVs | CHONEX POWER | 崇瀚動能',
-        'desc': 'CHONEX POWER integrates PEMFC and SOFC technology in Taiwan, from 5kW portable power and mobile charging to 6kW UAVs and 80kW to MW-scale industrial backup.',
+        'desc': 'CHONEX POWER integrates PEMFC and SOFC technology in Taiwan, from 5kW portable power and HC-5000 mobile charging to 6kW UAVs and 80kW to MW-scale industrial backup.',
         'heading': ('Hydrogen power for the ground and the sky.',),
         'intro': 'We solve the problem of having no power when you need it most. Price per kilowatt-hour on the grid tells only part of the story. Drawing on 16 years of precision manufacturing in Taiwan, CHONEX integrates PEMFC and SOFC fuel cells, power controls and hydrogen storage and delivery. Our hydrogen power systems range from 5kW portable generators and 6kW heavy-lift UAVs to 80kW and megawatt-scale industrial backup.',
         'buttons': ('Explore all four systems ↓', 'Request a consultation ↗'),
         'select': 'Choose a system to preview',
-        'preview': (('CHONEX FC-6000','6kW heavy-lift hydrogen octocopter'), ('H2-5000','5kW portable fuel cell generator'), ('5kW','Mobile hydrogen charging station'), ('H2-80K','80kW to MW-scale generation')),
+        'preview': (('CHONEX FC-6000','6kW heavy-lift hydrogen octocopter'), ('H2-5000','5kW portable fuel cell generator'), ('HC-5000','5kW mobile hydrogen charging station'), ('H2-80K','80kW to MW-scale generation')),
         'productsIntro': 'Hydrogen makes sense when downtime costs far more than electricity, grid upgrades take too long, or a site needs quiet power with no exhaust emissions.',
         'largeIntro': 'This modular, plug-and-play system supports PEMFC and SOFC configurations for AI data centers, semiconductor backup, heavy construction, cold storage and disaster recovery microgrids. It offers a quiet, smoke-free backup option alongside conventional diesel generators.',
         'details': ('View product details →','Explore system integration →'),
         'servicesTitle': 'Equipment rental and propulsion components',
-        'rental': ('Hydrogen equipment rental', 'Rent fuel cell generators and mobile chargers by event, construction schedule or power requirement. Short-term, long-term and project rentals make quiet, clean power accessible to companies and event organizers.', 'Short-term · Long-term · Project integration', 'Explore rental options →'),
+        'rental': ('Hydrogen equipment rental', 'Rent fuel cell generators and HC-5000 mobile chargers by event, construction schedule or power requirement. Short-term, long-term and project rentals make quiet, clean power accessible to companies and event organizers.', 'Short-term · Long-term · Project integration', 'Explore rental options →'),
         'motor': ('Five industrial brushless motors for UAVs', 'We develop and manufacture five high-efficiency brushless motors for multirotor UAVs, heavy-duty industrial vehicles and custom OEM/ODM systems. We demonstrated the motors in operation at an exhibition in Kyoto, Japan.', 'View motor specifications →'),
         'technologyIntro': 'CHONEX integrates PEMFC, SOFC, hybrid systems and ammonia cracking to match fuel availability and load profiles with a cost-effective hydrogen power system.',
         'applications': 'Explore 12 industry applications →',
@@ -1694,21 +1693,21 @@ HOME = {
         'about': 'About CHONEX POWER →', 'parent': 'Visit HiPrime Advanced ↗',
         'contact': 'Does your site need 5kW, 80kW or megawatt-scale power?',
         'consult': 'Tell us your location, load, operating period or preferred model. Our engineers will assess which PEMFC, SOFC or hybrid configuration fits your needs at no charge.',
-        'footer': ('CHONEX FC-6000 hydrogen UAV', 'H2-5000 portable fuel cell generator', '5kW mobile hydrogen charger', 'H2-80K industrial fuel cell system', 'Hydrogen equipment rental', 'Brushless UAV motors'),
+        'footer': ('CHONEX FC-6000 hydrogen UAV', 'H2-5000 portable fuel cell generator', 'HC-5000 5kW mobile hydrogen charger', 'H2-80K industrial fuel cell system', 'Hydrogen equipment rental', 'Brushless UAV motors'),
     },
     'ja': {
         'title': '水素発電・移動式充電・重量物輸送ドローン｜CHONEX POWER | 崇瀚動能',
-        'desc': '台湾での精密製造を基盤にPEMFCとSOFCを統合。5kW可搬型発電機や移動式充電設備、6kWドローンから80kW～MW級の産業用予備電源まで対応します。',
+        'desc': '台湾での精密製造を基盤にPEMFCとSOFCを統合。5kW可搬型発電機や HC-5000 移動式水素充電ステーション、6kWドローンから80kW～MW級の産業用予備電源まで対応します。',
         'heading': ('地上から空へ。水素の力を、', '現場で活きる力に。'),
         'intro': '系統電力の単価では測れない、必要なときに電気が使えないという課題に応えます。台湾で16年培った精密製造技術を基に、PEMFCとSOFCの燃料電池、電力制御、水素の貯蔵・供給を統合。5kW可搬型発電機、6kW重量物輸送ドローンから80kW～MW級の産業用予備電源まで、水素動力システムを提供します。',
         'buttons': ('4つの主要製品を見る ↓', '技術相談を予約 ↗'),
         'select': '製品プレビューの切り替え',
-        'preview': (('CHONEX FC-6000','6kW重量物対応の水素8ロータードローン'), ('H2-5000','5kW可搬型水素発電機'), ('5kW','移動式水素充電ステーション'), ('H2-80K','80kW～MW級大型水素発電システム')),
+        'preview': (('CHONEX FC-6000','6kW重量物対応の水素8ロータードローン'), ('H2-5000','5kW可搬型水素発電機'), ('HC-5000','5kW移動式水素充電ステーション'), ('H2-80K','80kW～MW級大型水素発電システム')),
         'productsIntro': '停電の損失が電気代を大幅に上回る場合、系統の増強が間に合わない場合、騒音や排気ガスが厳しく制限される現場で、水素の力が活きます。',
         'largeIntro': 'モジュール式のプラグアンドプレイ設計でPEMFCとSOFCの両方式に対応。AIデータセンター、半導体工場の予備電源、大型建設現場、低温倉庫、被災地のマイクログリッドで、騒音や黒煙を抑えた、ディーゼル発電機以外の予備電源の選択肢を提供します。',
         'details': ('製品の詳細を見る →', 'システム構成を見る →'),
         'servicesTitle': 'プロジェクト向けレンタルと主要動力部品',
-        'rental': ('水素機器レンタルサービス', 'イベント日程、工期、電力需要に合わせ、水素発電機と移動式充電設備の短期・長期・案件別レンタルを提供。企業や主催者は静かでクリーンな電源を手軽に導入できます。', '短期 · 長期 · プロジェクト統合', 'レンタル方法を見る →'),
+        'rental': ('水素機器レンタルサービス', 'イベント日程、工期、電力需要に合わせ、水素発電機と HC-5000 移動式水素充電ステーションの短期・長期・案件別レンタルを提供。企業や主催者は静かでクリーンな電源を手軽に導入できます。', '短期 · 長期 · プロジェクト統合', 'レンタル方法を見る →'),
         'motor': ('ドローン用ブラシレスモーター（産業用5機種）', '自社開発・精密製造した高効率ブラシレスモーター5機種は京都の展示会で実機運転を披露。マルチコプターや重量物輸送機、OEM／ODMの個別動力システムに対応します。', 'モーター仕様を見る →'),
         'technologyIntro': 'PEMFC、SOFC、両方式を組み合わせたシステム、アンモニア分解による水素製造を統合。燃料の調達条件と負荷の変化に合わせて、経済性に優れた水素電源を提案します。',
         'applications': '12の産業用途を見る →',
@@ -1718,7 +1717,7 @@ HOME = {
         'about': '崇瀚動能の理念と歩み →', 'parent': '上元先進の公式サイト ↗',
         'contact': '必要な電源は5kW、80kW、またはMW級ですか？',
         'consult': '使用場所、負荷、使用期間、ご関心のある機種をお知らせください。技術チームがPEMFC、SOFC、複合型の中から最適な水素電源構成を無料で検討します。',
-        'footer': ('CHONEX FC-6000 水素ドローン', 'H2-5000 可搬型水素発電機', '5kW 移動式水素充電設備', 'H2-80K 大型水素発電システム', '水素機器レンタル', 'ドローン用ブラシレスモーター'),
+        'footer': ('CHONEX FC-6000 水素ドローン', 'H2-5000 可搬型水素発電機', 'HC-5000 5kW 移動式水素充電ステーション', 'H2-80K 大型水素発電システム', '水素機器レンタル', 'ドローン用ブラシレスモーター'),
     },
 }
 for language, data in HOME.items():

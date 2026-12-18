@@ -20,14 +20,14 @@ BANNED = ["首台", "首創", "零碳", "即將公佈", "UPS", "專利", "Taiwan
           "Tailwind CDN", "Font Awesome", "Civilian & Commercial Use Only", "海外不含氫瓶"]
 # 2026-12-17: exact user-supplied About passages only; no site-wide claim exemption.
 APPROVED_ABOUT_PASSAGES = ('2026 年 11 '
- '月，崇瀚動能正式發表第一台移動式氫能充電樁，由母公司上元先進精密製造支持、崇瀚動能完成系統整合，將產品版圖從「空中載具」與「獨立發電」延伸至「移動式能源補給基礎設施」。結合可視化雙儲氫瓶監測、大螢幕智慧控管與標準化充電槍介面，無需依賴繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。',
+ '月，崇瀚動能正式發表第一台移動式氫能充電樁 HC-5000，由母公司上元先進精密製造支持、崇瀚動能完成系統整合，將產品版圖從「空中載具」與「獨立發電」延伸至「移動式能源補給基礎設施」。結合可視化雙儲氫瓶監測、大螢幕智慧控管與標準化充電槍介面，無需依賴繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。',
  '當全球淨零碳排與無人載具的浪潮迎面而來，我們看見了傳統電池在「高負載」與「長續航」之間的物理瓶頸，也看見了離網場域對低噪音、零排放備援電力的迫切需求。我們不禁思考：「如果將我們最擅長的輕量化結構加工、精密供氫管路整合，結合使用時不直接排放 CO₂ 的氫燃料電池，能為產業帶來什麼樣的改變？」',
  '無論是重載氫能無人機專案合作、企業低碳備援電力規劃，或客製化氫能系統整合，歡迎隨時與崇瀚動能工程團隊聯繫，一同開啟氫能動力的新篇章。',
  '從台灣第一台多軸氫能無人機，到全場景移動式氫能供電系統——崇瀚動能，持續定義高效氫能動力的演進極限。',
  '圖／工商時報報導紀錄：台灣首台 4kW 多軸氫能無人機與 3kW 氫能發電機',
- '崇瀚動能首台移動式氫能充電樁（5kW 級距）',
- '崇瀚動能首台移動式氫能充電樁，5kW 級距',
- '首台移動式氫能充電樁（5kW 級距）',
+ '崇瀚動能首台移動式氫能充電樁 HC-5000（5kW 級距）',
+ '崇瀚動能首台移動式氫能充電樁 HC-5000，5kW 級距',
+ '首台移動式氫能充電樁 HC-5000（5kW 級距）',
  '全場景氫能生態系：')
 
 
@@ -36,7 +36,7 @@ APPROVED_ABOUT_PASSAGES = ('2026 年 11 '
 # 2026-12-18: the home page is an overview; product highlights and technology features live on products/ and technology/.
 HOME_PASSAGES = (
     '我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」。崇瀚動能以台灣 16 年精密製造為基礎，整合 PEMFC 與 SOFC 雙燃料電池技術、電力控制與儲供氫架構，提供從 5kW 可攜式發電、6kW 重載無人機，到 80kW～MW 級工業備援的完整氫能動力系統。',
-    '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與移動充電樁租賃服務，讓企業與展演主辦方輕鬆導入低噪音的潔淨電力。',
+    '依照活動檔期、施工工期與用電需求，提供短期、長期及專案型氫能發電機與 HC-5000 移動式氫能充電樁租賃服務，讓企業與展演主辦方輕鬆導入低噪音的潔淨電力。',
     '崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解產氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的氫能動力配置。',
     '快速啟停・高機動',
     '請提供使用地點、負載需求、使用期間或感興趣的機型，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式氫能動力配置。',
@@ -50,7 +50,7 @@ def claim_check_source(path, source):
             reviewed = passage.replace("首台", "").replace("零碳", "")
             text = text.replace(passage, reviewed, 1)
     if path == 'news/index.html':
-        title = '首台 5kW 移動式氫能充電樁正式發表'
+        title = '首台 5kW 移動式氫能充電樁 HC-5000 正式發表'
         text = text.replace(title, title.replace('首台', ''), 1)
     return text
 
@@ -215,7 +215,13 @@ def check_localization(path, source):
             fail(path, "HPU illustration caption missing or misleading")
     if slug=="generator/" and (re.search(r'\b(?:20|80)\s*kW',source) or 'H-20' not in source or 'H-80' not in source):
         fail(path,"generator model or unverified power")
-    if slug=="charging/" and re.search(r'\d\s*kW',source): fail(path,"unverified charging rating")
+    if slug == "charging/":
+        # Only the approved HC-5000 product name may carry a 5kW class.
+        name = {"zh-TW": "HC-5000 5kW 移動式氫能充電樁",
+                "en": "HC-5000 5kW Mobile Hydrogen Charging Station",
+                "ja": "HC-5000 5kW 移動式水素充電ステーション"}[lang]
+        if f"<h1>{name}</h1>" not in source or re.search(r'\d\s*kW', source.replace(name, ''), re.I):
+            fail(path, "missing HC-5000 name or unverified charging rating")
     if slug in PRODUCT_PATHS:
         key = "h2_note" if slug in PRODUCT_PATHS[:4] else "export_note"
         notice = T[lang.split("-")[0]][key]
@@ -437,8 +443,10 @@ def browser_checks(pages):
                     for prefix in PREFIX.values():
                         await pg.goto(base + "/" + prefix)
                         await pg.locator(".mnav summary").click()
-                        await pg.locator('.mnav-panel a[href="#products"]').click()
-                        await pg.wait_for_url(base + "/" + prefix + "#products")
+                        await pg.locator('.mnav-panel a[href$="/products/"]').click()
+                        await pg.wait_for_url(base + "/" + prefix + "products/")
+                        if 'HC-5000' not in await pg.locator('#system-mobile-5kw .system-model').inner_text():
+                            fail(prefix, "missing HC-5000 at mobile product destination")
                         if await pg.locator(".mnav[open]").count():
                             fail(prefix, "menu covers anchor target")
                         await pg.set_viewport_size({"width": 361, "height": 900})

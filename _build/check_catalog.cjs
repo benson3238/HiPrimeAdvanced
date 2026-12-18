@@ -47,11 +47,12 @@ async function test(){
      const prefix={'zh-TW':'/',en:'/en/',ja:'/jp/'}[locale];
      const pathname=new URL(location.href).pathname;
      if(pathname===prefix){
-       for(const [selector,count] of [['.home-picker button',4],['.home-service',2],['.system-card',4],['.technology-card',4],['.system-copy li',12],['#contact .app-contact-link',5],['#service-rental figcaption',1],['figcaption',1]]){
+       for(const [selector,count] of [['.home-picker button',4],['.home-service',2],['.system-card',4],['.technology-card',4],['.system-copy li',0],['#contact .app-contact-link',5],['#service-rental figcaption',1],['figcaption',1]]){
          if(main.querySelectorAll(selector).length!==count)fails.push('home content '+selector);
        }
        for(const selector of ['.technology-grid','.home-services','.home-picker']){
-         const expected=selector==='.home-picker'?(innerWidth<=700?2:4):(innerWidth<=700?1:2);
+         const expected=selector==='.home-picker'?(innerWidth<=700?2:4):
+           innerWidth<=700?1:selector==='.technology-grid'&&innerWidth>=1024?4:2;
          const cols=getComputedStyle(main.querySelector(selector)).gridTemplateColumns.split(' ').length;
          if(cols!==expected)fails.push('home grid '+selector+' '+cols);
        }
@@ -76,8 +77,15 @@ async function test(){
      if(document.querySelector('.system-grid')){
        if(main.querySelectorAll('.system-card').length!==4)fails.push('four systems');
        const cols=getComputedStyle(document.querySelector('.system-grid')).gridTemplateColumns.split(' ').length;
-       if(cols!==(innerWidth<=700?1:2))fails.push('system columns '+cols);
+       if(cols!==(innerWidth<=700?1:pathname===prefix&&innerWidth>=1024?4:2))fails.push('system columns '+cols);
+       if(pathname===prefix+'products/'&&[...main.querySelectorAll('.system-card')].some(c=>c.querySelectorAll('.suite-points li').length!==3))fails.push('three highlights per product on Products');
+       const charger=main.querySelector('#system-mobile-5kw .system-model')?.textContent||'';
+       const generator=main.querySelector('#system-h2-5000 .system-model')?.textContent||'';
+       if(!charger.includes('HC-5000')||!charger.includes('5kW')||charger.includes('H2-5000'))fails.push('charger model');
+       if(!generator.includes('H2-5000')||generator.includes('HC-5000'))fails.push('generator model');
      }
+     if(!document.querySelector('.site-footer')?.textContent.includes('HC-5000'))fails.push('charger missing in footer');
+     if(pathname===prefix+'contact/'&&!main.querySelector('option[value="charging"]')?.textContent.includes('HC-5000'))fails.push('charger inquiry label');
      if(document.querySelector('.technology-grid')&&main.querySelectorAll('.technology-card').length!==4)fails.push('four technologies');
      if(document.querySelector('.scenario-grid')){
        if(main.querySelectorAll('.scenario-card').length!==12)fails.push('twelve scenarios');
@@ -111,9 +119,18 @@ async function test(){
   let home=base+prefix;
   await p.goto(home);
   await p.locator('.mnav summary').click();
-  await p.locator('.mnav-panel a[href="#products"]').click();
+  await p.locator('.mnav-panel a[href$="/products/"]').click();
+  await p.waitForURL(home+'products/');
   assert.equal(await p.locator('.mnav[open]').count(),0);
+  assert.match(await p.locator('#system-mobile-5kw .system-model').innerText(),/HC-5000/);
+  await p.goto(home);
+  await p.locator('.home-picker button[aria-controls="preview-mobile-5kw"]').click();
+  assert.match(await p.locator('.home-picker button[aria-pressed="true"]').innerText(),/HC-5000/);
+  await p.locator('.home-message a[href="#products"]').click();
   assert.equal(p.url(),home+'#products');
+  await p.locator('#system-mobile-5kw .more').click();
+  await p.waitForURL(home+'products/#system-mobile-5kw');
+  await p.goto(home);
   await p.locator('#system-fc-6000 .more').click();
   await p.waitForURL(home+'products/#system-fc-6000');
   await p.goto(home+'products/');
