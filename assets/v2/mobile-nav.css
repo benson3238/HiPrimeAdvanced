@@ -1,0 +1,26 @@
+/* 手機與平板選單（≤1080px 顯示） */
+.logo{white-space:nowrap;flex-shrink:0}
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:8px}
+.menu-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.menu-btn svg{width:24px;height:24px}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+.menu-btn[aria-expanded="true"] .bars{display:none}
+.m-menu{position:fixed;left:0;right:0;top:var(--header-h);bottom:0;z-index:40;background:var(--bg,#FAFBFD);padding:12px 20px 32px;overflow-y:auto;display:flex;flex-direction:column}
+.m-menu[hidden]{display:none}
+.m-menu a.m-link{display:flex;align-items:center;justify-content:space-between;min-height:60px;border-bottom:1px solid var(--line);font-size:18px;font-weight:600;color:var(--ink)}
+.m-menu a.m-link::after{content:"→";color:var(--ink-3);font-weight:400}
+.m-menu a.m-link[aria-current="page"]{color:var(--blue)}
+.m-menu a.m-link[aria-current="page"]::after{color:var(--blue)}
+.m-menu .m-cta{margin-top:28px;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
+.m-menu .m-note{margin-top:16px;font-size:13px;color:var(--ink-3);text-align:center}
+body.menu-open{overflow:hidden}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .site-header .wrap{gap:16px}
+}
+@media (max-width:720px){
+  .site-header .btn-sm{display:none}
+  .logo .w{font-size:17px}
+}
+@media (min-width:1081px){.m-menu{display:none !important}}

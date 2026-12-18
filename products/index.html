@@ -3,82 +3,399 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>產品與解決方案｜崇瀚動能 CHONEX</title>
-<meta name="description" content="CHONEX FC-6000、H2-5000、HC-5000 移動式氫能充電樁與 H2-80K 四大核心動力系統。">
-<link rel="canonical" href="https://cnxpwr.com/products/">
-<link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/products/"><link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/products/"><link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/products/"><link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/products/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CHONEX POWER | 崇瀚動能">
-<meta property="og:title" content="產品與解決方案｜崇瀚動能 CHONEX">
-<meta property="og:description" content="CHONEX FC-6000、H2-5000、HC-5000 移動式氫能充電樁與 H2-80K 四大核心動力系統。">
-<meta property="og:url" content="https://cnxpwr.com/products/">
-<meta property="og:image" content="https://cnxpwr.com/assets/catalog/x8.webp">
-
-<meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAFBFD">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
+<title>氫燃料電池發電機與氫能無人機產品｜崇瀚動能 CHONEX POWER</title>
+<meta name="description" content="CHONEX FC-6000 6kW 氫能無人機、H2-5000 5kW 可攜式氫能發電機、HC-5000 移動式氫能充電樁與 H2-80K 80kW～MW 級氫能發電機組，涵蓋 PEMFC 與 SOFC 雙技術路線。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=25-applications-b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cnxpwr.com/products/#webpage", "url": "https://cnxpwr.com/products/", "name": "產品與解決方案｜崇瀚動能 CHONEX", "description": "CHONEX FC-6000、H2-5000、HC-5000 移動式氫能充電樁與 H2-80K 四大核心動力系統。", "inLanguage": "zh-TW", "isPartOf": {"@id": "https://cnxpwr.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "產品與解決方案", "item": "https://cnxpwr.com/products/"}]}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0B5FFF;--blue-dark:#0848C4;--blue-tint:#EEF3FF;
+    --ink:#1A2230;--ink-2:#4A5568;--ink-3:#7A8494;
+    --line:#E3E7EE;--bg:#FAFBFD;--surface:#FFFFFF;
+    --radius:10px;--wrap:1240px;--header-h:78px;
+    --font:"Noto Sans TC", Inter, "Noto Sans JP", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 72px)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ul{list-style:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;height:var(--header-h);background:rgba(250,251,253,.9);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+  .site-header .wrap{height:100%;display:flex;align-items:center;gap:28px}
+  .logo{display:flex;align-items:baseline;gap:6px;margin-right:auto}
+  .logo .w{font-family:Inter,var(--font);font-weight:700;font-size:19px;letter-spacing:.02em}
+  .logo .l{font-size:13px;color:var(--ink-2)}
+  .nav{display:flex;gap:26px;font-size:15px;color:var(--ink-2)}
+  .nav a:hover,.nav a[aria-current]{color:var(--ink)}
+  .nav a[aria-current]{font-weight:600}
+  .lang{display:flex;gap:12px;font-size:13px;color:var(--ink-3)}
+  .lang a[aria-current]{color:var(--blue);font-weight:600}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--radius);font-size:15px;font-weight:600;letter-spacing:.02em;transition:background .18s,border-color .18s;white-space:nowrap}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-secondary{background:var(--surface);color:var(--ink);border:1px solid #D5DAE2}
+  .btn-secondary:hover{border-color:#AEB6C2}
+  .btn-sm{height:40px;padding:0 18px;font-size:14px}
+  a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+  .eyebrow{display:flex;align-items:center;gap:14px;font-family:Inter,var(--font);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
+  .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--blue);flex:none}
+
+  /* Page intro */
+  .crumb{padding-top:28px;font-size:13px;color:var(--ink-3)}
+  .crumb a:hover{color:var(--ink)}
+  .crumb span{margin:0 8px}
+  .intro{padding:56px 0 64px}
+  .intro h1{margin-top:24px;max-width:18em;font-size:clamp(28px,3vw,44px);font-weight:900;line-height:1.4;letter-spacing:.01em}
+  .intro h1 em{font-style:normal;color:var(--blue)}
+  .intro .lead{margin-top:24px;max-width:44em;font-size:17px;line-height:1.9;color:var(--ink-2)}
+
+  /* Sticky product switcher (anchor links only) */
+  .subnav{position:sticky;top:var(--header-h);z-index:20;background:rgba(250,251,253,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .subnav ul{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .subnav a{display:flex;align-items:baseline;gap:10px;padding:18px 20px 16px;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px;color:var(--ink-3);transition:color .15s,border-color .15s}
+  .subnav a b{font-family:Inter,var(--font);font-size:15px;font-weight:700;color:var(--ink-2)}
+  .subnav a:hover b,.subnav a.active b{color:var(--ink)}
+  .subnav a.active{border-bottom-color:var(--blue);color:var(--ink-2)}
+
+  /* Product rows */
+  .systems{background:var(--surface)}
+  .system{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,88px);align-items:center;padding:112px 0;border-bottom:1px solid var(--line)}
+  .system:last-child{border-bottom:0}
+  .system.flip .media{order:2}
+  .media{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#EEF1F6}
+  .media img{width:100%;height:100%;object-fit:cover}
+  .idx{font-family:Inter,var(--font);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-3)}
+  .idx i{font-style:normal;color:var(--blue)}
+  .tagline{margin-top:18px;font-size:16px;font-weight:500;color:var(--blue)}
+  .model{display:block;margin-top:6px;font-family:Inter,var(--font);font-size:clamp(34px,3.4vw,48px);font-weight:700;line-height:1.15;letter-spacing:.005em}
+  .model-sub{display:block;margin-top:8px;font-size:17px;font-weight:500;color:var(--ink)}
+  .desc{margin-top:22px;font-size:15.5px;line-height:1.9;color:var(--ink-2)}
+  .specs{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .specs div{padding:16px 16px 16px 0}
+  .specs div + div{padding-left:16px;border-left:1px solid var(--line)}
+  .specs b{display:block;font-family:Inter,var(--font);font-size:19px;font-weight:700;line-height:1.3}
+  .specs span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+  .points{margin-top:26px;display:grid;gap:12px}
+  .points li{position:relative;padding-left:22px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+  .points li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1.5px;background:var(--blue)}
+  .sys-actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+
+  /* CTA */
+  .cta{padding:120px 0}
+  .cta-box{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end;padding-top:48px;border-top:1px solid var(--line)}
+  .cta h2{margin-top:20px;font-size:clamp(24px,2.3vw,34px);font-weight:700;line-height:1.5}
+  .cta p{font-size:15.5px;line-height:1.9;color:var(--ink-2)}
+  .cta .btn{margin-top:28px}
+
+  @media (max-width:1080px){
+    .nav{display:none}
+    .system,.system.flip{grid-template-columns:1fr;padding:80px 0}
+    .system.flip .media{order:0}
+    .cta-box{grid-template-columns:1fr;gap:20px}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 20px}
+    .lang{display:none}
+    .intro{padding:40px 0 48px}
+    .intro .lead{font-size:16px}
+    .subnav a{padding:14px 14px 12px}
+    .subnav a span{display:none}
+    .specs{grid-template-columns:1fr}
+    .specs div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+    .sys-actions .btn{flex:1 1 100%}
+  }
+</style>
+<link rel="stylesheet" href="/assets/v2/footer.css">
+<link rel="stylesheet" href="/assets/v2/mobile-nav.css">
+<link rel="canonical" href="https://cnxpwr.com/products/">
+<meta property="og:title" content="氫燃料電池發電機與氫能無人機產品｜崇瀚動能 CHONEX POWER">
+<meta property="og:description" content="CHONEX FC-6000 6kW 氫能無人機、H2-5000 5kW 可攜式氫能發電機、HC-5000 移動式氫能充電樁與 H2-80K 80kW～MW 級氫能發電機組，涵蓋 PEMFC 與 SOFC 雙技術路線。">
+<meta property="og:url" content="https://cnxpwr.com/products/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="崇瀚動能 CHONEX POWER">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/hero-offgrid-mountain.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="theme-color" content="#FAFBFD">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "產品", "item": "https://cnxpwr.com/products/"}]}</script>
 </head>
-<body class="lang-zh">
-<a class="skip" href="#main">跳至主要內容</a>
+<body>
+
 <header class="site-header">
-<div class="wrap hdr">
-<a class="logo brand-identity" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="brand-word">CHONEX POWER</span><span class="brand-local"> | 崇瀚動能</span></a>
-<nav class="nav" aria-label="選單"><a href="/about/">關於我們</a><a href="/products/">產品與解決方案</a><a href="/technology/">核心技術</a><a href="/applications/">產業應用</a><a href="/news/">最新消息</a></nav>
-<div class="hdr-right">
-<div class="langs" role="group" aria-label="語言"><a href="/products/" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁中</a><a href="/en/products/" hreflang="en" lang="en">EN</a><a href="/jp/products/" hreflang="ja" lang="ja">日本語</a></div>
-<a class="btn btn-primary btn-sm" href="/contact/">技術詢價</a>
-<details class="mnav"><summary aria-label="選單"><span></span><span></span><span></span></summary>
-<div class="mnav-panel"><a href="/about/">關於我們</a><a href="/products/">產品與解決方案</a><a href="/technology/">核心技術</a><a href="/applications/">產業應用</a><a href="/news/">最新消息</a><a href="/contact/">技術詢價</a></div></details>
-</div>
-</div>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="w">CHONEX POWER</span><span class="l">| 崇瀚動能</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="/products/" aria-current="page">產品</a>
+      <a href="/motor/">無刷馬達</a>
+      <a href="/applications/">產業解決方案</a>
+      <a href="/technology/">核心技術</a>
+      <a href="/about/">關於我們</a>
+      <a href="/news/">最新消息</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/contact/">技術詢價 ↗</a>
+  </div>
 </header>
-<main id="main">
-<nav class="crumbs wrap" aria-label="頁面導覽"><ol><li><a href="/">首頁</a></li><li aria-current="page">產品與解決方案</li></ol></nav><div class="power-suite"><section id="products" class="suite-section suite-surface" aria-labelledby="products-title"><div class="wrap">
-<p class="suite-kicker">01 / PRODUCTS &amp; SOLUTIONS</p><h1 id="products-title">我們不跟電網比一度電多少錢，我們解決的是「沒電可用的那一刻」</h1>
-<p class="suite-intro">從高空重載飛行、隨推隨用的現場補能，到 AI 資料中心與重型工地所需的 MW 級不斷電核心——全面涵蓋 PEMFC 與 SOFC 雙燃料電池技術路線，當時間、安全與零排放成為首要考量，氫能是值得優先評估的方案。</p><h3 class="suite-grid-title">四大核心動力系統｜從空中任務到 MW 級工業主力供電</h3>
-<div class="system-grid"><article class="system-card" id="system-fc-6000" aria-labelledby="system-fc-6000-title">
-<figure class="suite-media" data-image-path="/assets/catalog/CHONEX_FC-6000_八軸無人機正面.jpeg"><div class="suite-placeholder" role="img" aria-label="CHONEX FC-6000（6kW 八軸重載氫能無人機） · 圖片預留"><span class="suite-image-number" aria-hidden="true">01</span><span>圖片預留</span></div></figure><div class="system-copy">
-<p class="suite-kicker">SYSTEM 01</p><h4 id="system-fc-6000-title">空中重載長航時引擎</h4>
-<p class="system-model"><strong>型號：</strong>CHONEX FC-6000（6kW 八軸重載氫能無人機）</p>
-<p><strong>簡介：</strong>打破傳統鋰電池載重與續航難以兼得的物理瓶頸，將飛行時間大幅延伸，專為高單價工業巡檢、邊海防偵蒐、長距離物資投送與特殊任務打造。</p>
-<h5>核心亮點：</h5><ul class="suite-points"><li>6kW 級距空冷式燃料電池電堆整合，續航力較傳統鋰電大幅躍升</li><li>同軸八旋翼（X8）重載穩定架構，應對嚴苛天候與高負載需求</li><li>雙碳纖維儲氫瓶與精密不鏽鋼供氫管路，兼具輕量與高氣密安全</li></ul></div></article><article class="system-card" id="system-h2-5000" aria-labelledby="system-h2-5000-title">
-<figure class="suite-media" data-image-path="/assets/catalog/H2-5000_5kW發電機.jpeg"><div class="suite-placeholder" role="img" aria-label="H2-5000（5kW 可攜式氫能發電機） · 圖片預留"><span class="suite-image-number" aria-hidden="true">02</span><span>圖片預留</span></div></figure><div class="system-copy">
-<p class="suite-kicker">SYSTEM 02</p><h4 id="system-h2-5000-title">隨推隨用的靜音電力心臟</h4>
-<p class="system-model"><strong>型號：</strong>H2-5000（5kW 可攜式氫能發電機）</p>
-<p><strong>簡介：</strong>體積緊湊的 5kW 移動式發電系統，提供低噪音、零廢氣（僅排出水）的潔淨電力，適合有夜間噪音管制的場域。</p>
-<h5>核心亮點：</h5><ul class="suite-points"><li>5kW 穩定輸出，搭配工業級防護外殼，隨推即用</li><li>低噪音運轉、無油煙異味，使用時不直接排放 CO₂</li><li>內建智能數位監控介面，操作直覺且具備多重安全防護</li></ul></div></article><article class="system-card" id="system-mobile-5kw" aria-labelledby="system-mobile-5kw-title">
-<figure class="suite-media" data-image-path="/assets/catalog/5kW移動式氫能充電樁.jpeg"><div class="suite-placeholder" role="img" aria-label="HC-5000（5kW 移動式氫能充電樁） · 圖片預留"><span class="suite-image-number" aria-hidden="true">03</span><span>圖片預留</span></div></figure><div class="system-copy">
-<p class="suite-kicker">SYSTEM 03</p><h4 id="system-mobile-5kw-title">打破電網限制的能源站</h4>
-<p class="system-model"><strong>型號：</strong>HC-5000（5kW 移動式氫能充電樁）</p>
-<p><strong>簡介：</strong>串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。</p>
-<h5>核心亮點：</h5><ul class="suite-points"><li>整合可視化雙儲氫瓶壓力監測，即時掌握剩餘能源狀態</li><li>大螢幕智慧控管與標準化充電槍介面，操作簡單快速</li><li>高度機動部署，靈活支援無電網工地、道路救援與戶外活動</li></ul></div></article><article class="system-card" id="system-h2-80k" aria-labelledby="system-h2-80k-title">
-<figure class="suite-media" data-image-path="/assets/catalog/H2-80K_80kW工地用氫能發電機.jpeg"><div class="suite-placeholder" role="img" aria-label="H2-80K（80kW 重型工地與工業備援氫能發電機／可模組化擴充至 MW 級） · 圖片預留"><span class="suite-image-number" aria-hidden="true">04</span><span>圖片預留</span></div></figure><div class="system-copy">
-<p class="suite-kicker">SYSTEM 04</p><h4 id="system-h2-80k-title">80kW～MW 級大型氫能發電機組（PEMFC / SOFC 雙路線）</h4>
-<p class="system-model"><strong>型號：</strong>H2-80K（80kW 重型工地與工業備援氫能發電機／可模組化擴充至 MW 級）</p>
-<p><strong>簡介：</strong>採模組化、即插即用架構設計，支援 PEMFC（快速啟停、高機動備援）與 SOFC（固態氧化物燃料電池，高發電效率、適合長時穩定基載與多元燃料）雙技術路線，專為 AI 資料中心與半導體備援、大型重型工地、冷鏈倉儲與災區微電網打造，為重視低噪音、無黑煙的場域提供柴油發電機組以外的備援電力選項。</p>
-<h5>核心亮點：</h5><ul class="suite-points"><li>80kW 起跳、可併聯擴充至 MW 級，滿足重型負載與大型設施備援</li><li>涵蓋 PEMFC 與 SOFC 雙技術配置，兼顧「即時應急啟停」與「高效率長時基載」</li><li>即插即用的分散式電力島，無須等待冗長的電網擴容與臨時電申請</li></ul></div></article></div></div></section><section id="contact" class="suite-section suite-alternate suite-cta" aria-labelledby="suite-cta-title"><div class="wrap suite-cta-grid"><div>
-<p class="suite-kicker">LET’S ENGINEER WHAT’S NEXT.</p><h2 id="suite-cta-title">不確定您的場域適合 5kW、80kW 還是 MW 級系統？該選 PEMFC、SOFC 還是複合式配置？</h2><p>歡迎提供您的負載需求與使用環境，由崇瀚動能工程團隊為您免費評估最適合的氫能動力配置。</p></div>
-<a class="btn btn-primary" href="/contact/?product=other&amp;purpose=evaluation">預約技術諮詢 / 聯繫我們<span aria-hidden="true">↗</span></a></div></section></div></main>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="頁面導覽"><a href="/">首頁</a><span>/</span>產品</nav>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PRODUCTS</p>
+      <h1 id="page-title">氫燃料電池發電機、無人機與充電樁<br><em>四大核心動力系統</em></h1>
+      <p class="lead">從高空重載飛行、隨推隨用的現場補能，到 AI 資料中心與重型工地所需的 MW 級不斷電核心，全面涵蓋 PEMFC 與 SOFC 雙燃料電池技術路線。當停電損失遠高於電費、電網擴容緩不濟急，或場域對噪音與零廢氣有嚴格要求時，氫能是值得優先評估的方案。</p>
+    </section>
+  </div>
+
+  <!-- 產品快速跳轉（純錨點，無切換動畫） -->
+  <nav class="subnav" aria-label="四大核心動力系統">
+    <div class="wrap">
+      <ul>
+        <li><a href="#system-fc-6000"><b>FC-6000</b><span>重載氫能無人機</span></a></li>
+        <li><a href="#system-h2-5000"><b>H2-5000</b><span>可攜式氫能發電機</span></a></li>
+        <li><a href="#system-mobile-5kw"><b>HC-5000</b><span>移動式氫能充電樁</span></a></li>
+        <li><a href="#system-h2-80k"><b>H2-80K</b><span>80kW～MW 級發電機組</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="systems" aria-label="四大核心動力系統">
+    <div class="wrap">
+
+      <article class="system" id="system-fc-6000">
+        <figure class="media"><img src="/assets/v2/img/fc-6000.jpg" alt="CHONEX FC-6000 6kW 八軸重載氫能無人機" loading="lazy"></figure>
+        <div>
+          <p class="idx"><i>01</i> / SYSTEM</p>
+          <p class="tagline">空中重載長航時引擎</p>
+          <h2><span class="model">FC-6000</span> <span class="model-sub">6kW 八軸重載氫能無人機</span></h2>
+          <p class="desc">打破傳統鋰電池載重與續航難以兼得的物理瓶頸，將飛行時間大幅延伸，專為高單價工業巡檢、邊海防偵蒐、長距離物資投送與特殊任務打造。</p>
+          <div class="specs">
+            <div><b>6kW</b><span>空冷式燃料電池電堆</span></div>
+            <div><b>X8</b><span>同軸八旋翼架構</span></div>
+            <div><b>雙瓶</b><span>碳纖維儲氫瓶</span></div>
+          </div>
+          <ul class="points">
+            <li>6kW 級距空冷式燃料電池電堆整合，續航力較傳統鋰電大幅躍升</li>
+            <li>同軸八旋翼（X8）重載穩定架構，應對嚴苛天候與高負載需求</li>
+            <li>雙碳纖維儲氫瓶與精密不鏽鋼供氫管路，兼具輕量與高氣密安全</li>
+          </ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/products/fc-6000/">FC-6000 完整規格與 FAQ →</a>
+            <a class="btn btn-secondary" href="/contact/">詢問 FC-6000 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system flip" id="system-h2-5000">
+        <figure class="media"><img src="/assets/v2/img/h2-5000.jpg" alt="CHONEX H2-5000 5kW 可攜式氫燃料電池發電機" loading="lazy"></figure>
+        <div>
+          <p class="idx"><i>02</i> / SYSTEM</p>
+          <p class="tagline">隨推隨用的靜音電力心臟</p>
+          <h2><span class="model">H2-5000</span> <span class="model-sub">5kW 可攜式氫能發電機</span></h2>
+          <p class="desc">體積緊湊的 5kW 移動式發電系統，提供低噪音、零廢氣（僅排出水）的潔淨電力，適合有夜間噪音管制的場域。</p>
+          <div class="specs">
+            <div><b>5kW</b><span>穩定連續輸出</span></div>
+            <div><b>H₂O</b><span>唯一排放物</span></div>
+            <div><b>可推行</b><span>工業級防護外殼</span></div>
+          </div>
+          <ul class="points">
+            <li>5kW 穩定輸出，搭配工業級防護外殼，隨推即用</li>
+            <li>低噪音運轉、無油煙異味，使用時不直接排放 CO₂</li>
+            <li>內建智能數位監控介面，操作直覺且具備多重安全防護</li>
+          </ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/products/h2-5000/">H2-5000 完整規格與 FAQ →</a>
+            <a class="btn btn-secondary" href="/contact/">詢問 H2-5000 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system" id="system-mobile-5kw">
+        <figure class="media"><img src="/assets/v2/img/hc-5000.jpg" alt="CHONEX HC-5000 5kW 移動式氫能充電樁" loading="lazy"></figure>
+        <div>
+          <p class="idx"><i>03</i> / SYSTEM</p>
+          <p class="tagline">打破電網限制的能源站</p>
+          <h2><span class="model">HC-5000</span> <span class="model-sub">5kW 移動式氫能充電樁</span></h2>
+          <p class="desc">串聯發電、儲能與補能最後一哩路，無需申請繁瑣的固定式電網擴容，即可為電動載具、無人機隊與臨時場域提供隨推隨充的潔淨電力。</p>
+          <div class="specs">
+            <div><b>5kW</b><span>充電輸出</span></div>
+            <div><b>雙瓶</b><span>可視化壓力監測</span></div>
+            <div><b>免擴容</b><span>無須電網申請</span></div>
+          </div>
+          <ul class="points">
+            <li>整合可視化雙儲氫瓶壓力監測，即時掌握剩餘能源狀態</li>
+            <li>大螢幕智慧控管與標準化充電槍介面，操作簡單快速</li>
+            <li>高度機動部署，靈活支援無電網工地、道路救援與戶外活動</li>
+          </ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/products/hc-5000/">HC-5000 完整規格與 FAQ →</a>
+            <a class="btn btn-secondary" href="/contact/">詢問 HC-5000 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system flip" id="system-h2-80k">
+        <figure class="media"><img src="/assets/v2/img/h2-80k-cropped.jpg" alt="CHONEX H2-80K 80kW 氫能發電機組於工地供電" loading="lazy"></figure>
+        <div>
+          <p class="idx"><i>04</i> / SYSTEM</p>
+          <p class="tagline">PEMFC／SOFC 雙路線・工業主力供電</p>
+          <h2><span class="model">H2-80K</span> <span class="model-sub">80kW 重型工地與工業備援氫能發電機，可模組化擴充至 MW 級</span></h2>
+          <p class="desc">模組化、即插即用架構，支援 PEMFC（快速啟停、高機動備援）與 SOFC（高發電效率、適合長時穩定基載與多元燃料）雙技術路線，專為 AI 資料中心與半導體備援、大型重型工地、冷鏈倉儲與災區微電網打造，為重視低噪音、無黑煙的場域提供柴油發電機組以外的備援選項。</p>
+          <div class="specs">
+            <div><b>80kW → MW</b><span>可併聯擴充</span></div>
+            <div><b>PEMFC × SOFC</b><span>雙技術配置</span></div>
+            <div><b>即插即用</b><span>分散式電力島</span></div>
+          </div>
+          <ul class="points">
+            <li>80kW 起跳、可併聯擴充至 MW 級，滿足重型負載與大型設施備援</li>
+            <li>涵蓋 PEMFC 與 SOFC 雙技術配置，兼顧「即時應急啟停」與「高效率長時基載」</li>
+            <li>即插即用的分散式電力島，無須等待冗長的電網擴容與臨時電申請</li>
+          </ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/products/h2-80k/">H2-80K 完整規格與 FAQ →</a>
+            <a class="btn btn-secondary" href="/contact/">洽詢整合方案 ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <p class="eyebrow">LET’S ENGINEER WHAT’S NEXT</p>
+          <h2 id="cta-title">不確定您的場域適合 5kW、80kW 還是 MW 級系統？<br>該選 PEMFC、SOFC 還是複合式配置？</h2>
+        </div>
+        <div>
+          <p>歡迎提供您的負載需求與使用環境，由崇瀚動能工程團隊為您免費評估最適合的氫能動力配置。</p>
+          <a class="btn btn-primary" href="/contact/">預約技術諮詢 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 子導覽：依捲動位置標示目前產品
+  const links=[...document.querySelectorAll('.subnav a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.system').forEach(s=>io.observe(s));
+</script>
+<!-- site-footer:start -->
 <footer class="site-footer">
-<div class="wrap foot">
-<div class="foot-brand"><a class="logo brand-identity" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="brand-word">CHONEX POWER</span><span class="brand-local"> | 崇瀚動能</span></a>
-<p class="company-info">崇瀚動能科技股份有限公司｜台灣台南｜<a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a></p></div>
-<div><h2>產品</h2><ul><li><a href="/generator/">氫燃料電池發電機</a></li><li><a href="/microgrid/">氫能微電網與客製能源整合</a></li><li><a href="/rental/">氫能設備租賃服務</a></li><li><a href="/charging/">HC-5000 5kW 移動式氫能充電樁</a></li><li><a href="/motor/">無人機無刷馬達</a></li><li><a href="/uav-power/">無人機氫燃料電池動力模組</a></li></ul></div>
-<div><h2>公司</h2><ul>
-<li><a href="/about/">關於我們</a></li>
-<li><a href="/contact/">技術詢價</a></li>
-<li><a href="/privacy/">隱私權政策</a></li>
-<li><a href="https://line.me/ti/p/eM1nKwsBaR" rel="noopener" target="_blank">LINE 官方帳號</a></li></ul></div>
-</div>
-<div class="wrap foot-base"><span>© 2026 崇瀚動能科技股份有限公司 保留所有權利。</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
+  <div class="f-wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo">CHONEX POWER<span>| 崇瀚動能</span></div>
+        <p class="f-about">崇瀚動能科技股份有限公司。以台灣 16 年精密製造為基礎，提供從 6kW 氫能無人機、5kW 可攜發電到 MW 級工業備援的氫燃料電池動力系統。</p>
+        <div class="f-contact">
+          <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>
+          <span>台灣台南・UTC+8・中文／English／日本語</span>
+          <a href="https://line.me/ti/p/eM1nKwsBaR" rel="noopener">LINE 官方帳號 ↗</a>
+        </div>
+      </div>
+      <div>
+        <h2>產品</h2>
+        <ul>
+          <li><a href="/products/fc-6000/">FC-6000 氫能無人機</a></li>
+          <li><a href="/products/h2-5000/">H2-5000 可攜式氫能發電機</a></li>
+          <li><a href="/products/hc-5000/">HC-5000 移動式氫能充電樁</a></li>
+          <li><a href="/products/h2-80k/">H2-80K 80kW～MW 級機組</a></li>
+          <li><a href="/motor/">無人機無刷馬達</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>解決方案</h2>
+        <ul>
+          <li><a href="/applications/">產業解決方案</a></li>
+          <li><a href="/rental/">氫能設備租賃</a></li>
+          <li><a href="/microgrid/">氫能微電網與客製整合</a></li>
+          <li><a href="/technology/">核心技術</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>公司</h2>
+        <ul>
+          <li><a href="/about/">關於我們</a></li>
+          <li><a href="/news/">最新消息</a></li>
+          <li><a href="/contact/">技術詢價</a></li>
+          <li><a href="https://hipradv.com/" rel="noopener">母公司 上元先進 ↗</a></li>
+          <li><a href="/privacy/">隱私權政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 崇瀚動能科技股份有限公司 保留所有權利。</span>
+      <i>Hydrogen Power. Engineered for the Real World.</i>
+    </div>
+  </div>
 </footer>
-<script src="/assets/site.js?v=25-applications-b" defer></script>
+<!-- site-footer:end -->
+<!-- mobile-nav:start --><script>
+// 手機與平板選單：複製桌機導覽列的連結，不必在每頁重寫一份
+(function () {
+  var wrap = document.querySelector('.site-header .wrap');
+  var nav = wrap && wrap.querySelector('.nav');
+  if (!nav) return;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-btn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'm-menu');
+  btn.setAttribute('aria-label', '開啟選單');
+  btn.innerHTML =
+    '<svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+    '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  wrap.appendChild(btn);
+
+  var menu = document.createElement('nav');
+  menu.id = 'm-menu';
+  menu.className = 'm-menu';
+  menu.setAttribute('aria-label', '主選單');
+  menu.hidden = true;
+  nav.querySelectorAll('a').forEach(function (a) {
+    var l = a.cloneNode(true);
+    l.className = 'm-link';
+    menu.appendChild(l);
+  });
+  var cta = wrap.querySelector('.btn-primary');
+  if (cta) {
+    var c = document.createElement('a');
+    c.className = 'm-cta';
+    c.href = cta.getAttribute('href');
+    c.textContent = cta.textContent;
+    menu.appendChild(c);
+  }
+  var note = document.createElement('p');
+  note.className = 'm-note';
+  note.textContent = '台灣台南・中文／English／日本語服務';
+  menu.appendChild(note);
+  document.body.appendChild(menu);
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    document.body.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width:1081px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
+</script><!-- mobile-nav:end -->
 </body>
 </html>
