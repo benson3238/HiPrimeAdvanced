@@ -3,74 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>核心技術與能源轉化路線｜崇瀚動能 CHONEX</title>
-<meta name="description" content="PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。">
+<title>核心技術：PEMFC、SOFC 與氨裂解產氫｜崇瀚動能 CHONEX POWER</title>
+<meta name="description" content="崇瀚動能整合 PEMFC 質子交換膜燃料電池、SOFC 固態氧化物燃料電池、SOFC＋PEMFC 複合式系統與氨裂解產氫技術，依場域燃料條件與負載曲線配置氫能動力。">
 <link rel="canonical" href="https://cnxpwr.com/technology/">
-<link rel="alternate" hreflang="zh-TW" href="https://cnxpwr.com/technology/"><link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/technology/"><link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/technology/"><link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/technology/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CHONEX POWER | 崇瀚動能">
-<meta property="og:title" content="核心技術與能源轉化路線｜崇瀚動能 CHONEX">
-<meta property="og:description" content="PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。">
-<meta property="og:url" content="https://cnxpwr.com/technology/">
-<meta property="og:image" content="https://cnxpwr.com/assets/catalog/x8.webp">
-
-<meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAFBFD">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta property="og:title" content="核心技術：PEMFC、SOFC 與氨裂解產氫｜崇瀚動能 CHONEX POWER">
+<meta property="og:description" content="崇瀚動能整合 PEMFC 質子交換膜燃料電池、SOFC 固態氧化物燃料電池、SOFC＋PEMFC 複合式系統與氨裂解產氫技術，依場域燃料條件與負載曲線配置氫能動力。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=25-applications-b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cnxpwr.com/technology/#webpage", "url": "https://cnxpwr.com/technology/", "name": "核心技術與能源轉化路線｜崇瀚動能 CHONEX", "description": "PEMFC、SOFC、SOFC＋PEMFC 複合系統與氨裂解產氫技術路線。", "inLanguage": "zh-TW", "isPartOf": {"@id": "https://cnxpwr.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "核心技術與能源轉化路線", "item": "https://cnxpwr.com/technology/"}]}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v2/site.css">
+<link rel="stylesheet" href="/assets/v2/footer.css">
+<style>
+  .techs{padding:24px 0}
+  .tech{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:56px;padding:64px 0;border-bottom:1px solid var(--line)}
+  .tech:last-child{border-bottom:0}
+  .t-label small{font-family:Inter,var(--font);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
+  .t-label b{display:block;margin-top:8px;font-family:Inter,var(--font);font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1.15}
+  .tech h2{font-size:22px;font-weight:700;line-height:1.45}
+  .t-tag{margin-top:6px;font-size:16px;font-weight:500;color:var(--blue)}
+  .t-feat{margin-top:16px;font-size:15.5px;line-height:1.9;color:var(--ink-2);max-width:42em}
+  .t-use{margin-top:22px}
+  .t-use small{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
+  .cmp-wrap{margin-top:40px;overflow-x:auto}
+  .cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
+  .cmp th,.cmp td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+  .cmp thead th{border-bottom:1px solid var(--ink);font-family:Inter,var(--font);font-size:16px;font-weight:700}
+  .cmp tbody th{width:14%;font-weight:500;color:var(--ink-3)}
+  .cmp a{color:var(--blue);font-weight:600}
+  .more{display:inline-block;margin-top:28px;font-weight:600;color:var(--blue)}
+  @media (max-width:1080px){.tech{grid-template-columns:1fr;gap:16px;padding:48px 0}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "核心技術", "item": "https://cnxpwr.com/technology/"}]}]</script>
+<link rel="stylesheet" href="/assets/v2/mobile-nav.css">
+<meta property="og:url" content="https://cnxpwr.com/technology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="崇瀚動能 CHONEX POWER">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/hero-offgrid-mountain.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<meta name="theme-color" content="#FAFBFD">
 </head>
-<body class="lang-zh">
-<a class="skip" href="#main">跳至主要內容</a>
+<body>
 <header class="site-header">
-<div class="wrap hdr">
-<a class="logo brand-identity" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="brand-word">CHONEX POWER</span><span class="brand-local"> | 崇瀚動能</span></a>
-<nav class="nav" aria-label="選單"><a href="/about/">關於我們</a><a href="/products/">產品與解決方案</a><a href="/technology/">核心技術</a><a href="/applications/">產業應用</a><a href="/news/">最新消息</a></nav>
-<div class="hdr-right">
-<div class="langs" role="group" aria-label="語言"><a href="/technology/" hreflang="zh-TW" lang="zh-TW" aria-current="true">繁中</a><a href="/en/technology/" hreflang="en" lang="en">EN</a><a href="/jp/technology/" hreflang="ja" lang="ja">日本語</a></div>
-<a class="btn btn-primary btn-sm" href="/contact/">技術詢價</a>
-<details class="mnav"><summary aria-label="選單"><span></span><span></span><span></span></summary>
-<div class="mnav-panel"><a href="/about/">關於我們</a><a href="/products/">產品與解決方案</a><a href="/technology/">核心技術</a><a href="/applications/">產業應用</a><a href="/news/">最新消息</a><a href="/contact/">技術詢價</a></div></details>
-</div>
-</div>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="w">CHONEX POWER</span><span class="l">| 崇瀚動能</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="/products/">產品</a>
+      <a href="/motor/">無刷馬達</a>
+      <a href="/applications/">產業解決方案</a>
+      <a href="/technology/" aria-current="page">核心技術</a>
+      <a href="/about/">關於我們</a>
+      <a href="/news/">最新消息</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/contact/">技術詢價 ↗</a>
+  </div>
 </header>
-<main id="main">
-<nav class="crumbs wrap" aria-label="頁面導覽"><ol><li><a href="/">首頁</a></li><li aria-current="page">核心技術與能源轉化路線</li></ol></nav><div class="power-suite"><section id="technology" class="suite-section suite-alternate" aria-labelledby="technology-title"><div class="wrap">
-<p class="suite-kicker">02 / TECHNOLOGY &amp; ENERGY PATHWAYS</p><h1 id="technology-title">從多元燃料轉化到全場景電力輸出</h1>
-<p class="suite-intro">崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解製氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的氫能動力配置。</p><div class="technology-grid"><article class="technology-card" id="technology-pemfc" aria-labelledby="technology-pemfc-title">
-<p class="technology-code">PEMFC</p><h3 id="technology-pemfc-title">PEMFC 質子交換膜燃料電池</h3>
-<p class="suite-tag">快速啟停・高機動</p><p><strong>特色：</strong>低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應極為靈敏。</p>
-<p class="technology-uses"><strong>主力對應：</strong>CHONEX FC-6000 氫能無人機、H2-5000 可攜式發電機、HC-5000 5kW 移動式氫能充電樁、災區與工地應急電源。</p></article><article class="technology-card" id="technology-sofc" aria-labelledby="technology-sofc-title">
-<p class="technology-code">SOFC</p><h3 id="technology-sofc-title">SOFC 固態氧化物燃料電池</h3>
-<p class="suite-tag">高效率基載・冷熱電三聯供</p><p><strong>特色：</strong>發電效率高且燃料彈性大（適用氫氣、天然氣、生質氣／沼氣），可結合餘熱回收實現熱電共生（CHP）或驅動製冷（CCHP 冷熱電三聯供）。</p>
-<p class="technology-uses"><strong>主力對應：</strong>H2-80K～MW 級大型發電機組、醫院／飯店／食品廠熱電共生、AI 資料中心與大型冷鏈倉儲穩定基載。</p></article><article class="technology-card" id="technology-hybrid" aria-labelledby="technology-hybrid-title">
-<p class="technology-code">SOFC + PEMFC</p><h3 id="technology-hybrid-title">SOFC ＋ PEMFC 複合式混合動力系統（Hybrid System）</h3>
-<p class="suite-tag">基載穩定 ＋ 瞬間削峰填谷</p><p><strong>特色：</strong>結合兩大技術互補優勢——由 SOFC 負責 24 小時高效率穩定基載輸出與餘熱回收，並由 PEMFC 負責應對瞬間湧現的尖峰負載與應急快速啟動，大幅提升系統整體反應速度與設備壽命。</p>
-<p class="technology-uses"><strong>主力對應：</strong>用電波動劇烈的 AI 算力中心、半導體廠區微電網、大型工業園區不斷電核心。</p></article><article class="technology-card" id="technology-ammonia" aria-labelledby="technology-ammonia-title">
-<p class="technology-code">NH₃ → H₂</p><h3 id="technology-ammonia-title">氨裂解產氫與多元燃料整合</h3>
-<p class="suite-tag">突破氫氣高壓儲運瓶頸</p><p><strong>特色：</strong>以容易在常溫微加壓下液化儲運的「氨（NH₃）」作為氫氣載體，透過現場氨裂解技術即產即用高純度氫氣，大幅降低長距離高壓氫氣鋼瓶運輸與儲存門檻；亦支援農畜牧沼氣／生質氣轉化發電。</p>
-<p class="technology-uses"><strong>主力對應：</strong>港口與離島獨立微電網、大型加氫據點、工業園區集中供氫與長期固定式發電系統。</p></article></div>
-<a class="btn btn-primary suite-jump" href="/applications/#applications">查看 12 大實戰應用場景 ↓</a></div></section><section id="contact" class="suite-section suite-surface suite-cta" aria-labelledby="suite-cta-title"><div class="wrap suite-cta-grid"><div>
-<p class="suite-kicker">LET’S ENGINEER WHAT’S NEXT.</p><h2 id="suite-cta-title">不確定您的場域適合 5kW、80kW 還是 MW 級系統？該選 PEMFC、SOFC 還是複合式配置？</h2><p>歡迎提供您的負載需求與使用環境，由崇瀚動能工程團隊為您免費評估最適合的氫能動力配置。</p></div>
-<a class="btn btn-primary" href="/contact/?product=other&amp;purpose=evaluation">預約技術諮詢 / 聯繫我們<span aria-hidden="true">↗</span></a></div></section></div></main>
+<main>
+  <div class="wrap"><nav class="crumb" aria-label="頁面導覽"><a href="/">首頁</a><span>/</span>核心技術</nav></div>
+  <div class="wrap">
+    <section class="page-intro">
+      <p class="eyebrow">TECHNOLOGY &amp; ENERGY PATHWAYS</p>
+      <h1 class="kw-h1">氫燃料電池核心技術：PEMFC、SOFC、複合系統與氨裂解產氫</h1>
+      <p class="slogan">從多元燃料轉化，<br>到<em>全場景電力輸出</em>。</p>
+      <p class="lead">崇瀚動能不拘泥於單一發電硬體，而是整合 PEMFC、SOFC、複合式雙軌架構與氨裂解製氫技術，針對不同場域的燃料條件與負載曲線，提供最具經濟效益的氫能動力配置。</p>
+    </section>
+  </div>
+  <section class="block white techs" aria-label="四大技術路線">
+    <div class="wrap">
+      <article class="tech" id="technology-pemfc">
+        <div class="t-label"><small>01</small><b>PEMFC</b></div>
+        <div>
+          <h2 id="technology-pemfc-title">PEMFC 質子交換膜燃料電池</h2>
+          <p class="t-tag">快速啟停・高機動</p>
+          <p class="t-feat">低溫快速啟動、體積緊湊、使用時僅排出水、不直接排放 CO₂，對負載劇烈變化反應極為靈敏。</p>
+          <div class="t-use"><small>主力對應</small><div class="chips"><a class="chip" href="/products/fc-6000/">FC-6000</a><a class="chip" href="/products/h2-5000/">H2-5000</a><a class="chip" href="/products/hc-5000/">HC-5000</a><span class="chip">災區與工地應急電源</span></div></div>
+        </div>
+      </article>
+      <article class="tech" id="technology-sofc">
+        <div class="t-label"><small>02</small><b>SOFC</b></div>
+        <div>
+          <h2 id="technology-sofc-title">SOFC 固態氧化物燃料電池</h2>
+          <p class="t-tag">高效率基載・冷熱電三聯供</p>
+          <p class="t-feat">發電效率高且燃料彈性大（適用氫氣、天然氣、生質氣／沼氣），可結合餘熱回收實現熱電共生（CHP）或驅動製冷（CCHP 冷熱電三聯供）。</p>
+          <div class="t-use"><small>主力對應</small><div class="chips"><a class="chip" href="/products/h2-80k/">H2-80K</a><span class="chip">醫院／飯店／食品廠熱電共生</span><span class="chip">AI 資料中心與冷鏈倉儲基載</span></div></div>
+        </div>
+      </article>
+      <article class="tech" id="technology-hybrid">
+        <div class="t-label"><small>03</small><b>SOFC ＋ PEMFC</b></div>
+        <div>
+          <h2 id="technology-hybrid-title">複合式混合動力系統（Hybrid System）</h2>
+          <p class="t-tag">基載穩定 ＋ 瞬間削峰填谷</p>
+          <p class="t-feat">由 SOFC 負責 24 小時高效率穩定基載輸出與餘熱回收，PEMFC 負責應對瞬間湧現的尖峰負載與應急快速啟動，大幅提升系統整體反應速度與設備壽命。</p>
+          <div class="t-use"><small>主力對應</small><div class="chips"><a class="chip" href="/products/h2-80k/">H2-80K</a><span class="chip">AI 算力中心</span><span class="chip">半導體廠區微電網</span><span class="chip">工業園區不斷電核心</span></div></div>
+        </div>
+      </article>
+      <article class="tech" id="technology-ammonia">
+        <div class="t-label"><small>04</small><b>NH₃ → H₂</b></div>
+        <div>
+          <h2 id="technology-ammonia-title">氨裂解產氫與多元燃料整合</h2>
+          <p class="t-tag">突破氫氣高壓儲運瓶頸</p>
+          <p class="t-feat">以容易在常溫微加壓下液化儲運的氨（NH₃）作為氫氣載體，透過現場氨裂解即產即用高純度氫氣，大幅降低長距離高壓氫氣鋼瓶運輸與儲存門檻；亦支援農畜牧沼氣／生質氣轉化發電。</p>
+          <div class="t-use"><small>主力對應</small><div class="chips"><span class="chip">港口與離島獨立微電網</span><span class="chip">大型加氫據點</span><span class="chip">工業園區集中供氫</span></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="h-cmp">
+    <div class="wrap">
+      <p class="eyebrow">COMPARISON</p>
+      <h2 class="sec-title" id="h-cmp">技術路線怎麼選</h2>
+      <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">PEMFC</th><th scope="col">SOFC</th><th scope="col">SOFC ＋ PEMFC</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">定位</th><td>快速啟停、高機動</td><td>高效率基載</td><td>基載＋尖峰負載</td></tr>
+          <tr><th scope="row">燃料</th><td>氫氣</td><td>氫氣、天然氣、生質氣／沼氣</td><td>依配置</td></tr>
+          <tr><th scope="row">餘熱利用</th><td>—</td><td>熱電共生 CHP／冷熱電三聯供 CCHP</td><td>由 SOFC 端回收</td></tr>
+          <tr><th scope="row">適合場景</th><td>無人機、可攜發電、移動充電、應急電源</td><td>資料中心、冷鏈、醫院與食品廠</td><td>AI 算力中心、半導體廠區微電網</td></tr>
+          <tr><th scope="row">對應機型</th><td><a href="/products/fc-6000/">FC-6000</a>・<a href="/products/h2-5000/">H2-5000</a>・<a href="/products/hc-5000/">HC-5000</a></td><td><a href="/products/h2-80k/">H2-80K</a></td><td><a href="/products/h2-80k/">H2-80K</a> MW 級配置</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <a class="more" href="/applications/">查看 12 大關鍵場域與推薦配置 →</a>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>不確定您的場域該選 PEMFC、SOFC 還是複合式配置？</h2>
+        <div>
+          <p>請提供使用地點、負載需求與使用期間，由崇瀚動能工程團隊為您免費評估最適合的 PEMFC、SOFC 或複合式氫能動力配置。</p>
+          <a class="btn btn-primary" href="/contact/">預約技術諮詢 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- site-footer:start -->
 <footer class="site-footer">
-<div class="wrap foot">
-<div class="foot-brand"><a class="logo brand-identity" href="/" aria-label="CHONEX POWER | 崇瀚動能"><span class="brand-word">CHONEX POWER</span><span class="brand-local"> | 崇瀚動能</span></a>
-<p class="company-info">崇瀚動能科技股份有限公司｜台灣台南｜<a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a></p></div>
-<div><h2>產品</h2><ul><li><a href="/generator/">氫燃料電池發電機</a></li><li><a href="/microgrid/">氫能微電網與客製能源整合</a></li><li><a href="/rental/">氫能設備租賃服務</a></li><li><a href="/charging/">HC-5000 5kW 移動式氫能充電樁</a></li><li><a href="/motor/">無人機無刷馬達</a></li><li><a href="/uav-power/">無人機氫燃料電池動力模組</a></li></ul></div>
-<div><h2>公司</h2><ul>
-<li><a href="/about/">關於我們</a></li>
-<li><a href="/contact/">技術詢價</a></li>
-<li><a href="/privacy/">隱私權政策</a></li>
-<li><a href="https://line.me/ti/p/eM1nKwsBaR" rel="noopener" target="_blank">LINE 官方帳號</a></li></ul></div>
-</div>
-<div class="wrap foot-base"><span>© 2026 崇瀚動能科技股份有限公司 保留所有權利。</span><span class="motto">Hydrogen Power. Engineered for the Real World.</span></div>
+  <div class="f-wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo">CHONEX POWER<span>| 崇瀚動能</span></div>
+        <p class="f-about">崇瀚動能科技股份有限公司。以台灣 16 年精密製造為基礎，提供從 6kW 氫能無人機、5kW 可攜發電到 MW 級工業備援的氫燃料電池動力系統。</p>
+        <div class="f-contact">
+          <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>
+          <span>台灣台南・UTC+8・中文／English／日本語</span>
+          <a href="https://line.me/ti/p/eM1nKwsBaR" rel="noopener">LINE 官方帳號 ↗</a>
+        </div>
+      </div>
+      <div>
+        <h2>產品</h2>
+        <ul>
+          <li><a href="/products/fc-6000/">FC-6000 氫能無人機</a></li>
+          <li><a href="/products/h2-5000/">H2-5000 可攜式氫能發電機</a></li>
+          <li><a href="/products/hc-5000/">HC-5000 移動式氫能充電樁</a></li>
+          <li><a href="/products/h2-80k/">H2-80K 80kW～MW 級機組</a></li>
+          <li><a href="/motor/">無人機無刷馬達</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>解決方案</h2>
+        <ul>
+          <li><a href="/applications/">產業解決方案</a></li>
+          <li><a href="/rental/">氫能設備租賃</a></li>
+          <li><a href="/microgrid/">氫能微電網與客製整合</a></li>
+          <li><a href="/technology/">核心技術</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>公司</h2>
+        <ul>
+          <li><a href="/about/">關於我們</a></li>
+          <li><a href="/news/">最新消息</a></li>
+          <li><a href="/contact/">技術詢價</a></li>
+          <li><a href="https://hipradv.com/" rel="noopener">母公司 上元先進 ↗</a></li>
+          <li><a href="/privacy/">隱私權政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 崇瀚動能科技股份有限公司 保留所有權利。</span>
+      <i>Hydrogen Power. Engineered for the Real World.</i>
+    </div>
+  </div>
 </footer>
-<script src="/assets/site.js?v=25-applications-b" defer></script>
+<!-- site-footer:end -->
+
+<!-- mobile-nav:start --><script>
+// 手機與平板選單：複製桌機導覽列的連結，不必在每頁重寫一份
+(function () {
+  var wrap = document.querySelector('.site-header .wrap');
+  var nav = wrap && wrap.querySelector('.nav');
+  if (!nav) return;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-btn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'm-menu');
+  btn.setAttribute('aria-label', '開啟選單');
+  btn.innerHTML =
+    '<svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+    '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  wrap.appendChild(btn);
+
+  var menu = document.createElement('nav');
+  menu.id = 'm-menu';
+  menu.className = 'm-menu';
+  menu.setAttribute('aria-label', '主選單');
+  menu.hidden = true;
+  nav.querySelectorAll('a').forEach(function (a) {
+    var l = a.cloneNode(true);
+    l.className = 'm-link';
+    menu.appendChild(l);
+  });
+  var cta = wrap.querySelector('.btn-primary');
+  if (cta) {
+    var c = document.createElement('a');
+    c.className = 'm-cta';
+    c.href = cta.getAttribute('href');
+    c.textContent = cta.textContent;
+    menu.appendChild(c);
+  }
+  var note = document.createElement('p');
+  note.className = 'm-note';
+  note.textContent = '台灣台南・中文／English／日本語服務';
+  menu.appendChild(note);
+  document.body.appendChild(menu);
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    document.body.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width:1081px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+})();
+</script><!-- mobile-nav:end -->
 </body>
 </html>
