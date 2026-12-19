@@ -7,14 +7,15 @@
   --media-bg:#F3EDDF;
   --nav-bg:rgba(255,249,237,.97);
 }
+.site-header{background:var(--bg)}
 .logo{display:block;margin-right:auto;flex:none}
 .site-header .logo img,.site-footer .f-logo img{
   display:block;
   width:202px;
   height:auto;
-  aspect-ratio:3.18;
-  object-fit:cover;
-  object-position:50% 52%;
+  aspect-ratio:1800/566;
+  object-fit:contain;
+  background:var(--bg);
   border-radius:6px;
 }
 .site-footer .f-logo img{width:246px;max-width:100%}
