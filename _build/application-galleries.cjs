@@ -39,7 +39,7 @@ html=html.replace(cardRE,block=>{
   const n=g.groups.reduce((sum,a)=>sum+a[2].split(' ').length,0);
   const label=g.no==='01'?'救援 6 張 · 微電網 6 張':'查看 '+n+' 張';
   const alt=g.cover.startsWith('P')?originals[cursor-1]:captions[g.cover][0]+'（情境示意）';
-  const options=g.models.map(m=>chip(model(m),g.no==='03'?m+' 氫燃料電池發電機':m));
+  const options=g.models.map(m=>chip(model(m),m));
   if(g.extra)options.push(chip(more[g.extra],g.extra));
   if(g.no==='02')for(const [tab,name] of g.groups.slice(1))options.push(chip(url(g)+'#'+tab,name));
   return `<article class="sc" id="${id}" data-m="${g.models.join(' ')}">
