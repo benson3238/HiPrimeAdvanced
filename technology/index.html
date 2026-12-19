@@ -11,44 +11,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/v2/site.css">
+<link rel="stylesheet" href="/assets/v2/site.css?rev=cream1">
 <link rel="stylesheet" href="/assets/v2/footer.css">
 <style>
-  .techs{padding:24px 0}
-  .tech{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:56px;padding:64px 0;border-bottom:1px solid var(--line)}
+  .techs{padding:clamp(6px,1.5vw,20px) 0}
+  .tech{display:grid;grid-template-columns:minmax(240px,.76fr) minmax(0,1.65fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,3.6vw,50px) 0;border-bottom:1px solid var(--line)}
   .tech:last-child{border-bottom:0}
-  .t-label small{font-family:Inter,var(--font);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
-  .t-label b{display:block;margin-top:8px;font-family:Inter,var(--font);font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1.15}
-  .tech h2{font-size:22px;font-weight:700;line-height:1.45}
+  .t-label small{font:600 13px/1.5 Inter,var(--font);letter-spacing:.1em;color:var(--blue)}
+  .t-label b{display:block;margin-top:8px;font:700 clamp(23px,2.24vw,32px)/1.2 Inter,var(--font);white-space:nowrap}
+  .tech h2{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.5}
   .t-tag{margin-top:6px;font-size:16px;font-weight:500;color:var(--blue)}
-  .t-feat{margin-top:16px;font-size:15.5px;line-height:1.9;color:var(--ink-2);max-width:42em}
-  .t-use{margin-top:22px}
-  .t-use small{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
-  .cmp-wrap{margin-top:40px;overflow-x:auto}
-  .cmp{width:100%;min-width:720px;border-collapse:collapse;font-size:15px}
-  .cmp th,.cmp td{padding:18px 20px 18px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
-  .cmp thead th{border-bottom:1px solid var(--ink);font-family:Inter,var(--font);font-size:16px;font-weight:700}
-  .cmp tbody th{width:14%;font-weight:500;color:var(--ink-3)}
-  .cmp a{color:var(--blue);font-weight:600}
-  .more{display:inline-block;margin-top:28px;font-weight:600;color:var(--blue)}
-  @media (max-width:1080px){.tech{grid-template-columns:1fr;gap:16px;padding:48px 0}}
+  .t-feat{margin-top:14px;font-size:16px;line-height:1.85;color:var(--ink-2);max-width:44em}
+  .t-use{margin-top:20px}
+  .t-use small{display:block;font-size:13px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
+  .cmp-wrap{margin-top:30px}
+  .cmp{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+  .cmp th,.cmp td{padding:17px 16px 17px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+  .cmp thead th{border-bottom:1px solid var(--ink);font:700 16px/1.6 Inter,var(--font)}
+  .cmp thead th:first-child{width:14%}
+  .cmp tbody th{font-weight:500;color:var(--ink-3)}
+  .cmp a{color:var(--blue);font-weight:600;white-space:nowrap}
+  .more{display:inline-block;margin-top:24px;font-weight:600;color:var(--blue)}
+  @media(max-width:800px){
+    .tech{grid-template-columns:minmax(0,1fr);gap:14px}
+    .t-label{display:flex;align-items:center;gap:14px}
+    .t-label b{margin-top:0;font-size:clamp(21px,5vw,26px)}
+    .cmp-wrap{margin-top:20px}
+    .cmp,.cmp tbody,.cmp tr,.cmp tbody th{display:block;width:100%}
+    .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .cmp tbody th{padding:13px 0 6px;border:0;color:var(--ink);font-weight:700;font-size:17px}
+    .cmp tr{padding-bottom:10px;border-top:1px solid var(--line)}
+    .cmp td{display:grid;grid-template-columns:clamp(88px,26vw,136px) minmax(0,1fr);gap:12px;padding:7px 0;border:0;font-size:14px;line-height:1.65}
+    .cmp td::before{content:attr(data-label);font:600 13px/1.75 Inter,var(--font);color:var(--ink-3)}
+  }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "核心技術", "item": "https://cnxpwr.com/technology/"}]}]</script>
 <link rel="stylesheet" href="/assets/v2/mobile-nav.css">
+<link rel="stylesheet" href="/assets/v2/brand.css">
 <meta property="og:url" content="https://cnxpwr.com/technology/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="崇瀚動能 CHONEX POWER">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-v5.jpg">
+<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-x8.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#FAFBFD">
+<link rel="icon" type="image/png" href="/assets/v2/img/chonex-battery.png">
+<link rel="apple-touch-icon" href="/assets/v2/img/chonex-battery.png">
+<meta name="theme-color" content="#FFF9ED">
 </head>
-<body>
+<body class="detail">
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/logo-chonex.png" alt="CHONEX" width="536" height="80"><span class="l">崇瀚動能科技</span></a>
+    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404"></a>
     <nav class="nav" aria-label="主選單">
       <a href="/products/">產品</a>
       <a href="/motor/">無刷馬達</a>
@@ -118,11 +131,11 @@
       <table class="cmp">
         <thead><tr><th scope="col"></th><th scope="col">PEMFC</th><th scope="col">SOFC</th><th scope="col">SOFC ＋ PEMFC</th></tr></thead>
         <tbody>
-          <tr><th scope="row">定位</th><td>快速啟停、高機動</td><td>高效率基載</td><td>基載＋尖峰負載</td></tr>
-          <tr><th scope="row">燃料</th><td>氫氣</td><td>氫氣、天然氣、生質氣／沼氣</td><td>依配置</td></tr>
-          <tr><th scope="row">餘熱利用</th><td>—</td><td>熱電共生 CHP／冷熱電三聯供 CCHP</td><td>由 SOFC 端回收</td></tr>
-          <tr><th scope="row">適合場景</th><td>無人機、可攜發電、移動充電、應急電源</td><td>資料中心、冷鏈、醫院與食品廠</td><td>AI 算力中心、半導體廠區微電網</td></tr>
-          <tr><th scope="row">對應機型</th><td><a href="/products/fc-6000/">FC-6000</a>・<a href="/products/h2-5000/">H2-5000</a>・<a href="/products/hc-5000/">HC-5000</a></td><td><a href="/products/h2-80k/">H2-80K</a></td><td><a href="/products/h2-80k/">H2-80K</a> MW 級配置</td></tr>
+          <tr><th scope="row">定位</th><td data-label="PEMFC"><span>快速啟停、高機動</span></td><td data-label="SOFC"><span>高效率基載</span></td><td data-label="SOFC ＋ PEMFC"><span>基載＋尖峰負載</span></td></tr>
+          <tr><th scope="row">燃料</th><td data-label="PEMFC"><span>氫氣</span></td><td data-label="SOFC"><span>氫氣、天然氣、生質氣／沼氣</span></td><td data-label="SOFC ＋ PEMFC"><span>依配置</span></td></tr>
+          <tr><th scope="row">餘熱利用</th><td data-label="PEMFC"><span>—</span></td><td data-label="SOFC"><span>熱電共生 CHP／冷熱電三聯供 CCHP</span></td><td data-label="SOFC ＋ PEMFC"><span>由 SOFC 端回收</span></td></tr>
+          <tr><th scope="row">適合場景</th><td data-label="PEMFC"><span>無人機、可攜發電、移動充電、應急電源</span></td><td data-label="SOFC"><span>資料中心、冷鏈、醫院與食品廠</span></td><td data-label="SOFC ＋ PEMFC"><span>AI 算力中心、半導體廠區微電網</span></td></tr>
+          <tr><th scope="row">對應機型</th><td data-label="PEMFC"><span><a href="/products/fc-6000/">FC-6000</a>・<a href="/products/h2-5000/">H2-5000</a>・<a href="/products/hc-5000/">HC-5000</a></span></td><td data-label="SOFC"><span><a href="/products/h2-80k/">H2-80K</a></span></td><td data-label="SOFC ＋ PEMFC"><span><a href="/products/h2-80k/">H2-80K</a> MW 級配置</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -146,7 +159,7 @@
   <div class="f-wrap">
     <div class="f-top">
       <div>
-        <div class="f-logo"><img src="/assets/v2/img/logo-chonex-full.png" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="670" height="200" loading="lazy"></div>
+        <div class="f-logo"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404" loading="lazy"></div>
         <p class="f-about">崇瀚動能科技股份有限公司。以台灣 16 年精密製造為基礎，提供從 6kW 氫能無人機、5kW 可攜發電到 MW 級工業備援的氫燃料電池動力系統。</p>
         <div class="f-contact">
           <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>

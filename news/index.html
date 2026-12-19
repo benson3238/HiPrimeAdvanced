@@ -11,42 +11,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/v2/site.css">
+<link rel="stylesheet" href="/assets/v2/site.css?rev=cream1">
 <link rel="stylesheet" href="/assets/v2/footer.css">
 <style>
-  .newslist{padding:56px 0 96px}
+  .newslist{padding:clamp(26px,3.4vw,48px) 0 clamp(32px,5vw,72px)}
   .filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-  .filter button{font:inherit;cursor:pointer;height:36px;padding:0 16px;border-radius:999px;border:1px solid #D5DAE2;background:var(--surface);color:var(--ink-2);font-size:14px;font-weight:500}
-  .filter button:hover{border-color:#AEB6C2;color:var(--ink)}
+  .filter button{font:inherit;cursor:pointer;min-height:40px;padding:5px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:14px;font-weight:500}
+  .filter button:hover{border-color:var(--ink-3);color:var(--ink)}
   .filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .news{display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px;padding:40px 0;border-top:1px solid var(--line)}
-  .news.has-img{grid-template-columns:180px minmax(0,1fr) 280px}
+  .news{display:grid;align-items:start;grid-template-columns:clamp(126px,12vw,152px) minmax(0,1fr);gap:clamp(22px,2.6vw,36px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line)}
+  .news.has-img{grid-template-columns:clamp(126px,12vw,152px) minmax(0,1fr) 26%}
   .news[hidden]{display:none}
-  .n-meta time{display:block;font-family:Inter,var(--font);font-size:18px;font-weight:700}
-  .n-cat{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:6px;background:var(--blue-tint);color:var(--blue);font-size:12.5px;font-weight:600}
-  .news h2{font-size:20px;font-weight:700;line-height:1.5}
-  .news p{margin-top:10px;font-size:15.5px;line-height:1.9;color:var(--ink-2);max-width:44em}
+  .n-meta time{display:block;font:700 17px/1.6 Inter,var(--font);font-variant-numeric:tabular-nums}
+  .n-cat{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:6px;background:var(--blue-tint);color:var(--blue);font-size:12.5px;font-weight:600}
+  .news h2{font-size:clamp(19px,1.6vw,22px);font-weight:700;line-height:1.5}
+  .news p{margin-top:10px;font-size:15.5px;line-height:1.85;color:var(--ink-2);max-width:44em}
   .news .chips{margin-top:16px}
   .news .more{display:inline-block;margin-top:14px;font-weight:600;color:var(--blue)}
-  .news img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#EEF1F6}
-  @media (max-width:1080px){.news,.news.has-img{grid-template-columns:1fr;gap:12px}.news img{max-width:420px;order:-1}}
+  .news img{width:100%;height:auto;border-radius:10px;align-self:start;background:var(--media-bg)}
+  @media(max-width:979px){
+    .news{grid-template-columns:minmax(0,1fr);gap:12px 24px}
+    .n-meta{display:flex;align-items:center;gap:12px}
+    .n-meta time{font-size:15px}
+    .n-cat{margin-top:0}
+    .news.has-img{grid-template-columns:minmax(0,1fr) 32%}
+    .news img{grid-column:2;grid-row:1/span 2}
+  }
+  @media(max-width:680px){
+    .news.has-img{grid-template-columns:minmax(0,1fr)}
+    .news img{grid-column:1;grid-row:auto;margin-top:6px;max-width:480px}
+    .filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .filter button{padding:6px 2px;font-size:clamp(12px,3.45vw,14px);min-height:42px}
+    .news .chips{gap:5px}
+  }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "最新消息", "item": "https://cnxpwr.com/news/"}]}]</script>
 <link rel="stylesheet" href="/assets/v2/mobile-nav.css">
+<link rel="stylesheet" href="/assets/v2/brand.css">
 <meta property="og:url" content="https://cnxpwr.com/news/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="崇瀚動能 CHONEX POWER">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-v5.jpg">
+<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-x8.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#FAFBFD">
+<link rel="icon" type="image/png" href="/assets/v2/img/chonex-battery.png">
+<link rel="apple-touch-icon" href="/assets/v2/img/chonex-battery.png">
+<meta name="theme-color" content="#FFF9ED">
 </head>
-<body>
+<body class="detail">
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/logo-chonex.png" alt="CHONEX" width="536" height="80"><span class="l">崇瀚動能科技</span></a>
+    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404"></a>
     <nav class="nav" aria-label="主選單">
       <a href="/products/">產品</a>
       <a href="/motor/">無刷馬達</a>
@@ -70,14 +85,14 @@
   <section class="block white newslist" aria-label="消息列表">
     <div class="wrap">
       <div class="filter" role="group" aria-label="依類別篩選"><button type="button" data-f="all" aria-pressed="true">全部</button><button type="button" data-f="技術里程碑" aria-pressed="false">技術里程碑</button><button type="button" data-f="產品發表" aria-pressed="false">產品發表</button><button type="button" data-f="展會紀錄" aria-pressed="false">展會紀錄</button><button type="button" data-f="國際交流" aria-pressed="false">國際交流</button><button type="button" data-f="媒體報導" aria-pressed="false">媒體報導</button></div>
-      <article class="news" id="event-2026-12" data-c="技術里程碑">
+      <article class="news has-img" id="event-2026-12" data-c="技術里程碑">
         <div class="n-meta"><time>2026.12</time><span class="n-cat">技術里程碑</span></div>
         <div class="n-body">
           <h2 id="news-title-2026-12">產品線全面邁入第二代，佈局 80kW～MW 級與 SOFC 雙軌架構</h2>
           <p>繼第一代 4kW 無人機與 3kW 發電機後，全面升級推出 FC-6000（6kW 八軸重載氫能無人機）與 H2-5000（5kW 可攜式氫能發電機），並同步啟動 H2-80K（80kW～MW 級）大型機組規劃，導入 PEMFC 與 SOFC 雙技術路線，對應 AI 資料中心、半導體備援與重型綠色工地需求。</p>
           <div class="chips"><a class="chip" href="/products/fc-6000/">FC-6000</a><a class="chip" href="/products/h2-5000/">H2-5000</a><a class="chip" href="/products/h2-80k/">H2-80K</a></div>
         </div>
-        
+        <img class="x8-photo" src="/assets/v2/img/fc-6000-x8.webp" srcset="/assets/v2/img/fc-6000-x8-880.webp 880w, /assets/v2/img/fc-6000-x8.webp 2200w" sizes="(max-width:720px) 95vw, 420px" width="2200" height="1200" alt="第二代 FC-6000 X8 共軸八旋翼氫能無人機正面" loading="lazy">
       </article>
       <article class="news has-img" id="event-2026-11" data-c="產品發表">
         <div class="n-meta"><time>2026.11</time><span class="n-cat">產品發表</span></div>
@@ -93,7 +108,6 @@
         <div class="n-body">
           <h2 id="news-title-2026-10">台灣國際智慧能源週回顧</h2>
           <p>回顧台北展會現場實況，與各界產業夥伴交流氫能發電、移動供電及設備租賃在不同場域的落地應用。</p>
-          
         </div>
         <img src="/assets/catalog/expo.webp" alt="台灣國際智慧能源週回顧" loading="lazy" onerror="this.remove()">
       </article>
@@ -102,9 +116,7 @@
         <div class="n-body">
           <h2 id="news-title-2026-05-13">日本 REALIZE 株式會社社長來訪</h2>
           <p>日本 REALIZE 株式會社社長率團來訪，現場展示氫能發電機、氫能無人機與無人機馬達，並就氫能技術與台日市場合作進行深度交流。</p>
-          
         </div>
-        
       </article>
       <article class="news has-img" id="event-2026-03-12" data-c="媒體報導">
         <div class="n-meta"><time>2026.03.12</time><span class="n-cat">媒體報導</span></div>
@@ -122,7 +134,6 @@
           <p>無人機無刷馬達系列於日本京都展會進行實機運轉展示，與國際買家交流高效率動力系統整合方案。</p>
           <div class="chips"><a class="chip" href="/motor/">無刷馬達</a></div>
         </div>
-        
       </article>
     </div>
   </section>
@@ -143,7 +154,7 @@
   <div class="f-wrap">
     <div class="f-top">
       <div>
-        <div class="f-logo"><img src="/assets/v2/img/logo-chonex-full.png" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="670" height="200" loading="lazy"></div>
+        <div class="f-logo"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404" loading="lazy"></div>
         <p class="f-about">崇瀚動能科技股份有限公司。以台灣 16 年精密製造為基礎，提供從 6kW 氫能無人機、5kW 可攜發電到 MW 級工業備援的氫燃料電池動力系統。</p>
         <div class="f-contact">
           <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>

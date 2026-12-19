@@ -11,43 +11,69 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/v2/site.css">
+<link rel="stylesheet" href="/assets/v2/site.css?rev=cream1">
 <link rel="stylesheet" href="/assets/v2/footer.css">
 <style>
-  .pd-hero .big-h1{font-size:clamp(30px,3vw,44px);line-height:1.35}
-  .mgrid{margin-top:40px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-  .mc{display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-  .mc small{font-family:Inter,var(--font);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--ink-3)}
-  .mc b{margin-top:6px;font-family:Inter,var(--font);font-size:40px;font-weight:700;line-height:1.1}
-  .mc span{margin-top:6px;font-size:15px;font-weight:600}
-  .mc i{margin-top:18px;font-style:normal;font-size:12.5px;color:var(--ink-3)}
-  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
-  .steps li{counter-increment:s;padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
-  .steps li::before{content:"0" counter(s);display:block;font-family:Inter,var(--font);font-size:12.5px;font-weight:600;color:var(--blue);letter-spacing:.1em}
+  .pd-hero{padding:clamp(28px,3.6vw,52px) 0 clamp(40px,5vw,68px);gap:clamp(24px,4vw,56px)}
+  .detail .pd-hero .big-h1{font-size:clamp(24px,3vw,40px);line-height:1.4;margin-top:16px}
+  .pd-hero .actions{margin-top:26px}
+  .pd-hero .media{aspect-ratio:16/9}
+  .mgrid{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .mc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:clamp(18px,1.75vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  .mc small{grid-column:1/-1;font:600 12px/1.5 Inter,var(--font);letter-spacing:.12em;color:var(--ink-3)}
+  .mc b{font:700 clamp(28px,2.6vw,36px)/1.2 Inter,var(--font);font-variant-numeric:tabular-nums}
+  .mc span{grid-column:1/-1;font-size:15px;font-weight:600}
+  .mc i{grid-area:2/2;font-style:normal;font-size:12.5px;color:var(--ink-3)}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+  .steps li{counter-increment:s;padding:20px 14px 20px 0;border-bottom:1px solid var(--line)}
+  .steps li::before{content:"0" counter(s);display:block;font:600 12.5px/1.5 Inter,var(--font);color:var(--blue);letter-spacing:.1em}
   .steps b{display:block;margin-top:6px;font-size:17px}
   .steps span{display:block;margin-top:4px;font-size:14px;color:var(--ink-3)}
-  .speclist{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--ink)}
+  .speclist{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
   .speclist li{padding:16px 0;border-bottom:1px solid var(--line);font-weight:500}
-  .fine{padding:40px 0 0;font-size:13px;color:var(--ink-3)}
-  @media (max-width:1080px){.mgrid{grid-template-columns:repeat(3,1fr)}}
-  @media (max-width:720px){.mgrid,.steps,.speclist{grid-template-columns:1fr 1fr}}
+  .fine{padding:30px 0 0;font-size:13px;color:var(--ink-3)}
+  @media(min-width:960px){
+    .pd-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+    .pd-hero .media{order:0}
+  }
+  @media(max-width:959px){
+    .pd-hero .media{order:0;width:100%;max-width:680px;justify-self:center}
+    .pd-hero .desc{max-width:45em}
+    .detail .pd-hero .big-h1{font-size:clamp(23px,6.9vw,34px)}
+  }
+  @media(max-width:780px){
+    .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  }
+  @media(max-width:560px){
+    .mc{display:flex;flex-direction:column;align-items:start;padding:clamp(12px,3.6vw,18px);gap:5px}
+    .mc span{font-size:clamp(13px,3.4vw,15px)}
+    .mc i{margin-top:auto;padding-top:4px}
+    .mgrid{gap:10px;margin-top:20px}
+    .steps{grid-template-columns:1fr}
+    .steps li{padding:14px 0 14px 36px;position:relative}
+    .steps li::before{position:absolute;left:0;top:19px}
+    .steps b{margin-top:0}
+    .speclist{grid-template-columns:1fr 1fr}
+    .speclist li{font-size:14px}
+  }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://cnxpwr.com/"}, {"@type": "ListItem", "position": 2, "name": "無刷馬達", "item": "https://cnxpwr.com/motor/"}]}]</script>
 <link rel="stylesheet" href="/assets/v2/mobile-nav.css">
+<link rel="stylesheet" href="/assets/v2/brand.css">
 <meta property="og:url" content="https://cnxpwr.com/motor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="崇瀚動能 CHONEX POWER">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://cnxpwr.com/assets/v2/img/motor-8718-tray.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#FAFBFD">
+<link rel="icon" type="image/png" href="/assets/v2/img/chonex-battery.png">
+<link rel="apple-touch-icon" href="/assets/v2/img/chonex-battery.png">
+<meta name="theme-color" content="#FFF9ED">
 </head>
-<body>
+<body class="detail">
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/logo-chonex.png" alt="CHONEX" width="536" height="80"><span class="l">崇瀚動能科技</span></a>
+    <a class="logo" href="/" aria-label="CHONEX POWER SYSTEMS 崇瀚動能科技 首頁"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404"></a>
     <nav class="nav" aria-label="主選單">
       <a href="/products/">產品</a>
       <a href="/motor/" aria-current="page">無刷馬達</a>
@@ -69,7 +95,7 @@
         <p class="desc">以精密加工、動力匹配、重量控制及散熱需求為基礎，自主開發六款高效率無刷馬達系列，從輕量多軸到 30 吋槳級重載氫能無人機，支援多軸無人機、重載工業載具與 OEM／ODM 客製化動力整合，並已於日本京都展會進行實機運轉展示。</p>
         <div class="actions"><a class="btn btn-primary" href="/contact/?product=motor&amp;purpose=datasheet">索取技術規格書 ↗</a><a class="btn btn-secondary" href="/contact/?product=motor&amp;purpose=oem">OEM／ODM 洽談</a></div>
       </div>
-      <figure class="media" style="aspect-ratio:16/9"><img src="/assets/v2/img/motor-8718-tray.jpg" alt="CHONEX 8718 重載無刷馬達，八顆整齊排放在產線工作台的零件托盤中" width="2000" height="1125" fetchpriority="high"></figure>
+      <figure class="media"><img src="/assets/v2/img/motor-8718-tray.jpg" alt="CHONEX 8718 重載無刷馬達，八顆整齊排放在產線工作台的零件托盤中" width="1600" height="900" fetchpriority="high"></figure>
     </section>
   </div>
   <section class="block white" aria-labelledby="h-lineup">
@@ -123,7 +149,7 @@
   <div class="f-wrap">
     <div class="f-top">
       <div>
-        <div class="f-logo"><img src="/assets/v2/img/logo-chonex-full.png" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="670" height="200" loading="lazy"></div>
+        <div class="f-logo"><img src="/assets/v2/img/chonex-3color.webp" alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="972" height="404" loading="lazy"></div>
         <p class="f-about">崇瀚動能科技股份有限公司。以台灣 16 年精密製造為基礎，提供從 6kW 氫能無人機、5kW 可攜發電到 MW 級工業備援的氫燃料電池動力系統。</p>
         <div class="f-contact">
           <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>
