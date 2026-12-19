@@ -13,3 +13,4 @@
 .site-footer .f-bottom i{font-style:normal;font-family:Inter,sans-serif;letter-spacing:.04em}
 @media (max-width:1080px){.site-footer .f-top{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.site-footer .f-wrap{padding:56px 20px 28px}.site-footer .f-top{grid-template-columns:1fr;gap:32px}}
+.site-footer .f-logo img{width:220px;height:auto;display:block}
