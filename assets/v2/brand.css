@@ -1,0 +1,56 @@
+/* Palette and identity shared by the home, catalog and interior templates. */
+:root{
+  --bg:#FFF9ED;
+  --surface:#FFFCF5;
+  --line:#E4DCCB;
+  --ink-3:#606977;
+  --media-bg:#F3EDDF;
+  --nav-bg:rgba(255,249,237,.97);
+}
+.logo{display:block;margin-right:auto;flex:none}
+.site-header .logo img,.site-footer .f-logo img{
+  display:block;
+  width:202px;
+  height:auto;
+  aspect-ratio:3.18;
+  object-fit:cover;
+  object-position:50% 52%;
+  border-radius:6px;
+}
+.site-footer .f-logo img{width:246px;max-width:100%}
+.site-footer .f-top{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+.site-footer .f-contact{overflow-wrap:anywhere}
+@media(max-width:1080px){
+  .site-footer .f-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  :root{--header-h:70px}
+  .site-header .logo img{width:176px}
+  .site-footer .f-top{grid-template-columns:minmax(0,1fr)}
+}
+/* Keep the full rotor span, including in the product card grids. */
+.hero-visual.x8,.media.x8,.p-img.x8,.oc .x8-photo,.tl-imgs .x8-photo,.news .x8-photo{
+  aspect-ratio:11/6;
+}
+.hero-visual.x8 img,.media.x8 img,.p-img.x8 img,.oc .x8-photo,.tl-imgs .x8-photo,.news .x8-photo{
+  width:100%;height:auto;object-fit:contain;
+}
+.p-card:hover .p-img.x8 img{transform:none}
+.others:has(.x8-photo) .oc img,.p-grid:has(.x8-photo) .p-img{aspect-ratio:11/6}
+.p-grid:has(.x8-photo) .p-img:not(.x8) img,.others:has(.x8-photo) .oc img:not(.x8-photo){object-fit:contain;background:var(--media-bg)}
+@media(min-width:1081px){
+  .hero-main:has(.x8){grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(32px,3.2vw,52px)}
+}
+.p-img{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.p-img img{min-height:0;min-width:0}
+.hero > .wrap{width:100%}
+.hero{min-height:min(750px,calc(100svh - var(--header-h)))}
+@media(max-width:720px){
+  .hero{min-height:0;padding-top:34px}
+  .hero .eyebrow{font-size:clamp(10px,2.6vw,11px);letter-spacing:.065em;gap:8px;text-wrap:balance}
+  .hero .eyebrow::before{width:18px}
+  .hero h1,.hero .lead{margin-top:20px}
+  .hero .actions{margin-top:24px}
+  .hero-main{gap:28px}
+  .stats{margin-top:36px}
+}
