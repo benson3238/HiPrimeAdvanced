@@ -68,14 +68,15 @@
   .filter button[aria-pressed="true"] small{color:rgba(255,255,255,.72)}
   .filter button:hover{border-color:#AEB6C2;color:var(--ink)}
   .filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  .sc{display:flex;flex-direction:column;padding:32px 30px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);transition:background .2s}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .sc{display:flex;flex-direction:column;min-width:0;padding:28px 24px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);transition:background .2s}
   .sc:hover{background:var(--bg)}
   .sc[hidden]{display:none}
   .sc-no{font-family:Inter,var(--font);font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:.08em}
   .sc h3{margin-top:14px;font-size:20px;font-weight:700;line-height:1.45}
   .sc h3 a:hover{color:var(--blue)}
-  .sc p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--ink-2)}
+  .sc-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;flex:none;margin-top:16px;border-radius:var(--radius);background:var(--media-bg)}
+  .sc p{margin-top:14px;font-size:15px;line-height:1.8;color:var(--ink-2)}
   .rec{margin-top:auto;padding-top:24px}
   .rec small{display:block;font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin-bottom:8px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -103,7 +104,7 @@
 
   @media (max-width:1080px){
     .nav{display:none}
-    .grid{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .triggers{grid-template-columns:1fr 1fr;row-gap:28px}
     .triggers div:nth-child(3){padding-left:0}
     .eng-grid{grid-template-columns:1fr 1fr}
@@ -114,7 +115,10 @@
     .wrap{padding:0 20px}
     .lang{display:none}
     .intro .lead{font-size:16px}
-    .grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .sc{padding:22px clamp(14px,4.5vw,24px) 24px}
+    .sc h3{margin-top:10px;font-size:clamp(18px,5.2vw,20px)}
+    .sc-photo{margin-top:14px}
     .triggers div,.triggers div + div{padding:0 12px 0 0}
     .eng-grid{grid-template-columns:1fr}
     .scenarios,.engage{padding:80px 0}
@@ -193,72 +197,84 @@
         <article class="sc" data-m="H2-80K H2-5000 HC-5000">
           <span class="sc-no">01</span>
           <h3><a href="/products/h2-80k/">災難救援與社區微電網</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/01.webp" width="960" height="540" alt="H2-80K 發電機透過配電箱支援山區救災站的照明與通訊（情境示意）" loading="lazy" decoding="async">
           <p>斷路斷電時，80kW 進駐即點亮災區與生命線。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-80k/">H2-80K</a><a class="chip" href="/products/h2-5000/">H2-5000</a><a class="chip" href="/products/hc-5000/">HC-5000</a></div></div>
         </article>
         <article class="sc" data-m="H2-80K">
           <span class="sc-no">02</span>
           <h3><a href="/technology/#technology-hybrid">AI 資料中心與半導體備援</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/02.webp" width="960" height="540" alt="資料中心機房外並排設置的 H2-80K 備援發電機組（情境示意）" loading="lazy" decoding="async">
           <p>SOFC＋PEMFC 雙軌配置，免等電網升級的 MW 級不斷電保險。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-80k/">H2-80K</a><span class="chip">MW 級併聯</span><span class="chip">SOFC＋PEMFC</span></div></div>
         </article>
         <article class="sc" data-m="">
           <span class="sc-no">03</span>
           <h3><a href="/microgrid/">關鍵通訊與高抗災據點</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/03.webp" width="960" height="540" alt="山區通訊基地台旁的 H2-5000 與正在檢查設備的技術人員（情境示意）" loading="lazy" decoding="async">
           <p>颱風斷網也不怕，長時間穩定待機的備援防線。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><span class="chip">氫燃料電池發電機</span><span class="chip">微電網整合</span></div></div>
         </article>
         <article class="sc" data-m="H2-5000">
           <span class="sc-no">04</span>
           <h3><a href="/rental/">影視展演與大型活動</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/04.webp" width="960" height="540" alt="H2-5000 為戶外舞台的攝影與導播監看設備供電（情境示意）" loading="lazy" decoding="async">
           <p>零廢氣、低噪音，不擾民的潔淨電力。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-5000/">H2-5000</a><span class="chip">設備租賃</span></div></div>
         </article>
         <article class="sc" data-m="FC-6000">
           <span class="sc-no">05</span>
           <h3><a href="/products/fc-6000/">高單價工業與能源巡檢</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/05.webp" width="960" height="540" alt="FC-6000 共軸八旋翼氫能無人機在離岸風場巡檢（情境示意）" loading="lazy" decoding="async">
           <p>告別 20 分鐘換電，大幅延伸長航時任務效率。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/fc-6000/">FC-6000</a></div></div>
         </article>
         <article class="sc" data-m="H2-80K HC-5000">
           <span class="sc-no">06</span>
           <h3><a href="/products/h2-80k/">企業 ESG 與重型綠色工地</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/06.webp" width="960" height="540" alt="工地設置 H2-80K 發電機，並以 HC-5000 為電動工程車充電（情境示意）" loading="lazy" decoding="async">
           <p>80kW 扛下主力負載，5kW 充電樁隨推隨充，免拉臨時電線。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-80k/">H2-80K</a><a class="chip" href="/products/hc-5000/">HC-5000</a></div></div>
         </article>
         <article class="sc" data-m="H2-5000">
           <span class="sc-no">07</span>
           <h3><a href="/technology/#technology-sofc">農漁牧業高價值備援</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/07.webp" width="960" height="540" alt="H2-5000 支援魚塭增氧水車運轉，養殖戶在岸邊檢測水質（情境示意）" loading="lazy" decoding="async">
           <p>守住魚塭水車與溫室環控的最後防線。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-5000/">H2-5000</a><span class="chip">SOFC 沼氣生質能整合</span></div></div>
         </article>
         <article class="sc" data-m="H2-5000 H2-80K">
           <span class="sc-no">08</span>
           <h3><a href="/products/h2-5000/">冷鏈倉儲與行動餐車市集</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/08.webp" width="960" height="540" alt="H2-5000 連接漁港市集的冰淇淋餐車，為冷藏展示櫃供電（情境示意）" loading="lazy" decoding="async">
           <p>零油煙味不斷電，守住生鮮品質與品牌質感。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-5000/">H2-5000</a><a class="chip" href="/products/h2-80k/">H2-80K</a></div></div>
         </article>
         <article class="sc" data-m="FC-6000">
           <span class="sc-no">09</span>
           <h3><a href="/products/fc-6000/">國防、海巡與邊防靜音偵蒐</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/09.webp" width="960" height="540" alt="FC-6000 氫能無人機與巡防艇在岩岸海域巡航（情境示意）" loading="lazy" decoding="async">
           <p>低噪音、低熱源的長航時戰術優勢。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/fc-6000/">FC-6000</a><span class="chip">氫能微電網</span></div></div>
         </article>
         <article class="sc" data-m="H2-5000">
           <span class="sc-no">10</span>
           <h3><a href="/rental/">頂級露營與生態旅遊</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/10.webp" width="960" height="540" alt="山間營地的 H2-5000 透過延長線供應微波爐、電風扇與手機充電（情境示意）" loading="lazy" decoding="async">
           <p>落實無痕山林，不擾亂秘境的安靜電力。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/h2-5000/">H2-5000</a><span class="chip">設備租賃</span></div></div>
         </article>
         <article class="sc" data-m="">
           <span class="sc-no">11</span>
           <h3><a href="/technology/#technology-ammonia">科學研究與地質探勘</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/11.webp" width="960" height="540" alt="地質團隊以 H2-5000 為野外量測儀器和筆電供電（情境示意）" loading="lazy" decoding="async">
           <p>大幅減少人員背電池上山的往返風險。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><span class="chip">可攜式氫能發電系統</span><span class="chip">氨裂解供氫</span></div></div>
         </article>
         <article class="sc" data-m="HC-5000">
           <span class="sc-no">12</span>
           <h3><a href="/products/hc-5000/">電動車與道路救援</a></h3>
+          <img class="sc-photo" src="/assets/v2/scenes/12.webp" width="960" height="540" alt="道路救援人員使用 HC-5000 移動式充電樁為電動車補電（情境示意）" loading="lazy" decoding="async">
           <p>偏鄉沒電顧路，免拖吊直接現場補電。</p>
           <div class="rec"><small>推薦配置</small><div class="chips"><a class="chip" href="/products/hc-5000/">HC-5000</a></div></div>
         </article>
