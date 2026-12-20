@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="404" viewBox="0 0 1080 404" role="img" aria-label="分解・精製した水素をPEFCに供給する方式と、アンモニアを専用のSOFCに直接供給する方式。">
+<rect width="1080" height="404" fill="#f7f9fa"/>
+<g font-family="Yu Gothic, Meiryo, sans-serif" font-weight="700" font-size="22" fill="#122338" text-anchor="middle">
+  <g fill="none" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M165 202H193" stroke="#122338"/>
+    <path d="M193 202V134Q193 122 205 122H218" stroke="#1055b7"/>
+    <path d="M193 202V309Q193 321 205 321H218" stroke="#00766b"/>
+  </g>
+  <circle cx="193" cy="202" r="6" fill="#122338"/>
+  <path d="M213 115L226 122 213 129Z" fill="#1055b7"/>
+  <path d="M213 314L226 321 213 328Z" fill="#00766b"/>
+  <rect x="16" y="112" width="150" height="180" rx="12" fill="#122338"/>
+  <g stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round">
+    <path d="M57 184H125M63 184V146Q91 122 119 146V184ZM63 147H119M83 135V129H99V135M87 129V124H95V129"/>
+    <path d="M65 160Q78 154 91 160T117 160V182H65Z" stroke="none" fill="#73d6c2"/>
+    <path d="M110 150V182M104 150V182M104 156H110M104 163H110M104 170H110M104 177H110" stroke-width="1.7"/>
+  </g>
+  <text x="91" y="222" fill="#fff" font-size="22">NH₃ 供給</text>
+  <path d="M38 237H144" stroke="#547088" stroke-width="1.4"/>
+  <text x="91" y="267" fill="#fff" font-size="18">貯蔵・保安</text>
+
+  <g fill="#1055b7">
+    <circle cx="246" cy="38" r="18"/>
+    <text x="246" y="45" fill="#fff" font-family="Arial,sans-serif" font-size="21">A</text>
+    <text x="277" y="47" text-anchor="start" font-size="24">アンモニアを分解し、精製した水素を PEFC に供給</text>
+    <path d="M228 190H1064" stroke="#d7e1e9" stroke-width="1.6"/>
+    <path d="M393 120H409V115L422 122 409 129V124H393ZM566 120H582V115L595 122 582 129V124H566ZM738 120H754V115L767 122 754 129V124H738ZM897 120H913V115L926 122 913 129V124H897Z"/>
+  </g>
+  <g stroke="#a2bedf" stroke-width="1.8" fill="#fff">
+    <rect x="229" y="72" width="161" height="100" rx="9"/>
+    <rect x="425" y="72" width="138" height="100" rx="9"/>
+    <rect x="598" y="72" width="137" height="100" rx="9"/>
+    <rect x="770" y="72" width="124" height="100" rx="9" fill="#e6effe" stroke="#1055b7"/>
+  </g>
+  <text x="309.5" y="111" font-size="21">外部分解</text>
+  <text x="494" y="111" font-size="18">残留NH₃除去</text>
+  <text x="666.5" y="111" font-size="20">ガス品質</text>
+  <text x="832" y="111" fill="#1055b7" font-family="Arial,sans-serif" font-size="21">PEFC</text>
+  <g font-size="20" fill="#344d64">
+    <text x="309.5" y="146" font-size="18">H₂・N₂・NH₃</text>
+    <text x="494" y="146" font-size="18">水素精製</text>
+    <text x="666.5" y="146" font-size="18">規格の確認</text>
+    <text x="832" y="146" fill="#1055b7" font-size="18">発電</text>
+  </g>
+  <rect x="929" y="72" width="135" height="100" rx="9" fill="#1055b7"/>
+  <path d="M1001 86L982 108H994L990 123 1011 99H999Z" fill="#fff"/>
+  <text x="996.5" y="152" fill="#fff" font-size="21">電力</text>
+
+  <g fill="#00766b">
+    <circle cx="246" cy="226" r="18"/>
+    <text x="246" y="233" fill="#fff" font-family="Arial,sans-serif" font-size="21">B</text>
+    <text x="277" y="235" text-anchor="start" font-size="24">アンモニアを専用の SOFC に直接供給</text>
+    <path d="M393 319H409V314L422 321 409 328V323H393Z"/>
+  </g>
+  <rect x="229" y="269" width="161" height="104" rx="9" fill="#fff" stroke="#93c5bb" stroke-width="1.8"/>
+  <text x="309.5" y="329" font-size="20">専用供給設備</text>
+
+  <rect x="425" y="259" width="449" height="124" rx="9" fill="#e7f5f1" stroke="#00766b" stroke-width="1.8"/>
+  <text x="649.5" y="294" fill="#00766b" font-size="20">内部でアンモニアを分解する専用 SOFC</text>
+  <path d="M445 310H854" stroke="#9dccc3" stroke-width="1.5"/>
+  <text x="532" y="354" font-size="19">内部で分解</text>
+  <path d="M596 343H640V337L654 345 640 353V347H596Z" fill="#00766b"/>
+  <text x="754" y="354" font-size="19">電気化学反応</text>
+
+  <path d="M875 287H907V281L921 289 907 297V291H875Z" fill="#00766b"/>
+  <path d="M875 353H911" stroke="#a44717" stroke-width="3.7" stroke-dasharray="6 4"/>
+  <path d="M907 345L921 353 907 361Z" fill="#a44717"/>
+  <rect x="924" y="262" width="140" height="54" rx="9" fill="#00766b"/>
+  <text x="994" y="297" fill="white" font-size="21">電力</text>
+  <rect x="924" y="326" width="140" height="54" rx="9" fill="#fff1e7" stroke="#ce8053" stroke-width="1.8"/>
+  <text x="994" y="361" fill="#a44717" font-size="19">排熱回収</text>
+</g>
+</svg>
