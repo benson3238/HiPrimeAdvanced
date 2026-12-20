@@ -3,10 +3,50 @@
   <url>
     <loc>https://cnxpwr.com/</loc>
     <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/en/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/jp/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/"/>
   </url>
   <url>
     <loc>https://cnxpwr.com/about/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/about/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/en/about/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/about/"/>
+  </url>
+  <url>
+    <loc>https://cnxpwr.com/jp/about/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/about/"/>
   </url>
   <url>
     <loc>https://cnxpwr.com/products/</loc>
