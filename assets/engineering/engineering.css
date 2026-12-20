@@ -260,3 +260,20 @@ html:lang(ja) .eng-page main .eng-hero h1{font-size:clamp(28px,8.15vw,43px)}
  .sys-card>p{display:block!important}
  .sys-source,.eng-docs li,.sys-figure .eng-board,.sys-card{break-inside:avoid}
 }
+
+/* Equipment photography */
+.eng-page figure.equipment{width:100%;max-width:100%}
+.eng-page figure.equipment .eng-board{background:#edeae1;overflow:hidden;border-radius:11px}
+.eng-page figure.equipment .eng-board img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.eng-page.eng-enhanced .equipment .eng-board img{cursor:zoom-in}
+.eng-page .equipment .eng-figtitle{gap:14px;margin-bottom:10px}
+.eng-page .equipment .eng-figtitle>span{font-size:17px;line-height:1.45}
+.eng-page .equipment .eng-enlarge{flex:none}
+.eng-page .equipment .eng-sim{display:inline-block;color:#006356;font-size:12px;font-weight:650;letter-spacing:.02em;background:#e2eee9;padding:1px 8px;border-radius:4px;margin:0 9px 2px 0;vertical-align:1px}
+.eng-page .equipment figcaption{line-height:1.8}
+.eng-dialog[data-detail] .eng-canvas{background:#101f2c}
+.eng-dialog .eng-canvas img{display:block;max-width:none;height:auto;margin:auto}
+.eng-page .eng-explain p{line-height:1.84}
+@media(max-width:860px){.eng-page figure.equipment{max-width:650px}.eng-page .eng-subgrid{gap:26px}}
+@media(max-width:490px){.eng-page figure.equipment .eng-figtitle>span{font-size:16px}.eng-page figure.equipment .eng-enlarge{font-size:13px;gap:4px}.eng-page .eng-explain h3{font-size:19px}.eng-page main .eng-part-top p{font-size:16px}}
+@media print{.eng-page figure.equipment{max-width:100%}}
