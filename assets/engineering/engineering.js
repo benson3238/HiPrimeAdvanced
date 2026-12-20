@@ -48,22 +48,23 @@
   const canvas=dlg.querySelector('.eng-canvas'),zoom=dlg.querySelector('input'),close=dlg.querySelector('button');
   let caller=null;
   function scale(){
-    const el=canvas.querySelector('svg');
+    const el=canvas.querySelector('svg,img');
     if(!el)return;
-    const vb=el.viewBox.baseVal;
+    const vb=el.tagName==="IMG"?{width:+el.getAttribute("width"),height:+el.getAttribute("height")}:el.viewBox.baseVal;
     const fit=Math.min(canvas.clientWidth,(parseFloat(getComputedStyle(canvas).maxHeight)||innerHeight)*vb.width/vb.height,(window.innerHeight*.94-dlg.querySelector('.eng-tools').offsetHeight-(dlg.querySelector('.eng-caption')?.offsetHeight||0)-25)*vb.width/vb.height);
     el.style.width=Math.max(150,fit)*Number(zoom.value)/100+'px';
   }
   document.body.classList.add('eng-enhanced');
+  for(const photo of document.querySelectorAll('figure.equipment img')){photo.addEventListener('click',()=>photo.closest('figure').querySelector('.eng-enlarge').click())}
   document.querySelectorAll('.eng-enlarge').forEach(button=>{
     button.addEventListener('click',()=>{
       const fig=button.closest('figure');
       const visible=[...fig.querySelectorAll('.eng-board svg')].find(s=>s.getBoundingClientRect().width>0);
-      const drawing=visible||fig.querySelector(".eng-board svg");if(!drawing)return;
+      const drawing=visible||fig.querySelector(".eng-board img, .eng-board svg");if(!drawing)return;
       caller=button;
       dlg.querySelector('strong').textContent=fig.dataset.name;
       dlg.toggleAttribute('data-detail',fig.classList.contains('equipment'));
-      const svg=drawing.cloneNode(true);
+      const svg=drawing.cloneNode(true);if(svg.tagName==='IMG'){svg.loading='eager';svg.removeAttribute('srcset');svg.removeAttribute('sizes');}
       for(const node of [svg,...svg.querySelectorAll('*')]){
         for(const attr of ['id','href','fill','stroke','marker-end','marker-start','clip-path','mask','filter','aria-labelledby']){
           const s=node.getAttribute(attr);
