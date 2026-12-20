@@ -1,0 +1,41 @@
+/* Shared navigation for the catalog, industry and technology layouts. */
+.site-header .wrap{gap:clamp(12px,1.45vw,22px)}
+.site-header .nav{gap:clamp(12px,1.28vw,22px);white-space:nowrap;font-size:14.5px}
+.site-header .nav a[aria-current],.site-header .nav a:hover{color:var(--blue)}
+.site-header .logo{min-width:0;flex-shrink:1}
+.site-header .logo img{max-width:100%}
+.site-header .menu-btn,.site-header .btn-sm{flex:none}
+.site-header .locales{display:flex;align-items:center;flex:none;gap:3px;white-space:nowrap;color:var(--ink-2);font:600 13px/1.25 var(--font)}
+.site-header .locales a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px;border-radius:5px}
+.site-header .locales a[aria-current],.site-header .locales a:hover{color:#004bc6;background:#e9f0ff}
+.site-header .locales a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.site-footer .f-logo a{display:inline-block;max-width:100%}
+@media(min-width:1081px) and (max-width:1239px){
+  .site-header .wrap{gap:13px}
+  .site-header .nav{gap:13px;font-size:14px}
+  .site-header .btn-sm{font-size:13px;padding-inline:12px}
+  .site-header .logo img{width:164px}
+}
+@media(min-width:1121px){
+  .bar .nav,.hdr .global{gap:clamp(14px,1.44vw,28px);white-space:nowrap}
+}
+@media(min-width:1121px) and (max-width:1339px){
+  .bar .row,.hdr .hbar,.hdr .hdtools{gap:13px}
+  .bar .nav,.hdr .global{gap:15px}
+  .bar .nav,.hdr .global a{font-size:14px}
+  .bar .langs a,.hdr .languages a{padding-inline:6px}
+}
+@media(max-width:1120px){
+  .hdr .global,.bar .nav.open{max-height:calc(100dvh - 85px);overflow-y:auto}
+}
+@media(max-width:720px){
+  .site-header .wrap{gap:7px;padding-inline:14px}
+  .site-header .logo img{width:clamp(116px,40vw,174px)}
+  .site-header .locales{font-size:12px;gap:0}
+  .site-header .locales a{padding:6px;min-height:40px}
+  .site-header .menu-btn{margin-right:-8px}
+}
+@media(max-width:360px){
+  .site-header .wrap{gap:4px;padding-inline:12px}
+  .site-header .locales a{padding-inline:5px}
+}
