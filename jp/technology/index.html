@@ -1,7 +1,325 @@
-<!DOCTYPE html>
-<html lang="zh-TW"><head><meta charset="utf-8">
-<title>頁面已移至新網址</title>
-<link rel="canonical" href="https://cnxpwr.com/technology/">
-<meta http-equiv="refresh" content="0; url=https://cnxpwr.com/technology/">
-<script>location.replace("https://cnxpwr.com/technology/")</script>
-</head><body><p>此頁面已移至 <a href="https://cnxpwr.com/technology/">https://cnxpwr.com/technology/</a></p></body></html>
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9ed">
+
+<title>工場・病院のBCPと水素燃料電池｜分散型電源の選定｜CHONEX</title>
+<meta name="description" content="工場・病院・通信拠点の停電対策と自家発電に。PEFCとSOFCの違い、UPS・蓄電池との役割分担、コージェネによる排熱利用を解説。必要な出力と運転時間、燃料の調達条件から、導入に適した構成を検討します。">
+<link rel="canonical" href="https://cnxpwr.com/jp/technology/">
+<link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/technology/">
+<link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/technology/">
+<link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/technology/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CHONEX Power Systems">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="工場・病院のBCPと水素燃料電池｜分散型電源の選定｜CHONEX"><meta property="og:description" content="工場・病院・通信拠点の停電対策と自家発電に。PEFCとSOFCの違い、UPS・蓄電池との役割分担、コージェネによる排熱利用を解説。必要な出力と運転時間、燃料の調達条件から、導入に適した構成を検討します。"><meta property="og:url" content="https://cnxpwr.com/jp/technology/">
+<meta property="og:image" content="https://cnxpwr.com/assets/chonex-technology/hero.webp"><meta property="og:image:width" content="1536"><meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="金属製の端板でセルを挟んだ燃料電池スタックのイメージ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cnxpwr.com/#organization","name":"CHONEX Power Systems","legalName":"崇瀚動能科技股份有限公司","url":"https://cnxpwr.com/","logo":"https://cnxpwr.com/assets/chonex-technology/chonex-cream.svg"},{"@type":"BreadcrumbList","@id":"https://cnxpwr.com/jp/technology/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://cnxpwr.com/"},{"@type":"ListItem","position":2,"name":"コア技術","item":"https://cnxpwr.com/jp/technology/"}]},{"@type":"WebPage","@id":"https://cnxpwr.com/jp/technology/#webpage","url":"https://cnxpwr.com/jp/technology/","inLanguage":"ja","name":"工場・病院のBCPと水素燃料電池｜分散型電源の選定｜CHONEX","headline":"工場・病院・通信拠点のBCPを支える水素燃料電池と分散型電源","description":"工場・病院・通信拠点の停電対策と自家発電に。PEFCとSOFCの違い、UPS・蓄電池との役割分担、コージェネによる排熱利用を解説。必要な出力と運転時間、燃料の調達条件から、導入に適した構成を検討します。","image":"https://cnxpwr.com/assets/chonex-technology/hero.webp","publisher":{"@id":"https://cnxpwr.com/#organization"},"breadcrumb":{"@id":"https://cnxpwr.com/jp/technology/#breadcrumb"},"about":[{"@type":"Thing","name":"固体高分子形"},{"@type":"Thing","name":"固体酸化物形"},{"@type":"Thing","name":"マイクログリッド"},{"@type":"Thing","name":"アンモニア利用"},{"@type":"Thing","name":"排ガスの水素回収"}]}]}</script>
+<link rel="icon" type="image/png" href="../../assets/chonex-technology/chonex-battery.png">
+<style>:root{--ivory:#fff9ed;--ink:#112b2d;--body:#304746;--mint:#00785d;--pine:#005445;--rule:#d8d9cb;--fine:#526960;--head:85px;--gap:clamp(22px,5.7vw,114px);--en:"Helvetica Neue",Arial,sans-serif;color-scheme:light;scroll-padding-top:calc(var(--head) + 18px)}
+*{box-sizing:border-box}
+html,body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{background:var(--ivory);color:var(--ink);font:16px/1.7 var(--en),"PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#bce5ce;color:#073f32}
+.edition.ja{font-family:var(--en),"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-break:strict}
+button,select{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none;color:inherit}
+a,button{transition:color .18s,background-color .18s,border-color .18s}
+a:focus-visible,button:focus-visible{outline:3px solid #2974d4;outline-offset:4px}
+img,svg{display:block;max-width:100%;height:auto}
+.ic{flex:none;display:inline-block;vertical-align:middle}
+.wrap{width:min(1370px,100% - var(--gap)*2);margin-inline:auto}
+.bundle .edition{display:none}
+.bundle:not(:has(:is(.en,.ja):target,:is(.en,.ja) :target)) .edition.zh,.bundle .edition:target,.bundle .edition:has(:target){display:block}
+.bundle[data-lang] .edition{display:none!important}
+.bundle[data-lang=zh] .zh,.bundle[data-lang=en] .en,.bundle[data-lang=ja] .ja{display:block!important}
+.hdr{position:sticky;top:0;z-index:15;background:var(--ivory);border-bottom:1px solid #1e44362b}
+.hbar,.global,.hdtools,.languages,.action,.plain,.back,.buttons,.kicker,.sltools,.desc,.foot{display:flex;align-items:center}
+.hbar,.foot{justify-content:space-between;gap:16px;height:calc(var(--head) - 1px)}
+.brand{flex:none;width:clamp(146px,12vw,184px)}
+.brand img{width:100%}
+.global{height:100%;gap:clamp(16px,2.14vw,39px);white-space:nowrap}
+.global a{display:flex;align-items:center;position:relative;font-size:clamp(14px,1.09vw,17px);height:100%;font-weight:650}
+.global [aria-current],.global a:hover,.languages a:hover,.plain:hover,.back:hover{color:var(--mint)}
+.global [aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--mint)}
+.hdtools{gap:clamp(14px,1.9vw,32px)}
+.languages{gap:0;color:#52615e;line-height:1;font-weight:600;font-size:13px;white-space:nowrap}
+.languages a{position:relative;padding:10px 9px}
+.languages a+a:before{content:"";position:absolute;width:1px;height:11px;left:0;top:calc(50% - 6px);background:#bfc6ba}
+.languages [aria-current]{color:var(--mint);font-weight:800}
+.action,.plain,.links a,.back{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1.35;gap:16px;font-weight:700}
+.action,.finish .links a:first-child{background:var(--pine);color:#fffdf5;border-radius:5px;min-height:53px;padding:14px 24px}
+.action:hover,.finish .links a:first-child:hover{background:#007858;color:white}
+.contact{font-size:14px;gap:12px;min-height:42px;padding:11px 16px}
+.contact .ic{width:16px}
+.hamb,.tocbutton{display:none}
+.hero{position:relative;background:linear-gradient(108deg,#fff9ed 0%,#fff9ed 23%,#f7f3e9 69%,#f1eee6 100%);isolation:isolate;overflow:hidden}
+.lead{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(510px,41vw,670px);padding:clamp(52px,4.5vw,80px) 0 clamp(58px,5vw,83px);position:relative}
+.kicker,.ribbon,.fig,.art small{font-family:var(--en),"Microsoft JhengHei","Yu Gothic",sans-serif;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.14em;color:var(--mint)}
+.kicker{gap:15px;margin-bottom:26px;letter-spacing:.145em}
+.kicker i{height:1px;background:currentColor;width:36px}
+.copy{position:relative;z-index:2;pointer-events:none}
+.copy *{pointer-events:auto}
+h1{font-size:clamp(51px,4.65vw,77px);line-height:1.22;letter-spacing:-.042em;font-weight:800;text-wrap:balance}
+h1 span{color:#006a54}
+.en h1{font-size:clamp(46px,4.06vw,67px);line-height:1.04;letter-spacing:-.047em;text-wrap:balance;max-width:620px}
+.ja h1{font-size:clamp(30px,3vw,46px);letter-spacing:-.04em;line-height:1.37;text-wrap:initial}
+.tag{font-weight:700;font-size:clamp(16px,1.44vw,22px);margin-top:23px;line-height:1.55;color:#203c3c}
+.question{font-size:clamp(16px,1.22vw,19px);line-height:1.88;margin-top:11px;color:#485955;max-width:30em;text-wrap:pretty}
+.en .question{font-size:clamp(16px,1.2vw,19px);line-height:1.62;max-width:33em}
+.ja .tag{max-width:24em;font-weight:500;line-height:1.9}
+.buttons{gap:28px;flex-wrap:wrap;margin-top:33px}
+.plain{gap:11px;padding:10px 0}
+.showcase{z-index:1;position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:-28px -3vw -28px -1vw}
+.slides{width:100%;aspect-ratio:1.5;display:grid;align-items:center}
+.slide{width:100%;height:100%;cursor:zoom-in;border-radius:3px;overflow:hidden}
+.slide img{height:100%;width:100%;object-fit:contain}
+.slide.s0{mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 9%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 84%,transparent);mask-composite:intersect}
+.slide:not(.s0){width:92%;margin-inline:4%;height:auto}
+.sltools{position:relative;z-index:1;margin:-.9vw 3vw -5px 1.8vw;gap:9px;justify-content:flex-end}
+.sltools button,.zoom span,.lbnav button{border-radius:50%;height:39px;width:39px;display:grid;place-items:center;border:1px solid #a7b4a9;flex:none}
+.sltools .ic,.zoom span .ic{width:17px}
+.sltools button:hover,.zoom:hover span,.lbnav button:hover{background:var(--pine);color:white;border-color:var(--pine)}
+.desc{margin-right:auto;color:#4d625d;line-height:1.55;font-size:13px;gap:13px}
+.fig{display:inline-flex;align-items:center;gap:12px;letter-spacing:.04em;font-family:Consolas,monospace;font-size:14px;color:var(--pine)}
+.fig:after{content:"";background:#6e9081;width:38px;height:1px}
+.jump{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--rule);padding:32px 0}
+.jump a{padding:0 clamp(19px,2.28vw,36px);position:relative}
+.jump a:first-child{padding-left:0}
+.jump a:last-child{padding-right:0}
+.jump a+a{border-left:1px solid var(--rule)}
+.art,.jump a span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lineart{width:39px;height:39px;color:var(--mint)}
+.art small{font-size:13px;letter-spacing:.07em;font-family:Consolas,monospace;color:#61776e;align-self:flex-start}
+.jump a span{line-height:1.4;font-size:clamp(16px,1.42vw,22px);font-weight:750;margin-top:16px;letter-spacing:-.015em}
+.en .jump a span,.ja .jump a span{font-size:clamp(15px,1.25vw,20px);min-height:2.7em;align-items:flex-start}
+.jump a .ic{color:var(--mint);width:18px;transition:transform .25s}
+.jump a:hover,.jump a:hover small{color:var(--mint)}
+.jump a:hover .ic{transform:translate(3px,-3px)}
+.story{display:grid;grid-template-columns:20% 1fr;gap:6.4%;align-items:stretch}
+.reader{min-width:0}
+.tocinner{position:sticky;top:calc(var(--head) + 28px);margin-top:68px;max-height:calc(100dvh - var(--head) - 44px);overflow:auto;scrollbar-width:thin}
+.toc-title{font-size:15px;font-weight:750;letter-spacing:.045em;margin-bottom:15px}
+.toc a{font-size:clamp(14px,1.06vw,16px);line-height:1.35;padding:10px 8px 10px 17px;color:#4b635c;font-weight:500;display:block;border-left:2px solid #d7dacd}
+.toc a:hover,.toc a.here{color:var(--mint);font-weight:700;border-color:var(--mint)}
+.toc a.btt{border:0;margin-top:12px;font-size:13px;padding-left:0}
+.btt .ic{margin-right:9px;width:17px}
+.chapter{padding:clamp(48px,5vw,78px) 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,1.25vw,19px);color:var(--body);line-height:1.95;overflow-wrap:anywhere;scroll-margin-top:-16px}
+.chapter:last-child{border:0}
+.en .chapter{line-height:1.78}
+h2,h3{font-weight:760;color:var(--ink);line-height:1.38;letter-spacing:-.028em;text-wrap:pretty}
+h2{font-size:clamp(30px,2.75vw,46px)}
+.en h2{line-height:1.18}
+.ja h2{font-size:clamp(26px,2.15vw,35px)}
+.ribbon{margin-bottom:14px;letter-spacing:.16em}
+h2.techname{position:relative}
+.techname span{color:var(--mint);font-family:var(--en);font-weight:570;letter-spacing:-.02em;font-size:.9em}
+.techname b{font-weight:300;color:#8d9f96}
+.en h2+.subtitle+.techname,.ja h2+.subtitle+.techname,.ja h2+.techname{font-size:1.5em;margin-top:36px}
+h3{font-size:clamp(21px,1.65vw,27px);line-height:1.45;margin-top:36px;letter-spacing:-.013em}
+.chapter p{margin-top:16px;text-wrap:pretty}
+.chapter .subtitle{font-weight:650;color:var(--mint);font-size:1.12em;line-height:1.55;margin-top:10px}
+.chapter .large{font-size:1.1em;font-weight:540;color:#183e38;margin-top:25px}
+.chapter p a,.ref-list a{color:#006556;text-decoration:underline;text-decoration-color:#8cae9d;text-underline-offset:4px}
+.chapter a:hover{color:#008958;text-decoration:underline;text-underline-offset:4px}
+.duo,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px);align-items:start;margin:27px 0}
+.split{align-items:center}
+.split figure,.duo figure,.split div>:first-child,.duo div>:first-child{margin-top:0}
+figure{margin-top:30px}
+figure button{position:relative;display:block;cursor:zoom-in;width:100%;background:#f7f9fa;border:1px solid #d3d9d4;overflow:hidden;border-radius:6px}
+figure button img{width:100%;height:auto}
+.duo figure img{height:auto;aspect-ratio:1.68;object-fit:cover}
+.duo .diagram img{object-fit:contain}
+.zoom span{position:absolute;right:10px;bottom:10px;background:#fffdf3f0;color:#13433a;width:32px;height:32px;border-color:#c7cec3}
+.diagram .zoom span{opacity:0;transition:opacity .18s}
+.diagram .zoom:hover span,.diagram .zoom:focus-visible span{opacity:1}
+figcaption,.chapter p.note,.sources,.ref-list ul{font-size:14px;line-height:1.8;color:var(--fine);margin-top:10px}
+figcaption{display:flex;gap:10px;align-items:baseline;line-height:1.55}
+figcaption em{font-style:normal}
+figcaption:before{content:"";flex:none;width:15px;height:1px;background:var(--mint);transform:translateY(-4px)}
+.matrix{margin-top:23px;border-radius:5px;overflow:hidden;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:clamp(15px,1.13vw,17px);line-height:1.67;text-align:left;background:#fffdf7}
+th,td{padding:15px 18px;vertical-align:top}
+th{font-weight:700;line-height:1.55}
+thead{background:#143f38;color:var(--ivory)}
+tbody th{color:#154d41;width:23%}
+tbody tr+tr{border-top:1px solid #e3e4d9}
+tbody tr:nth-child(even){background:#f4f4e9}
+.values tbody th{width:auto}
+.panel,.ask{margin-top:26px;padding:24px 29px;background:#e7f2e8;border-left:3px solid var(--mint);border-radius:0 5px 5px 0}
+.panel h3,.ask strong{color:var(--pine);margin-top:0}
+.panel p{margin-top:9px}
+.ask{line-height:1.82;font-size:.94em;padding-block:19px}
+.ask p{margin-top:0}
+.links{display:flex;align-items:center;gap:15px 29px;flex-wrap:wrap;margin-top:23px}
+.links a{font-size:16px;gap:7px;color:var(--pine)}
+.links a:after{content:"↗";font-size:1.1em;font-weight:500}
+.sources{margin-top:26px;color:#829087}
+.sources strong{color:#2e544b}
+.sources a{color:var(--fine);display:inline}
+.rows,.queries,.chapter ol{padding:0;margin:24px 0 0;border-top:1px solid var(--rule)}
+.rows>div,.queries>div,.chapter ol li{display:grid;grid-template-columns:31% 1fr;gap:4%;padding:24px 0;border-bottom:1px solid var(--rule);list-style:none}
+.rows h3,.queries h3,.chapter ol strong{font-size:1.05em;color:var(--pine)}
+.rows h3,.queries h3,.rows p,.queries p{margin:0}
+.queries>div:last-child,.chapter ol li:last-child{border:0;padding-bottom:0}
+.queries h3{line-height:1.72}
+.queries h3:before{content:"Q";font:600 16px/1.5 var(--en);margin-right:10px}
+.chapter.finish{margin:54px 0 62px;padding:clamp(30px,3vw,50px);background:#073c34;color:#f8f5e9;border-radius:7px;border:none}
+.finish h2,.finish .links a{color:var(--ivory)}
+.finish h2{font-size:clamp(26px,2.3vw,38px)}
+.finish .links a:first-child{color:var(--ink);background:var(--ivory)}
+.ref-list{padding-top:0}
+.ref-list ul{column-count:2;padding-left:20px}
+.ref-list li{break-inside:avoid;margin-bottom:7px}
+footer{border-top:1px solid var(--rule)}
+.foot{height:auto;min-height:160px;font-size:15px;gap:34px}
+.foot div{margin-right:auto}
+.foot div a{display:block;color:#476155}
+.back{font-size:14px}
+.lightbox{width:96vw;height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:8px;background:#f8f8f5;color:var(--ink)}
+.lightbox::backdrop{background:#071915d9}
+body:has(.lightbox[open]){overflow:hidden}
+.lbnav{display:flex;align-items:center;padding:9px 14px;gap:9px;border-bottom:1px solid var(--rule);height:67px;background:var(--ivory)}
+.lbnav p{flex:1;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbnav .percent{font:600 13px/1 var(--en);width:60px;border:none}
+.stage{overflow:auto;height:calc(100% - 67px);overscroll-behavior:contain}
+.holder{width:100%;height:100%;display:grid;place-items:center}
+.holder img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;max-height:100%;cursor:zoom-in}
+@media(max-width:1240px){.wrap{--gap:4vw}.global{gap:16px}.hbar,.hdtools{gap:12px}.languages a{padding-inline:7px}.global a{font-size:14px}.en .brand{width:135px}.en .contact{gap:6px;padding-inline:12px}.lead{grid-template-columns:47% 53%}.showcase{margin-right:-2vw}.story{gap:5%}.ja .jump a{padding-inline:12px}.ja .jump a:first-child{padding-left:0}.ja .jump a:last-child{padding-right:0}}
+@media(max-width:1120px){:root{--head:74px}.hamb{display:grid;place-items:center;width:35px;height:41px}.hamb .ic{width:24px}.hamb .close,.hamb[aria-expanded=true] .menu{display:none}.hamb[aria-expanded=true] .close{display:block}.global{display:none;height:auto;position:absolute;top:100%;left:0;right:0;background:var(--ivory);border-block:1px solid var(--rule);box-shadow:0 14px 22px #14271a15;padding:12px var(--gap);z-index:2}
+.hbar:has(.hamb[aria-expanded=true]) .global{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.global a{padding:15px 0;font-size:16px}.global [aria-current]:after{width:30px}.hdtools{gap:20px}
+.lead{padding-block:46px;min-height:480px}.sltools{margin-right:2vw}.tag{font-size:17px}.copy .action{padding:13px 17px;min-height:47px}.copy a{font-size:15px}.buttons{gap:20px}.kicker{font-size:11px}.story{gap:4%;grid-template-columns:21% 1fr}.jump a{padding-inline:16px}.art small{font-size:12px}.toc a{padding-left:11px}.en h1{font-size:43px}.en .buttons{gap:13px}.en .buttons a{font-size:14px;gap:9px}
+}
+@media(max-width:920px){
+:root{scroll-padding-top:calc(var(--head) + 56px)}
+.story{display:block}.toc{position:sticky;top:calc(var(--head) - 1px);z-index:11;background:var(--ivory)}.tocinner{margin:0;position:relative;top:0;overflow:visible;border-bottom:1px solid var(--rule);background:var(--ivory)}.toc-title{display:none}
+.tocbutton{display:flex;align-items:center;gap:10px;text-align:left;width:100%;height:50px;color:var(--pine);font-size:14px;font-weight:700}
+.tocbutton span{flex:1}.tocbutton+.toc-title+nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 14px 26px #14271a22;max-height:calc(100dvh - 150px);padding:12px 14px;overflow-y:auto}
+.tocbutton[aria-expanded=true]+.toc-title+nav{display:block}.tocbutton[aria-expanded=true] .plus{transform:rotate(45deg)}
+.jump a{padding-inline:11px}.jump a .ic{display:none}.jump a span{font-size:15px}.art .lineart{width:32px}.jump{padding-block:25px}
+.en .lead{grid-template-columns:51% 49%}.en .buttons a:last-child{display:none}.en h1{font-size:37px}.zh h1{font-size:5.65vw}.ja h1{font-size:3.42vw}.question{font-size:15px}.tag{font-size:16px}.buttons{gap:13px;margin-top:22px}.copy a{font-size:14px;gap:8px}.sltools{gap:6px}.sltools button{width:34px;height:34px}.desc{font-size:12px;gap:8px}.fig:after{width:19px}.fig{gap:8px}.lead{min-height:420px}.kicker{gap:10px}.kicker i{width:23px}
+}
+@media(max-width:740px){
+:root{--head:66px;--gap:5vw}.wrap{--gap:5vw}.hbar{gap:8px}.hdtools{gap:10px}.brand,.en .brand{width:131px}.contact{display:none}.languages a{font-size:12px;padding-inline:7px}.hamb{width:27px}.hbar:has(.hamb[aria-expanded=true]) .global{grid-template-columns:repeat(2,1fr)}.global a{font-size:15px}
+.lead,.en .lead{display:flex;flex-direction:column;align-items:stretch;padding:32px 0 20px}
+.kicker{font-size:10px;letter-spacing:.12em;margin-bottom:17px;gap:11px}.kicker i{width:24px}
+.zh h1{font-size:clamp(37px,10vw,56px)}.ja h1{font-size:clamp(23px,6.65vw,39px);line-height:1.38}.en h1{font-size:clamp(33px,8.5vw,49px);line-height:1.09;letter-spacing:-.04em;text-wrap:pretty}
+.question,.en .question{margin-top:9px;max-width:none;font-size:15px;line-height:1.73}
+.tag,.ja .tag{margin-top:15px;font-size:16px;line-height:1.65}
+.copy .action{padding:12px 15px;min-height:44px}.buttons{gap:16px}.en .buttons a:last-child{display:inline-flex}
+.showcase{margin:12px 0 0;width:100%;max-width:530px;align-self:center}.slides{align-self:center;max-height:328px}.sltools{margin:-3px 0 0}.desc{font-size:11.5px}.fig{font-size:12px}.slides .slide{max-height:328px}
+.jump{display:flex;overflow-x:auto;scrollbar-width:thin;width:100%;padding:21px var(--gap);scroll-snap-type:x proximity;scroll-padding-left:var(--gap)}
+.jump a{flex:none;scroll-snap-align:start;min-width:115px;padding-inline:15px}.art{gap:20px}.jump a span,.ja .jump a span,.en .jump a span{font-size:14px;min-height:0;margin-top:9px;white-space:nowrap}
+.ja .jump a{padding-inline:14px}.lineart,.art .lineart{width:30px;height:30px}.toc{margin-inline:calc(-1 * var(--gap));padding-inline:var(--gap);box-shadow:0 3px 7px #152d1f08}
+.tocinner{border:0}.chapter{padding-block:41px;line-height:1.85;font-size:16px}.chapter h2{font-size:clamp(25px,6vw,32px)}.en .chapter h2{font-size:27px}.ja .chapter h2{font-size:23px}.chapter .large{font-size:17px}.chapter p{margin-top:14px}.chapter .subtitle{margin-top:8px;font-size:17px}.chapter .ask p,.chapter .split div p:first-child{margin-top:0}
+.chapter h3{font-size:20px;margin-top:26px}.chapter .panel h3,.chapter .duo h3,.chapter .split h3{margin:0}.split,.duo{grid-template-columns:minmax(0,1fr);margin-top:21px;gap:20px}
+figcaption,.chapter p.note,.sources{font-size:13px}.panel,.ask{padding:18px}.diagram .zoom{overflow:visible}.diagram .zoom span{opacity:1;right:1px;bottom:-35px;width:28px;height:28px}.diagram figcaption{padding-right:34px}
+.matrix{border-radius:4px}.values table{font-size:clamp(12px,3.28vw,15px)}.values td,.values th{padding:10px 6px}.values td{white-space:nowrap}.values tbody th{width:auto}
+.longtable table,.longtable tbody,.longtable tr,.longtable th,.longtable td{display:block}.longtable thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.longtable tbody th{background:#e4ede2;width:100%;padding:11px 14px;font-size:16px}.longtable tbody td{display:grid;grid-template-columns:32% 1fr;gap:9px;padding:8px 14px;font-size:15px}
+.longtable tbody td:before{content:attr(data-label);color:var(--fine);font-size:13px;font-weight:650;padding-top:1px}.longtable tbody tr{padding-bottom:6px}
+.rows>div,.queries>div,.chapter ol li{display:flex;flex-direction:column;gap:9px;padding:20px 0}.queries h3,.rows h3{font-size:18px;margin:0}.rows p,.queries p{margin:0}.links{gap:16px}.links a{font-size:15px}.chapter.finish{margin:37px 0;padding:27px 22px}.chapter.finish a:first-child{width:100%;font-size:15px;padding:12px 10px}.ref-list ul{column-count:1}
+.foot{flex-wrap:wrap;gap:17px;padding-block:34px}.foot div{order:3;width:100%}.foot .brand{width:150px}.lbnav{padding:8px;gap:5px}.lbnav button{height:34px;width:34px}.lbnav p{font-size:13px}.lightbox{width:100vw;height:100dvh;border-radius:0}
+}
+@media(max-width:370px){.brand,.en .brand{width:110px}.hdtools{gap:5px}.languages a{padding-inline:6px}.kicker{font-size:9px}.values td{white-space:normal}.en .buttons a:last-child{display:none}.copy a{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.hdr,.buttons,.jump,.toc,.showcase button:not(.s0),.zoom span,.lbnav,.back,.lightbox{display:none!important}.wrap{width:100%}.story{display:block}.chapter{padding:24px 0;font-size:11pt}.lead{min-height:0;padding:10pt 0}.hero h1{font-size:27pt}.question,.hero p,.chapter p,td,th{font-size:10pt}.chapter h2{font-size:18pt}.chapter h3{font-size:14pt}table,figure,.ask,.panel,h2,h3,.split,.duo,tr{break-inside:avoid}h2,h3{break-after:avoid}.chapter.finish{background:transparent;color:#123c32}.finish h2,.finish .links a{color:#123c32}*{print-color-adjust:exact}}
+.slide.s0{mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 93%,transparent)}
+.en h1{font-weight:700;letter-spacing:-.043em}
+.en .tag{text-wrap:balance}
+.sources{display:flex;align-items:baseline;gap:7px 19px;flex-wrap:wrap;line-height:1.65}
+.sources strong{font-weight:700}
+.sources a{display:inline;max-width:100%;color:#455e57;border-bottom:1px solid #bdc7b9;text-decoration:none}
+.sources a:after{content:'↗';margin-left:4px;font-size:12px;display:inline-block}
+.sources a:hover{border-color:currentColor;text-decoration:none}
+@media(max-width:740px){.sources{gap:9px 17px}.sources strong{width:100%}.zh .values th{text-wrap:balance}.zh .values td,.zh .values th{font-weight:600}.zh .values td{font-weight:500}.en .buttons{gap:15px}.en .buttons a{font-size:14px;gap:7px}.en .buttons .action{padding-inline:13px}.en .buttons .ic{width:16px}.en .buttons .plain{display:inline-flex}.en h1{text-wrap:balance}}
+@media(max-width:370px){.en .buttons{gap:8px}.en .buttons a{font-size:13px}.en .buttons .action{padding-inline:10px}}</style>
+</head><body class="standalone">
+<div class="edition ja" data-edition="ja" id="top" lang="ja"><header class="hdr"><div class="wrap hbar"><a class="brand" href="https://cnxpwr.com/" target="_blank" rel="noopener noreferrer" aria-label="CHONEX ホーム"><img alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="1800" height="566" src="../../assets/chonex-technology/chonex-cream.svg"></a><nav class="global" aria-label="メインメニュー"><a href="https://cnxpwr.com/products/"  target="_blank" rel="noopener noreferrer" title="製品 · 中国語ページ">製品</a><a href="https://cnxpwr.com/motor/"  target="_blank" rel="noopener noreferrer" title="モーター · 中国語ページ">モーター</a><a href="https://cnxpwr.com/applications/"  target="_blank" rel="noopener noreferrer" title="導入分野 · 中国語ページ">導入分野</a><a aria-current="page" href="#top">コア技術</a><a href="https://cnxpwr.com/about/"  target="_blank" rel="noopener noreferrer" title="企業情報 · 中国語ページ">企業情報</a><a href="https://cnxpwr.com/news/"  target="_blank" rel="noopener noreferrer" title="ニュース · 中国語ページ">ニュース</a></nav><div class="hdtools"><nav class="languages" aria-label="Language"><a lang="zh-Hant" hreflang="zh-Hant" data-language="zh"  href="../../technology/">繁中</a><a lang="en" hreflang="en" data-language="en"  href="../../en/technology/">EN</a><a lang="ja" hreflang="ja" data-language="ja" aria-current="true" href="../../jp/technology/">日本語</a></nav><a href="#consult" class="action contact">お問い合わせ<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="hamb" aria-label="メニュー" aria-expanded="false"><svg class="ic menu" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic close" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div></div></header><main><section class="hero"><div class="wrap lead"><div class="copy"><div class="kicker">コア技術<i></i>事業継続と分散型電源</div><h1>工場・病院・通信拠点の<br>BCPを支える<br><span>水素燃料電池と分散型電源</span></h1><p class="tag">停電したとき、どの設備に、何時間、電力を供給する必要がありますか。</p><div class="buttons"><a class="action" href="#selection">電源の選び方<svg class="ic down" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="plain" href="#project">導入の流れ<svg class="ic arrow" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div><div class="showcase"><div class="slides"><button class="zoom slide s0"  type="button" aria-label="拡大表示 · 燃料電池スタックのイメージ" data-caption="燃料電池スタックのイメージ"><img width="1536" height="1024" fetchpriority="high" alt="金属製の端板でセルを挟んだ燃料電池スタックのイメージ" src="../../assets/chonex-technology/hero.webp" ></button><button class="zoom slide s1" hidden type="button" aria-label="拡大表示 · 工場のマイクログリッドのイメージ" data-caption="工場のマイクログリッドのイメージ"><img width="1672" height="941" loading="lazy" alt="屋根の太陽光発電と蓄電・発電設備を組み合わせた工場のイメージ" src="../../assets/chonex-technology/grid.webp" ></button><button class="zoom slide s2" hidden type="button" aria-label="拡大表示 · 半導体工場でのガス分析のイメージ" data-caption="半導体工場でのガス分析のイメージ"><img width="1672" height="941" loading="lazy" alt="半導体工場のガス分析設備を点検するイメージ" src="../../assets/chonex-technology/euv.webp" ></button></div><div class="sltools"><div class="desc" aria-live="polite"><span class="fig">01</span><span class="slcaption">燃料電池スタックのイメージ</span></div><button data-slide="-1" aria-label="前の画像"><svg class="ic prev" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5l-7 7 7 7"/></svg></button><button data-slide="1" aria-label="次の画像"><svg class="ic next" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l7 7-7 7"/></svg></button></div></div></div></section><nav class="jump wrap" aria-label="5つの技術"><a href="#technology-pemfc"><div class="art"><svg class="lineart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m20 3 16 8-16 8-16-8zM4 17l16 8 16-8M4 23l16 8 16-8M4 29l16 8 16-8"/><path d="m17 12 4-2-1 2 4-2" stroke-width="2"/></svg><small>01</small></div><span>固体高分子形<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="#technology-sofc"><div class="art"><svg class="lineart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 23v7l16 7 16-7v-7l-16 7zM4 23l8-4m24 4-8-4M10 18c-5-6 5-7 0-13m10 12c-6-6 6-8 0-15m10 16c-5-6 5-7 0-13"/></svg><small>02</small></div><span>固体酸化物形<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="#technology-hybrid"><div class="art"><svg class="lineart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m20 13 6 3v7l-6 4-6-4v-7zm0-1V8m-6 11H8m18 0h6m-16 6-6 6m14-6 6 6"/><circle cx="20" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="35" cy="19" r="3"/><circle cx="8" cy="33" r="3"/><circle cx="32" cy="33" r="3"/></svg><small>03</small></div><span>マイクログリッド<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="#technology-ammonia"><div class="art"><svg class="lineart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7.8"/><path d="M20 12V9m-7 15-5 5m19-5 5 5"/><circle cx="20" cy="5" r="4"/><circle cx="6" cy="32" r="4"/><circle cx="34" cy="32" r="4"/></svg><small>04</small></div><span>アンモニア利用<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a href="#technology-recovery"><div class="art"><svg class="lineart" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17A16 16 0 0 1 32 9l3 5m-1-9 1 9-9-1M36 23A16 16 0 0 1 8 31l-3-5m1 9-1-9 9 1M20 11c-1 3-6 8-6 12a6 6 0 0 0 12 0c0-4-5-9-6-12Z"/></svg><small>05</small></div><span>排ガスの水素回収<svg class="ic out" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></nav><div class="wrap story"><aside class="toc"><div class="tocinner"><button type="button" class="tocbutton" aria-expanded="false"><svg class="ic list" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"/></svg><span>目次</span><svg class="ic plus" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button><div class="toc-title">目次</div><nav aria-label="目次"><a href="#overview" data-section="overview">電源計画の考え方</a><a href="#technology-pemfc" data-section="technology-pemfc">01　固体高分子形</a><a href="#technology-sofc" data-section="technology-sofc">02　固体酸化物形</a><a href="#technology-hybrid" data-section="technology-hybrid">03　マイクログリッド</a><a href="#technology-ammonia" data-section="technology-ammonia">04　アンモニア利用</a><a href="#technology-recovery" data-section="technology-recovery">05　排ガスの水素回収</a><a href="#selection" data-section="selection">電源の選び方</a><a href="#project" data-section="project">導入の流れ</a><a href="#faq" data-section="faq">よくあるご質問</a><a href="#consult" data-section="consult">お問い合わせ</a><a href="#sources" data-section="sources">参考資料</a><a href="#top" class="btt"><svg class="ic up" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>ページ上部へ</a></nav></div></aside><div class="reader"><section class="chapter " data-chapter="overview" id="overview"><div class="ribbon">BCP</div><h2>重要負荷と給電時間の確認</h2><p class="large">工場では製造ラインを安全に停止するまでの電力、病院では診療を継続するための電力、山間部の通信拠点では復旧班が到着するまでの電力が必要です。同じ最大電力の施設でも、許容できる停電時間と燃料の補給手段によって、適した電源構成は変わります。</p><p class="">CHONEXは、事業継続計画（BCP）に沿って重要負荷を整理し、平常時の自家発電や排熱利用も含めたシステム構成を検討します。案件ごとに機器メーカーや施工会社と、既設設備との接続条件、試験項目、保守の分担を確認します。</p></section>
+<section class="chapter " data-chapter="technology-pemfc" id="technology-pemfc"><h2 class="techname"><span>01</span>　固体高分子形燃料電池（PEFC・PEMFC）｜通信設備の予備電源</h2><p class="">水素と空気中の酸素を電気化学反応させ、電気と熱、水を生み出します。比較的低い温度で作動し、起動が速いため、通信基地局のバックアップや災害時の臨時電源に適しています。</p><div class="duo"><figure class="photo"><button class="zoom" type="button" aria-label="拡大表示 · 固体高分子形燃料電池のセパレーターと膜電極接合体"><img data-key="pem" width="1672" height="941" src="../../assets/chonex-technology/pem.webp" loading="lazy" decoding="async" alt="固体高分子形燃料電池のセパレーターと膜電極接合体"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>固体高分子形燃料電池のセパレーターと膜電極接合体</figcaption></figure><figure class="diagram"><button class="zoom" type="button" aria-label="拡大表示 · 水素イオンは電解質膜を通り、電子は外部回路を流れる。水は空気極側で生成する。"><img data-key="pem-flow" width="560" height="332" src="../../assets/chonex-technology/pem-flow-ja.svg" loading="lazy" decoding="async" alt="水素イオンは電解質膜を通り、電子は外部回路を流れる。水は空気極側で生成する。"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>水素イオンは電解質膜を通り、電子は外部回路を流れる。水は空気極側で生成する。</figcaption></figure></div><p class="">山間部の基地局では、外気温が低いときの起動時間と、既設蓄電池で給電できる時間を照らし合わせます。水素の補給が途絶える期間を想定し、実際の負荷に応じた水素消費量から必要な備蓄量を見積もります。排熱を給湯の予熱に使える機種もあります。可搬電源として5 kW級のH2-5000を検討する際は、始動電流と給電時間の両方を確認します。</p><aside class="ask"><p class=""><strong>ご相談時の資料</strong>　通信機器の消費電力、直流・交流の別、既設電池の容量、現地の最低気温、補給車両の進入条件</p></aside><div class="links"><a href="https://cnxpwr.com/products/h2-5000/" target="_blank" rel="noopener noreferrer" title="中国語ページ">H2-5000</a><a href="https://cnxpwr.com/products/h2-80k/" target="_blank" rel="noopener noreferrer" title="中国語ページ">H2-80K</a></div></section>
+<section class="chapter " data-chapter="technology-sofc" id="technology-sofc"><h2 class="techname"><span>02</span>　固体酸化物形燃料電池（SOFC）｜工場・病院の常用電源とコージェネ</h2><p class="">SOFCは高温で作動し、起動に時間を要するため、夜間も一定の電力を使う施設のベース負荷に向いています。燃料に都市ガスを使う場合は、改質設備の仕様と、改質に伴うCO₂排出量も確認します。</p><div class="duo"><figure class="photo"><button class="zoom" type="button" aria-label="拡大表示 · 固体酸化物形燃料電池のセラミックセルを確認する様子"><img data-key="sofc" width="1672" height="941" src="../../assets/chonex-technology/sofc.webp" loading="lazy" decoding="async" alt="固体酸化物形燃料電池のセラミックセルを確認する様子"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>固体酸化物形燃料電池のセラミックセルを確認する様子</figcaption></figure><figure class="diagram"><button class="zoom" type="button" aria-label="拡大表示 · 酸化物イオンは電解質を通って燃料極へ移動し、燃料極側で水蒸気が発生する。"><img data-key="sofc-flow" width="560" height="332" src="../../assets/chonex-technology/sofc-flow-ja.svg" loading="lazy" decoding="async" alt="酸化物イオンは電解質を通って燃料極へ移動し、燃料極側で水蒸気が発生する。"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>酸化物イオンは電解質を通って燃料極へ移動し、燃料極側で水蒸気が発生する。</figcaption></figure></div><p class="">食品工場の洗浄用温水や病院の給湯に排熱を使うコージェネレーション（熱電併給）では、年間の熱需要に加え、発電する時間帯に必要な温度と流量を確保できるかが重要です。冷房にも活用する場合は、吸収式冷凍機の熱源条件と夏季の冷房負荷を照合します。</p><aside class="ask"><p class=""><strong>ご相談時の資料</strong>　電力の30分値、給湯・蒸気の使用時間帯と温度、既設ボイラーの燃料使用量</p></aside></section>
+<section class="chapter " data-chapter="technology-hybrid" id="technology-hybrid"><div class="ribbon">分散型電源の運用設計</div><h2>停電時にどの設備を何時間動かすか</h2><p class="subtitle">受電から自立運転へ切り替える際の確認項目</p><h2 class="techname"><span>03</span>　マイクログリッド｜UPS・蓄電池・燃料電池の役割分担</h2><p class="">精密機器の制御回路など、瞬時の停電も許容できない負荷には無停電電源装置（UPS）を設けます。蓄電池システム（BESS）は急な負荷変動を吸収し、燃料電池は出力が安定してから長時間の給電を担います。</p><p class="">エネルギーマネジメントシステム（EMS）で発電量と蓄電池の残量を管理します。停電時に自立運転する構成では、保護装置や電力変換装置も含め、系統からの切り離し、負荷の順次投入、復電時の再連系を試験します。</p><figure class="diagram"><button class="zoom" type="button" aria-label="拡大表示 · EMSで常用のSOFC、負荷変動に対応する蓄電池、予備電源のPEFCを制御し、UPSで重要負荷への給電を維持する。"><img data-key="grid-flow" width="1080" height="408" src="../../assets/chonex-technology/grid-flow-ja.svg" loading="lazy" decoding="async" alt="EMSで常用のSOFC、負荷変動に対応する蓄電池、予備電源のPEFCを制御し、UPSで重要負荷への給電を維持する。"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>EMSで常用のSOFC、負荷変動に対応する蓄電池、予備電源のPEFCを制御し、UPSで重要負荷への給電を維持する。</figcaption></figure><div class="split"><div><h3>03　マイクログリッドの実証例</h3><p class=""><strong>日本での実証例</strong>　パナソニックは滋賀県草津市の実証施設で、純水素型燃料電池（5 kW×99台）、太陽光発電設備（約570 kW）、蓄電池（約1.1 MWh）を組み合わせ、工場の電力需要に応じた運転制御を検証しました。</p></div><figure class="photo"><button class="zoom" type="button" aria-label="拡大表示 · 工場のマイクログリッドのイメージ"><img data-key="grid" width="1672" height="941" src="../../assets/chonex-technology/grid.webp" loading="lazy" decoding="async" alt="屋根の太陽光発電と蓄電・発電設備を組み合わせた工場のイメージ"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>工場のマイクログリッドのイメージ</figcaption></figure></div><aside class="ask"><p class=""><strong>ご相談時の資料</strong>　単線結線図、重要負荷一覧、許容停電時間、モーターの始動電流、既設UPSの保持時間</p></aside></section>
+<section class="chapter " data-chapter="technology-ammonia" id="technology-ammonia"><div class="ribbon">FUEL SUPPLY</div><h2>燃料と未利用エネルギー</h2><h2 class="techname"><span>04</span>　アンモニアの燃料利用｜水素への分解とSOFCへの直接供給</h2><div class="split"><div><p class="">水素の調達が難しい工場では、アンモニアを水素の輸送・貯蔵に使う方法も検討できます。現地でアンモニアを分解する方式では、水素と窒素を含むガスを得ます。PEFCに供給するには、機器の要求に合わせてガスを精製し、残留アンモニアなどの濃度を確認します。</p><p class="">もう一つは、専用のSOFCにアンモニアを直接供給する方式です。京都大学などの研究グループは2017年に1 kWの発電に成功しました。実用化に向けては耐久性や排ガスの評価が必要です。いずれの方式もアンモニアの毒性を考慮し、受入設備や漏えい対策、保安体制を事前に確認します。</p></div><figure class="photo"><button class="zoom" type="button" aria-label="拡大表示 · アンモニア受入設備のイメージ"><img data-key="ammonia" width="1672" height="941" src="../../assets/chonex-technology/ammonia.webp" loading="lazy" decoding="async" alt="港のアンモニア受入設備と貯蔵タンクのイメージ"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>アンモニア受入設備のイメージ</figcaption></figure></div><figure class="diagram"><button class="zoom" type="button" aria-label="拡大表示 · 分解・精製した水素をPEFCに供給する方式と、アンモニアを専用のSOFCに直接供給する方式。"><img data-key="ammonia-flow" width="1080" height="404" src="../../assets/chonex-technology/ammonia-flow-ja.svg" loading="lazy" decoding="async" alt="分解・精製した水素をPEFCに供給する方式と、アンモニアを専用のSOFCに直接供給する方式。"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>分解・精製した水素をPEFCに供給する方式と、アンモニアを専用のSOFCに直接供給する方式。</figcaption></figure><aside class="ask"><p class=""><strong>ご相談時の資料</strong>　燃料の調達条件、既存の貯蔵設備、設置候補地の図面、保安管理の体制</p></aside></section>
+<section class="chapter " data-chapter="technology-recovery" id="technology-recovery"><h2 class="techname"><span>05</span>　半導体工場の水素回収｜EUV露光工程の排ガスを発電に活用</h2><p class="subtitle">燃料の受入条件と正味の発電量を確認する</p><div class="split"><div><p class="">極端紫外線（EUV）を使う露光工程では、排ガスに窒素と混ざった水素が含まれる場合があります。台湾のTSMCと工業技術研究院（ITRI）は、こうした混合ガスを利用する専用の30 kW級燃料電池システムを開発しました。</p><p class="">導入にあたっては、排ガスの組成と流量の変動を測定し、精製して利用する方式と、混合ガスに対応した専用機を使う方式を比較します。回収設備の停止時も製造工程に影響が及ばないことを確認し、精製や圧縮に使う電力を差し引いて、工場で利用できる電力量を算定します。</p></div><figure class="photo"><button class="zoom" type="button" aria-label="拡大表示 · 半導体工場でのガス分析のイメージ"><img data-key="euv" width="1672" height="941" src="../../assets/chonex-technology/euv.webp" loading="lazy" decoding="async" alt="半導体工場のガス分析設備を点検するイメージ"><span><svg class="ic expand" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><figcaption>半導体工場でのガス分析のイメージ</figcaption></figure></div><aside class="ask"><p class=""><strong>ご相談時の資料</strong>　ガス分析結果、時間帯別の流量・圧力、既設の排ガス処理系統図</p></aside></section>
+<section class="chapter " data-chapter="selection" id="selection"><div class="ribbon">SYSTEM SELECTION</div><h2>電源の選び方</h2><div class="matrix matrix39 longtable"><table aria-label="運用目的 · 検討する構成 · 選定のポイント"><thead><tr><th scope="col">運用目的</th><th scope="col">検討する構成</th><th scope="col">選定のポイント</th></tr></thead><tbody><tr><th scope="row">通信の維持・災害対応</th><td data-label="検討する構成">PEFC＋蓄電池</td><td data-label="選定のポイント">起動時間、備蓄量、補給経路</td></tr><tr><th scope="row">工場・病院の常用発電</th><td data-label="検討する構成">SOFC＋排熱回収設備</td><td data-label="選定のポイント">夜間の最低負荷、温水の需要</td></tr><tr><th scope="row">瞬停対策と長時間の給電</th><td data-label="検討する構成">UPS＋蓄電池＋燃料電池</td><td data-label="選定のポイント">切替時間、始動電流、自立運転</td></tr><tr><th scope="row">アンモニアの活用</th><td data-label="検討する構成">分解・精製または専用SOFC</td><td data-label="選定のポイント">受入設備、保安対策、燃料品質</td></tr><tr><th scope="row">工程排ガスの有効利用</th><td data-label="検討する構成">精製設備＋燃料電池、または専用機</td><td data-label="選定のポイント">不純物、回収率、正味の発電量</td></tr></tbody></table></div></section>
+<section class="chapter " data-chapter="project" id="project"><div class="ribbon">導入計画と保守体制</div><h2>ご相談から導入判断まで</h2><p class="subtitle">導入効果を検証するための試験計画と受入条件</p><ol>
+<li><strong>重要負荷の特定</strong>　継続する設備と安全に停止する設備を分け、必要な出力（kW）と電力量（kWh）を整理します。</li>
+<li><strong>構成と費用の比較</strong>　既設設備を活用する案も含めて、燃料費、保守費、機器の更新費と排熱利用の効果を比較します。</li>
+<li><strong>実証と受入条件の確認</strong>　現場の負荷を再現し、起動・切替時間、補機の消費電力を差し引いた交流出力、燃料消費量を確認する試験計画をまとめます。</li>
+</ol>
+</section>
+<section class="chapter " data-chapter="faq" id="faq"><div class="ribbon">FAQ</div><h2>よくあるご質問</h2><div class="queries"><div><h3>病院の非常用発電機やUPSを置き換えられますか？</h3><p class="">まず既設設備を残し、燃料電池でどの負荷の給電時間を延ばせるかを検討します。既設設備の変更には、対象回路の要求性能、関係法令、院内の電源管理基準の確認と切替試験が必要です。</p></div><div><h3>H2-80KはPEFCとSOFCの両方を搭載しますか？</h3><p class="">H2-80Kは80 kW級の案件向けに計画しているシステムです。PEFC方式とSOFC方式を個別に評価し、燃料や運転条件に応じて構成を決めます。実際に取り出せる交流出力や運転時間は、機器選定と試験を経て確認します。</p></div><div><h3>工場で調達している水素を定置用PEFCに使えますか？</h3><p class="">水素純度のほか、一酸化炭素、硫黄化合物、アンモニアなどの不純物も確認します。ISO 14687:2025の表4に示される定置用のグレードEを参照し、機器メーカーが指定するカテゴリーと供給条件に照らして、燃料の受渡点におけるガス品質を評価します。</p></div></div></section>
+<section class="chapter finish" data-chapter="consult" id="consult"><h2>停電時に動かしたい設備をお知らせください</h2><p class="">設置場所、対象設備、必要な運転時間の3点からご相談いただけます。設備容量が分からない場合は、機器の銘板写真や電気料金明細から、追加で確認する項目をご案内します。</p><div class="links"><a href="https://cnxpwr.com/contact/" target="_blank" rel="noopener noreferrer" title="中国語ページ">水素燃料電池の導入について相談する</a></div></section>
+<section class="chapter ref-list" data-chapter="sources" id="sources"><h2>参考資料</h2><ul>
+<li><a href="https://www.energy.gov/cmei/fuels/comparison-fuel-cell-technologies" target="_blank" rel="noopener noreferrer">米国エネルギー省｜燃料電池の方式別比較</a></li>
+<li><a href="https://news.panasonic.com/jp/press/jn211001-3" target="_blank" rel="noopener noreferrer">パナソニック｜純水素型PEFCの排熱回収仕様</a></li>
+<li><a href="https://news.panasonic.com/global/fr/press/en240729-2" target="_blank" rel="noopener noreferrer">パナソニック｜吸収式冷凍機への排熱利用実証</a></li>
+<li><a href="https://news.panasonic.com/jp/press/jn220415-1" target="_blank" rel="noopener noreferrer">パナソニック｜草津拠点の実証施設 H2 KIBOU FIELD</a></li>
+<li><a href="https://www.energy.gov/cmei/fuels/h2spotlight-fall-2024" target="_blank" rel="noopener noreferrer">米国エネルギー省｜データセンターのバックアップ電源実証</a></li>
+<li><a href="https://news.microsoft.com/source/features/sustainability/hydrogen-fuel-cells-could-provide-emission-free-backup-power-at-datacenters-microsoft-says/" target="_blank" rel="noopener noreferrer">Microsoft｜停電時のUPSと燃料電池の役割</a></li>
+<li><a href="https://www.jst.go.jp/pr/announce/20170703-2/index.html" target="_blank" rel="noopener noreferrer">京都大学・科学技術振興機構｜アンモニア直接供給による発電</a></li>
+<li><a href="https://www.imm.fraunhofer.de/content/dam/imm/de/documents/PDFs-neu2018/E-und-C/IMM-data-sheet-ammonia-cracker-web.pdf" target="_blank" rel="noopener noreferrer">Fraunhofer IMM｜アンモニア分解と水素精製</a></li>
+<li><a href="https://www.cdc.gov/Niosh/npg/npgd0028.html" target="_blank" rel="noopener noreferrer">米国NIOSH｜アンモニアの有害性</a></li>
+<li><a href="https://esg.tsmc.com/zh-Hant/articles/353" target="_blank" rel="noopener noreferrer">TSMC｜EUV工程の排ガスに含まれる水素の利用</a></li>
+<li><a href="https://www.iso.org/standard/82660.html" target="_blank" rel="noopener noreferrer">ISO 14687:2025｜水素燃料の品質と製品仕様</a></li>
+</ul>
+</section></div></div></main><footer><div class="wrap foot"><a class="brand" href="https://cnxpwr.com/" target="_blank" rel="noopener noreferrer" aria-label="CHONEX ホーム"><img alt="CHONEX POWER SYSTEMS 崇瀚動能科技股份有限公司" width="1800" height="566" src="../../assets/chonex-technology/chonex-cream.svg"></a><div><b>CHONEX 崇瀚動能科技股份有限公司</b><a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a></div><a href="#top" class="back">ページ上部へ<svg class="ic up" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></footer></div>
+<dialog class="lightbox"><div class="lbnav"><p></p><button data-adjust="-1" aria-label="Zoom out"><svg class="ic minus" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg></button><button data-adjust="0" class="percent">100%</button><button data-adjust="1" aria-label="Zoom in"><svg class="ic plus" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button><button data-close aria-label="Close"><svg class="ic close" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="stage"><div class="holder"><img alt=""></div></div></dialog>
+<script>'use strict';
+const all=(s,e=document)=>Array.from(e.querySelectorAll(s)),find=(s,e=document)=>e.querySelector(s),pack=document.body.classList.contains('bundle'),groups=all('.edition'),metas=pack?JSON.parse(find('#locale-meta').textContent):null;
+let active;
+const resetMenus=(except)=>{all('.tocbutton,.hamb').forEach(b=>{if(b!==except)b.setAttribute('aria-expanded','false')})};
+function navigate(){
+ const id=location.hash.slice(1),v=groups.find(g=>g.id===id||id.startsWith(g.id+'-'))||groups[0];
+ const changed=v!==active; active=v;
+ if(pack){
+ const info=metas[groups.indexOf(v)];document.body.dataset.lang=v.dataset.edition;document.documentElement.lang=info.lang;document.title=info.title;find('meta[name="description"]').content=info.desc;find('link[rel="canonical"]').href=info.url;find('[property="og:title"]').content=info.title;find('[property="og:description"]').content=info.desc;find('[property="og:url"]').content=info.url;
+ if(changed&&id)requestAnimationFrame(()=>{const target=document.getElementById(id)||v;target.scrollIntoView({behavior:'instant'})});
+ }
+ resetMenus();mark();
+}
+function mark(){
+ if(!active)return;
+ const chapters=all('.chapter',active);
+ let current=chapters.filter(c=>c.getBoundingClientRect().top<Math.min(innerHeight*.39,300)).pop();
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-25)current=chapters.at(-1);
+ for(const a of all('[data-section]',active)){const match=a.dataset.section===current?.dataset.chapter;a.classList.toggle('here',match);if(match){a.setAttribute('aria-current','location');find('.tocbutton span',active).textContent=a.textContent;}else a.removeAttribute('aria-current')}
+ if(!current)find('.tocbutton span',active).textContent=find('.toc-title',active).textContent;
+}
+let scheduled=false;addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;mark()})}},{passive:true});addEventListener('hashchange',navigate);addEventListener('resize',mark);
+const box=find('.lightbox'),stage=find('.stage'),holder=find('.holder'),photo=find('.holder img');
+let zoom=1;
+function scale(z){
+ let prior=zoom;zoom=Math.max(1,Math.min(6,z));const x=(stage.scrollLeft+stage.clientWidth/2)/prior,y=(stage.scrollTop+stage.clientHeight/2)/prior;
+ holder.style.width=holder.style.height=(zoom*100)+'%';find('.percent').textContent=Math.round(zoom*100)+'%';
+ stage.scrollLeft=x*zoom-stage.clientWidth/2;stage.scrollTop=y*zoom-stage.clientHeight/2;photo.style.cursor=zoom>1?'zoom-out':'zoom-in';
+ find('[data-adjust="-1"]').disabled=zoom===1;find('[data-adjust="1"]').disabled=zoom===6;
+}
+function expand(b){
+ let im=find('img',b);photo.src=im.src;photo.alt=im.alt;find('.lbnav p').textContent=b.dataset.caption||find('figcaption',b.parentElement)?.textContent||im.alt;box.setAttribute('aria-label',im.alt);
+ box.showModal();scale(1)
+}
+box.addEventListener('click',e=>{let k=e.target.closest('[data-adjust]');if(k){let n=Number(k.dataset.adjust);scale(n?zoom+n*.5:1)}if(e.target===photo)scale(zoom>1?1:2);if(e.target===box||e.target.closest('[data-close]'))box.close()});
+box.addEventListener('close',()=>{photo.removeAttribute('src')});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button'),a=e.target.closest('a');
+ if(b?.matches('.hamb,.tocbutton')){resetMenus(b);b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');return}
+ resetMenus();
+ if(a?.hasAttribute('data-language')){
+ const dest=a.dataset.language,chap=active.querySelector('.toc .here')?.dataset.section;
+ if(pack){const destPage=groups.find(g=>g.dataset.edition===dest);let next=destPage.querySelector('[data-chapter="'+chap+'"]');a.href='#'+(next?.id||dest);}
+ else {a.hash=chap&&!(chap==='cases'&&dest!=='zh')&&!(chap==='sources'&&dest!=='ja')?chap:'';}
+ }
+ if(b?.matches('.zoom'))expand(b);
+ if(b?.hasAttribute('data-slide')){
+ const slides=all('.slide',active);let idx=(slides.findIndex(el=>!el.hidden)+Number(b.dataset.slide)+slides.length)%slides.length;
+ const s=slides[idx],img=find('img',s);
+ if(img.dataset.photo&&!img.hasAttribute('src'))img.src=find('img[data-key="'+img.dataset.photo+'"]',active).src;
+ slides.forEach((el,j)=>el.hidden=idx!==j);find('.slcaption',active).textContent=s.dataset.caption;find('.fig',active).textContent=String(idx+1).padStart(2,'0')
+ }
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')resetMenus();if(box.open){if(e.key==='+')scale(zoom+.5);if(e.key==='-')scale(zoom-.5)}});
+if(!pack&&location.protocol==='file:')for(const a of all('[data-language]'))a.href=a.href+'index.html';
+navigate();</script></body></html>

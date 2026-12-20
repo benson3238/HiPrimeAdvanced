@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 332" width="560" height="332" role="img" aria-label="Oxide ions cross the ceramic electrolyte toward the anode. Electrons flow through the load and steam forms on the fuel side.">
+  <defs>
+    <pattern id="s-pores" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="#f7f9fa" opacity=".24"/>
+      <circle cx="9" cy="9" r="1.15" fill="#f7f9fa" opacity=".24"/>
+    </pattern>
+    <pattern id="s-core" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7H14M7 0V14" stroke="#00766b" stroke-width="1" opacity=".15"/><circle cx="7" cy="7" r="2.6" fill="#00766b" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="332" fill="#f7f9fa"/>
+  <g font-family="Arial, sans-serif" fill="#122338" font-size="23" font-weight="700" text-anchor="middle">
+    <g fill="#1055b7">
+      <text x="280" y="29" font-size="19">Electron flow</text>
+      <path d="M172 106V77Q172 65 184 65H209M339 65H376Q388 65 388 77V89" stroke="#1055b7" stroke-width="4.5" fill="none"/>
+      <path d="M205 56L222 65 205 74ZM379 86L388 102 397 86Z"/>
+      <rect x="224" y="42" width="112" height="46" rx="9" fill="#e6effe" stroke="#1055b7" stroke-width="2.5"/>
+      <path d="M234 65H238L242 56 248 74 254 56 260 74 264 65H269" fill="none" stroke="#1055b7" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="300" y="73" font-size="21">Load</text>
+    </g>
+    <rect x="136" y="105" width="288" height="199" rx="12" fill="#18354e"/>
+    <rect x="136" y="105" width="288" height="199" rx="12" fill="url(#s-pores)"/>
+    <path d="M208 105H352V304H208Z" fill="#e7f5f1"/>
+    <path d="M208 105H352V304H208Z" stroke="#9dccc3" fill="none" stroke-width="1.5"/>
+    <path d="M208 106H352V136H208ZM208 275H352V303H208Z" fill="url(#s-core)"/>
+    <g fill="white" font-size="24">
+      <text x="172" y="151" font-size="17">Anode</text>
+      <text x="388" y="151" font-size="16">Cathode</text>
+    </g>
+    <g stroke="#d6e4f2" fill="#18354e" stroke-width="1.8"><circle cx="172" cy="260" r="15"/><circle cx="388" cy="260" r="15"/></g>
+    <path d="M164 260H180M380 260H396M388 252V268" fill="none" stroke="white" stroke-width="3"/>
+    <text x="280" y="175" fill="#00766b" font-size="21">O²⁻ ions</text>
+    <text x="280" y="258" font-size="19">Electrolyte</text>
+    <g transform="translate(560 0) scale(-1 1)">
+      <rect x="156" y="185" width="248" height="42" rx="21" fill="#f9fdfb"/>
+      <path d="M176 206H375" stroke="#00766b" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="179" cy="206" r="7" fill="#00766b"/>
+      <path d="M368 195L391 206 368 217Z" fill="#00766b"/>
+      <g fill="#b5e6dc" stroke="#00766b" stroke-width="2.4">
+        <circle cx="242" cy="206" r="7.5"/><circle cx="280" cy="206" r="7.5"/><circle cx="318" cy="206" r="7.5"/>
+      </g>
+    </g>
+    <g fill="#b34b1a">
+      <text x="71" y="157" font-size="21">H₂ in</text>
+      <path d="M20 176H111V181H20ZM108 169L128 178.5 108 188Z"/>
+    </g>
+    <g fill="#344d64">
+      <text x="489" y="157" font-size="21">O₂ in</text>
+      <path d="M540 176H449V181H540ZM452 169L432 178.5 452 188Z"/>
+    </g>
+    <g fill="#122338">
+      <path d="M128 234H40V239H128ZM43 227L23 236.5 43 246Z"/>
+      <text x="71" y="276" font-size="19">Steam out</text>
+    </g>
+  </g>
+</svg>

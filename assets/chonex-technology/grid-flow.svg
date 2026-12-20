@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 408" width="1080" height="408" role="img" aria-label="SOFC 支撐基載，BESS 或超級電容經雙向 PCS 調節瞬態功率，PEMFC 啟動後支援備援調度。EMS 以控制訊號調度。市電及光電為外部介面，關鍵負載經 UPS 供電。">
+  <rect width="1080" height="408" fill="#f7f9fa"/>
+  <g font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif" font-size="20" fill="#122338" text-anchor="middle" font-weight="700">
+    <rect x="188" y="12" width="704" height="54" rx="9" fill="#e4f4f0" stroke="#00766b" stroke-width="2"/>
+    <text x="366" y="47" fill="#00685e" font-size="23">EMS 能源管理系統</text>
+    <path d="M540 24V54" fill="none" stroke="#91c6bd" stroke-width="2"/>
+    <text x="716" y="46" font-size="20" fill="#00685e">負載監測與電力調度</text>
+    <g font-size="19">
+      <path d="M919 25H961" fill="none" stroke="#1055b7" stroke-width="3.5"/>
+      <path d="M957 18L970 25 957 32Z" fill="#1055b7"/>
+      <text x="1020" y="32">電力流向</text>
+      <path d="M919 54H959" fill="none" stroke="#00766b" stroke-width="3" stroke-dasharray="7 5"/>
+      <path d="M957 47L970 54 957 61Z" fill="#00766b"/>
+      <text x="1020" y="61">調度訊號</text>
+    </g>
+    <g fill="none" stroke="#00766b" stroke-width="3" stroke-dasharray="7 5">
+      <path d="M540 67V98M300 98V84H780V98"/>
+    </g>
+    <path fill="#00766b" d="M293 95H307L300 107ZM533 95H547L540 107ZM773 95H787L780 107Z"/>
+    <g stroke-width="2">
+      <rect x="14" y="107" width="158" height="105" rx="9" fill="white" stroke="#afbfce"/>
+      <rect x="188" y="107" width="224" height="105" rx="9" fill="#e9f1fe" stroke="#1055b7"/>
+      <rect x="428" y="107" width="224" height="105" rx="9" fill="#fff3e5" stroke="#b65113"/>
+      <rect x="668" y="107" width="224" height="105" rx="9" fill="#e9f1fe" stroke="#1055b7"/>
+      <rect x="908" y="107" width="158" height="105" rx="9" fill="white" stroke="#afbfce"/>
+    </g>
+    <g font-size="22">
+      <text x="93" y="137">市電</text>
+      <text x="300" y="136" fill="#1055b7">01　基載層</text>
+      <text x="540" y="136" fill="#9c400d">02　瞬態層</text>
+      <text x="780" y="136" fill="#1055b7">03　備援調度層</text>
+      <text x="987" y="148">太陽光電</text>
+      <text x="300" y="169">SOFC</text>
+      <text x="540" y="169">BESS／超級電容</text>
+      <text x="780" y="169">PEMFC</text>
+    </g>
+    <g font-size="19" fill="#344d64">
+      <text x="93" y="167">表後併網點</text>
+      <text x="93" y="193">切換與保護</text>
+      <text x="300" y="196">持續供應基礎負載</text>
+      <text x="540" y="196">雙向 PCS 充放電</text>
+      <text x="780" y="196">啟動後接續供電</text>
+      <text x="987" y="182">PV 逆變器</text>
+    </g>
+    <g fill="none" stroke="#1055b7" stroke-width="3.5">
+      <path d="M93 213V238M300 213V238M525 213V238M555 247V222M780 213V238M987 213V238"/>
+      <path d="M300 284V297M300 343V358M780 284V358"/>
+    </g>
+    <path fill="#1055b7" d="M86 235H100L93 247ZM293 235H307L300 247ZM518 235H532L525 247ZM548 225H562L555 213ZM773 235H787L780 247ZM980 235H994L987 247ZM293 294H307L300 306ZM293 355H307L300 367ZM773 355H787L780 367Z"/>
+    <rect x="14" y="247" width="1052" height="37" rx="5" fill="#122338"/>
+    <text x="540" y="273" font-size="21" fill="white">交流電力匯流排</text>
+    <rect x="188" y="306" width="224" height="37" rx="7" fill="#fff" stroke="#1055b7" stroke-width="2"/>
+    <text x="300" y="332" fill="#1055b7">UPS 不斷電系統</text>
+    <text x="300" y="393" font-size="22">關鍵負載</text>
+    <text x="780" y="393" font-size="22">一般或可調度負載</text>
+  </g>
+</svg>
