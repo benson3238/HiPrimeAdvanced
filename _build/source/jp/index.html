@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>水素発電機・産業用ドローン・精密部品加工 | CHONEX</title>
+
+<meta name="description" content="台湾・台南の崇瀚動能（CHONEX）は、水素発電機、産業用ドローン、移動式EV充電器を開発・製造しています。実機評価や精密部品の加工についてもご相談ください。">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:type" content="website">
+
+
+
+<meta property="og:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-x8.webp">
+
+<meta property="og:image:alt" content="機体下に水素容器を2本搭載した CHONEX FC-6000 水素ドローン">
+
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+
+
+<meta name="twitter:image" content="https://cnxpwr.com/assets/v2/img/fc-6000-x8.webp">
+
+<meta name="twitter:image:alt" content="機体下に水素容器を2本搭載した CHONEX FC-6000 水素ドローン">
+
+
+
+<style>
+
+  :root{
+
+    --blue:#0B5FFF;
+
+    --blue-dark:#0848C4;
+
+    --ink:#1A2230;
+
+    --ink-2:#4A5568;
+
+    --radius:10px;
+
+    --wrap:1240px;
+
+    --header-h:78px;
+
+    --font:"Noto Sans TC", Inter, "Noto Sans JP", system-ui, sans-serif;
+
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+
+  a{color:inherit;text-decoration:none}
+
+  img{display:block;max-width:100%}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+
+
+  /* ---------- Header (維持既有結構) ---------- */
+
+  .site-header{position:sticky;top:0;z-index:20;height:var(--header-h);background:var(--nav-bg);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+
+  .site-header.scrolled{border-bottom-color:var(--line)}
+
+  .site-header .wrap{height:100%;display:flex;align-items:center;gap:28px}
+
+  .nav{display:flex;gap:26px;font-size:15px;color:var(--ink-2)}
+
+  .nav a:hover{color:var(--ink)}
+
+  .lang{display:flex;gap:12px;font-size:13px;color:var(--ink-3)}
+
+  .lang a[aria-current]{color:var(--blue);font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--radius);font-size:15px;font-weight:600;letter-spacing:.02em;transition:background .18s,border-color .18s,color .18s,transform .18s;white-space:nowrap}
+
+  .btn:active{transform:translateY(1px)}
+
+  .btn-primary{background:var(--blue);color:#fff}
+
+  .btn-primary:hover{background:var(--blue-dark)}
+
+  .btn-secondary{background:var(--surface);color:var(--ink);border:1px solid #D5DAE2}
+
+  .btn-secondary:hover{border-color:#AEB6C2}
+
+  .btn-sm{height:40px;padding:0 18px;font-size:14px}
+
+  .btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+
+
+  /* ---------- Hero ---------- */
+
+  .hero{min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;padding-top:clamp(48px,7vh,96px)}
+
+  .hero-main{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+
+  .eyebrow{display:flex;align-items:center;gap:14px;font-family:Inter,var(--font);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--blue);white-space:nowrap}
+
+  .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--blue);flex:none}
+
+  .hero-copy{container-type:inline-size}
+
+  .hero h1{margin-top:28px;font-size:clamp(32px,3.25vw,50px);font-size:min(clamp(32px,3.25vw,50px),calc(100cqi / 13.6));font-weight:900;line-height:1.28;letter-spacing:.01em}
+
+  .hero h1 span{display:block;white-space:nowrap}
+
+  .hero h1 span + span{color:var(--blue)}
+
+  .hero .lead{margin-top:28px;max-width:34em;font-size:17px;line-height:1.9;color:var(--ink-2)}
+
+  .hero .actions{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
+
+
+
+  .hero-visual{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--media-bg)}
+
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+
+  .hero-visual figcaption{position:absolute;left:16px;bottom:14px;font-size:12px;color:#fff;background:rgba(26,34,48,.55);padding:4px 10px;border-radius:6px;backdrop-filter:blur(4px)}
+
+
+
+  /* ---------- Stats strip ---------- */
+
+  .stats{margin-top:clamp(56px,8vh,96px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:36px 0 44px}
+
+  .stat{padding-right:24px}
+
+  .stat + .stat{padding-left:24px}
+
+  .stat b{display:block;font-family:Inter,var(--font);font-size:clamp(22px,2vw,30px);font-weight:700;letter-spacing:-.005em;line-height:1.25;color:var(--ink);white-space:nowrap}
+
+  .stat span{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink-3)}
+
+
+
+  /* ---------- Section 2: Products ---------- */
+
+  section.block{padding:120px 0}
+
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+
+  .sec-head h2{margin-top:18px;font-size:clamp(26px,2.4vw,36px);font-weight:700;line-height:1.35}
+
+  .sec-head p{max-width:30em;color:var(--ink-2);font-size:15.5px;line-height:1.85}
+
+  .products{background:var(--surface);border-top:1px solid var(--line)}
+
+  .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+
+  .p-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:border-color .2s,box-shadow .2s,transform .2s}
+
+  .p-card:hover{border-color:#C9D3E3;box-shadow:0 12px 32px -16px rgba(26,34,48,.18);transform:translateY(-2px)}
+
+  .p-img{aspect-ratio:4/3;overflow:hidden;background:var(--media-bg);display:grid;place-items:center;color:var(--ink-3);font-size:12px;letter-spacing:.08em}
+
+  .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+
+  .p-card:hover .p-img img{transform:scale(1.03)}
+
+  .p-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+
+  .p-tag{font-size:13px;color:var(--blue);font-weight:500}
+
+  .p-name{margin-top:6px;font-family:Inter,var(--font);font-size:24px;font-weight:700;letter-spacing:.01em}
+
+  .p-desc{margin-top:4px;font-size:14.5px;color:var(--ink-2)}
+
+  .p-link{margin-top:auto;padding-top:22px;font-size:14px;font-weight:600;color:var(--ink)}
+
+  .p-card:hover .p-link{color:var(--blue)}
+
+
+
+  /* ---------- Applications hook ---------- */
+
+  .apps{background:var(--bg)}
+
+  .apps blockquote{max-width:24em;font-size:clamp(26px,2.6vw,40px);font-weight:700;line-height:1.5;letter-spacing:.01em}
+
+  .apps blockquote em{font-style:normal;color:var(--blue)}
+
+  .apps .row{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:end}
+
+  .apps p{color:var(--ink-2);font-size:15.5px;line-height:1.9}
+
+  .apps .more{display:inline-block;margin-top:24px;font-weight:600;color:var(--blue)}
+
+
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width:1080px){
+
+    .nav{display:none}
+
+    .hero-main{grid-template-columns:minmax(0,1fr)}
+
+    .hero-visual{aspect-ratio:16/10}
+
+    .p-grid{grid-template-columns:repeat(2,1fr)}
+
+    .apps .row{grid-template-columns:1fr;gap:28px}
+
+  }
+
+  @media (max-width:720px){
+
+    .wrap{padding:0 20px}
+
+    .lang{display:none}
+
+    .eyebrow{font-size:11px;letter-spacing:.1em;white-space:normal}
+
+    .hero h1{font-size:min(32px,calc((100vw - 40px) / 13.4));font-size:min(32px,calc(100cqi / 13.6))}
+
+    .hero .lead{font-size:16px}
+
+    .hero .actions .btn{flex:1 1 100%}
+
+    .stats{grid-template-columns:1fr 1fr;row-gap:28px}
+
+    .stat,.stat + .stat{padding:0 12px 0 0}
+
+    .stat b{white-space:normal}
+
+    .sec-head{flex-direction:column;align-items:start;gap:16px}
+
+    .p-grid{grid-template-columns:1fr}
+
+    section.block{padding:80px 0}
+
+  }
+
+</style>
+
+<link rel="stylesheet" href="/assets/v2/footer.css?v=dc818b3a44">
+
+<link rel="stylesheet" href="/assets/v2/mobile-nav.css?v=7759894c9d">
+
+<link rel="stylesheet" href="/assets/v2/brand.css?v=3e7b3bd602">
+
+<link rel="icon" type="image/png" href="/assets/v2/img/chonex-battery.png">
+
+<link rel="apple-touch-icon" href="/assets/v2/img/chonex-battery.png">
+
+<meta name="theme-color" content="#FFF9ED">
+
+<link rel="stylesheet" href="/assets/v2/why-chonex.css?v=2c7bf2d788">
+
+<link rel="stylesheet" href="/assets/v2/oem-nav.css?v=fb678e6d34">
+
+<link rel="stylesheet" href="/assets/catalog-book.css?v=c0c72f5c12"><link rel="stylesheet" href="/assets/product-return.css?v=406b7980f5">
+<link rel="stylesheet" href="/assets/intl-layout.css?v=f2f18da50a"><script>if(location.hash==="#products")location.replace("/jp/products/")</script><link rel="canonical" href="https://cnxpwr.com/jp/">
+<link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/">
+<link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/">
+<link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/">
+<link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/">
+<meta property="og:title" content="水素発電機・産業用ドローン・精密部品加工 | CHONEX">
+<meta property="og:description" content="台湾・台南の崇瀚動能（CHONEX）は、水素発電機、産業用ドローン、移動式EV充電器を開発・製造しています。実機評価や精密部品の加工についてもご相談ください。">
+<meta property="og:url" content="https://cnxpwr.com/jp/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="CHONEX Power Systems">
+<meta name="twitter:title" content="水素発電機・産業用ドローン・精密部品加工 | CHONEX">
+<meta name="twitter:description" content="台湾・台南の崇瀚動能（CHONEX）は、水素発電機、産業用ドローン、移動式EV充電器を開発・製造しています。実機評価や精密部品の加工についてもご相談ください。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cnxpwr.com/jp/#webpage","url":"https://cnxpwr.com/jp/","inLanguage":"ja","name":"水素発電機・産業用ドローン・精密部品加工","description":"台湾・台南の崇瀚動能（CHONEX）は、水素発電機、産業用ドローン、移動式EV充電器を開発・製造しています。実機評価や精密部品の加工についてもご相談ください。","isPartOf":{"@id":"https://cnxpwr.com/jp/#website"}},{"@type":"Organization","@id":"https://cnxpwr.com/#org","name":"崇瀚動能科技股份有限公司","alternateName":"CHONEX POWER","url":"https://cnxpwr.com/","email":"benson@worldwidetw.com","logo":"https://cnxpwr.com/assets/v2/img/chonex-cream.svg","address":{"@type":"PostalAddress","addressLocality":"Tainan","addressCountry":"TW"},"parentOrganization":{"@type":"Organization","@id":"https://hipradv.com/#organization","name":"上元先進股份有限公司","url":"https://hipradv.com/"}},{"@type":"WebSite","@id":"https://cnxpwr.com/jp/#website","url":"https://cnxpwr.com/jp/","name":"CHONEX Power Systems","publisher":{"@id":"https://cnxpwr.com/#org"},"inLanguage":"ja"},{"@type":"WebPageElement","@id":"https://cnxpwr.com/jp/#why-chonex","name":"CHONEX が選ばれる理由","inLanguage":"ja","mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"図面の段階で据付と保守を検討","description":"半導体製造装置の部品加工を手がける HiPrime Advanced の製造チームと、筐体寸法や固定位置を図面で照合します。設置後に扉を開けて部品を交換できるか、作業スペースまで確認します。"},{"@type":"ListItem","position":2,"name":"給電と水素補給を一緒に計画","description":"山間部の基地局で停電したとき、蓄電池は何時間持つのか。次の水素配送は間に合うのか。実際の負荷をもとに、発電機の起動から補給車の到着までを時系列で整理し、給電が途切れるおそれのある時間帯を洗い出します。"},{"@type":"ListItem","position":3,"name":"まずは一回路で試し、増設を判断","description":"重要な一回路、または一勤務帯に絞り、事前に合否の基準を決めて現地で試験します。負荷変動時の出力、電源の切替時間、水素消費量を記録し、設備部門と購買部門が同じデータをもとに導入範囲を判断できます。"}]}}]}</script>
+</head>
+
+<body>
+
+<header class="site-header" id="top" data-book-original="">
+
+  <div class="wrap">
+
+    <a class="logo" href="/jp/" aria-label="CHONEX ホーム"><img src="/assets/v2/img/chonex-cream.svg" alt="CHONEX Power Systems" width="1800" height="566"></a>
+
+    <nav class="nav" aria-label="メインメニュー">
+
+      <a href="/jp/products/">製品</a>
+
+      <a href="/motor/" hreflang="zh-Hant" title="中国語（繁体字）">モーター</a>
+
+      <a href="/jp/applications/">用途別提案</a>
+
+      <a href="/jp/technology/">技術情報</a>
+
+      <a href="/jp/manufacturing/">OEM・ODM製造</a><a href="/jp/about/">企業情報</a>
+
+      <a href="/news/" hreflang="zh-Hant" title="中国語（繁体字）">ニュース</a>
+
+    </nav>
+
+    <nav class="locales" aria-label="言語"><a href="/" lang="zh-Hant" hreflang="zh-Hant">繁中</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="/jp/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+
+    <a class="btn btn-primary btn-sm" href="/jp/contact/">お問い合わせ ↗</a>
+
+  </div>
+
+</header>
+
+<div class="book-shell" data-type="home" data-parent="/jp/" data-quote="/jp/contact/#inquiry" data-heading="水素発電機と水素ドローン"><div class="book-top" role="banner"><a class="book-logo" href="/jp/" aria-label="CHONEX ホーム"><img src="/assets/cnx-web/chonex-cream.svg" alt="CHONEX"></a>
+<div class="book-returns" data-product-returns><a class="book-previous" href="/jp/" hidden>戻る</a><a class="book-all-apps" href="/jp/applications/" title="18の用途を一覧で見る"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 1h6v6H1z M9 1h6v6H9z M1 9h6v6H1z M9 9h6v6H9z"></path></svg>用途別一覧</a></div><div class="book-nav"><a href="/jp/products/">製品</a><a href="/jp/applications/">用途別提案</a><a href="/jp/technology/">技術</a><a href="/jp/manufacturing/">受託製造</a><a href="/jp/about/">会社案内</a><a href="/jp/news/" class="book-mobile-link">お知らせ</a><a href="/jp/privacy/" class="book-mobile-link">プライバシー</a></div><div class="book-langs"><a href="/" lang="zh-Hant" hreflang="zh-Hant">繁中</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="/jp/" lang="ja" hreflang="ja" aria-current="page">日本語</a></div>
+<a class="book-rfq-link" href="/jp/contact/#inquiry">お問い合わせ <span aria-hidden="true">↗</span></a><button class="book-drawer" type="button" aria-expanded="false" aria-label="メニュー"><span></span><span></span></button></div><div class="book-menu" data-cover="/assets/cnx-web/fc-6000-x8.webp" id="contents">
+
+ <div class="book-image"><img src="/assets/cnx-web/fc-6000-x8.webp" alt="水素発電機と水素ドローン" fetchpriority="high" decoding="async"><div class="book-caption"><span>CHONEX POWER SYSTEMS</span><b>CHONEX</b></div></div>
+
+ <div class="book-side"><div class="book-heading"><span class="book-kicker">CHONEX POWER SYSTEMS</span><h1>水素発電機と水素ドローン</h1><p>台湾・台南で、水素発電機、産業用ドローン、移動式EV充電器を開発・製造しています。</p></div>
+
+ <div class="book-rows" data-book-list="contents"><a href="/jp/products/" data-img="/assets/cnx-web/h2-5000.jpg"><i>01</i><span>製品・サービス</span><b aria-hidden="true">↗</b></a><a href="/jp/applications/" data-img="/assets/cnx-web/14.webp"><i>02</i><span>用途別のご提案</span><b aria-hidden="true">↗</b></a><a href="/jp/technology/" data-img="/assets/cnx-web/13.webp"><i>03</i><span>開発技術と試験評価</span><b aria-hidden="true">↗</b></a><a href="/jp/manufacturing/" data-img="/assets/cnx-web/hero.webp"><i>04</i><span>精密部品加工・受託製造</span><b aria-hidden="true">↗</b></a><a href="/jp/about/" data-img="/assets/cnx-web/05.webp"><i>05</i><span>会社案内</span><b aria-hidden="true">↗</b></a><a href="/jp/contact/" data-img="/assets/cnx-web/02.webp"><i>06</i><span>ご相談・お見積もり</span><b aria-hidden="true">↗</b></a></div>
+
+ <div class="book-pager"><button type="button" data-prev aria-label="前の項目">←</button><span></span><button type="button" data-next aria-label="次の項目">→</button></div></div></div><div class="book-stage"><div class="book-breadcrumb"><b>水素発電機と水素ドローン</b><span></span></div><div class="book-content" tabindex="-1"><main>
+
+  <!-- ========== 第一屏 Hero ========== -->
+
+  <section class="hero" aria-labelledby="hero-title" id="overview" data-book-part="overview">
+
+    <div class="wrap hero-main">
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">OFF-GRID &amp; MISSION-CRITICAL HYDROGEN POWER</p>
+
+        <h2 id="hero-title" class="book-old-h1"><span>現場を動かす、</span> <span>水素の力。</span></h2>
+
+        <p class="lead">山間部の基地局での停電対策から、工場の非常用電源、ドローンによる設備点検まで。台湾の CHONEX は、必要な出力と運転時間、水素の配送条件をもとに、燃料電池と蓄電池を組み合わせたシステムをご提案します。</p>
+
+        <div class="actions">
+
+          <a class="btn btn-primary" href="/jp/products/">製品を見る ↓</a>
+
+          <a class="btn btn-secondary" href="#applications">用途から探す</a>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- 靜態主視覺容器：替換 src 為產品去背渲染圖或離網場域實景圖即可 -->
+
+      <figure class="hero-visual x8">
+
+        <img class="x8-photo" src="/assets/v2/img/fc-6000-x8.webp" srcset="/assets/v2/img/fc-6000-x8-880.webp 880w, /assets/v2/img/fc-6000-x8.webp 2200w" sizes="(max-width:1080px) 100vw, 610px" width="2200" height="1200" alt="機体下に水素容器を2本搭載した FC-6000 水素ドローン" fetchpriority="high">
+
+      </figure>
+
+    </div>
+
+
+
+    <!-- 極簡 4 欄實力數據條 -->
+
+    <div class="wrap">
+
+      <dl class="stats">
+
+<div class="stat"><dt><b>16年</b></dt><dd><span>台湾で培った精密加工の経験</span></dd></div>
+
+<div class="stat"><dt><b>5 kW 級から MW 級へ</b></dt><dd><span>可搬型電源から産業用設備の導入計画まで</span></dd></div>
+
+<div class="stat"><dt><b>PEMFC・SOFC</b></dt><dd><span>稼働条件に合わせた燃料電池の選定</span></dd></div>
+
+<div class="stat"><dt><b>水素の調達・補給</b></dt><dd><span>搬入経路と稼働時間に合わせて計画</span></dd></div>
+
+</dl>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ========== 第二屏：四大主力產品 ========== -->
+
+  <section class="block products" id="products" aria-labelledby="products-title" data-book-part="products">
+
+    <div class="wrap">
+
+      <div class="sec-head">
+
+        <div>
+
+          <p class="eyebrow">PRODUCTS</p>
+
+          <h2 id="products-title">水素発電機・水素ドローン・<br>移動式充電器</h2>
+
+        </div>
+
+        <p>点検機器の搭載条件や仮設現場の使用時間、停電時に維持したい負荷に合わせて、機種と水素の補給方法を検討します。</p>
+
+      </div>
+
+
+
+      <div class="p-grid">
+
+        <a class="p-card" href="/products/fc-6000/" hreflang="zh-Hant" title="中国語（繁体字）">
+
+          <div class="p-img x8"><img class="x8-photo" src="/assets/v2/img/fc-6000-x8.webp" srcset="/assets/v2/img/fc-6000-x8-880.webp 880w, /assets/v2/img/fc-6000-x8.webp 2200w" sizes="(max-width:720px) 95vw, 420px" width="2200" height="1200" alt="機体下に水素容器を2本搭載した FC-6000 水素ドローン" loading="lazy"></div>
+
+          <div class="p-body">
+
+            <span class="p-tag">点検・測量</span>
+
+            <h3 class="p-name">FC-6000</h3>
+
+            <p class="p-desc">6 kW 級の同軸8ローター水素ドローン</p>
+
+            <span class="p-link">FC-6000 仕様 →</span>
+
+          </div>
+
+        </a>
+
+        <a class="p-card" href="/products/h2-5000/" hreflang="zh-Hant" title="中国語（繁体字）">
+
+          <div class="p-img"><img src="/assets/v2/img/h2-5000.jpg" alt="H2-5000 可搬型水素発電機" loading="lazy"></div>
+
+          <div class="p-body">
+
+            <span class="p-tag">仮設・非常用電源</span>
+
+            <h3 class="p-name">H2-5000</h3>
+
+            <p class="p-desc">5 kW 級の可搬型水素燃料電池発電機</p>
+
+            <span class="p-link">H2-5000 仕様 →</span>
+
+          </div>
+
+        </a>
+
+        <a class="p-card" href="/products/hc-5000/" hreflang="zh-Hant" title="中国語（繁体字）">
+
+          <div class="p-img"><img src="/assets/v2/img/hc-5000.jpg" alt="HC-5000 移動式水素燃料電池充電器" loading="lazy"></div>
+
+          <div class="p-body">
+
+            <span class="p-tag">現場での充電</span>
+
+            <h3 class="p-name">HC-5000</h3>
+
+            <p class="p-desc">常設の充電設備から離れた場所で使える5 kW 級移動式充電器</p>
+
+            <span class="p-link">HC-5000 仕様 →</span>
+
+          </div>
+
+        </a>
+
+        <a class="p-card" href="/products/h2-80k/" hreflang="zh-Hant" title="中国語（繁体字）">
+
+          <div class="p-img"><img src="/assets/v2/img/h2-80k-cropped.jpg" alt="工事現場に設置した H2-80K 産業用発電設備" loading="lazy"></div>
+
+          <div class="p-body">
+
+            <span class="p-tag">工場・施設の予備電源</span>
+
+            <h3 class="p-name">H2-80K</h3>
+
+            <p class="p-desc">段階的な増設を検討できる80 kW 級の定置型発電設備</p>
+
+            <span class="p-link">H2-80K 仕様 →</span>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ========== 產業應用破題 ========== -->
+
+  <section class="block apps" id="applications" aria-labelledby="apps-title" data-book-part="applications">
+
+    <div class="wrap">
+
+      <p class="eyebrow">SOLUTIONS</p>
+
+      <div class="row" style="margin-top:28px">
+
+        <blockquote id="apps-title">停電や電力不足のとき、<em>どの設備を動かし続けますか。</em></blockquote>
+
+        <div>
+
+          <p>工場の試運転、基地局の復旧、構内マイクログリッドなど、用途別の構成をご覧ください。重要な一回路や工程で発生する余剰水素を起点に、レンタルや現地試験をご相談いただけます。</p>
+
+          <a class="more" href="/jp/applications/">6分野・18の活用例を見る →</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="why-chonex" aria-labelledby="why-title" data-book-part="why-chonex"><div class="wrap"><div class="why-inner"><p class="eyebrow">WHY CHONEX</p><h2 id="why-title">CHONEX が選ばれる理由</h2><div class="why-grid">
+
+<article><div><svg viewBox="0 0 36 36" width="38" height="38" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 26v-14l9-5 10 5v14l-10 5zM4 12l9 5 10-5m-10 5v14M9 9l9 5v5M27 7h6m-3 0v24m-3 0h6M28 12l2-2 2 2m-4 14 2 2 2-2"></path></svg><span aria-hidden="true">01</span></div><h3>図面の段階で据付と保守を検討</h3><p>半導体製造装置の部品加工を手がける HiPrime Advanced の製造チームと、筐体寸法や固定位置を図面で照合します。設置後に扉を開けて部品を交換できるか、作業スペースまで確認します。</p></article>
+
+<article><div><svg viewBox="0 0 36 36" width="38" height="38" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 26h4m7 0h9m6 0h3V16l-5-6h-7v11M3 22V6h19v15M23 16h10M14 8l-5 7h5l-3 5 6-7h-5l2-4M16 26a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0m16 0a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"></path></svg><span aria-hidden="true">02</span></div><h3>給電と水素補給を一緒に計画</h3><p>山間部の基地局で停電したとき、蓄電池は何時間持つのか。次の水素配送は間に合うのか。実際の負荷をもとに、発電機の起動から補給車の到着までを時系列で整理し、給電が途切れるおそれのある時間帯を洗い出します。</p></article>
+
+<article><div><svg viewBox="0 0 36 36" width="38" height="38" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 7H7v25h22V7h-5M13 4h10v6H13zM12 17l2 2 4-5m3 3h4m-13 8 2 2 4-5m3 3h4"></path></svg><span aria-hidden="true">03</span></div><h3>まずは一回路で試し、増設を判断</h3><p>重要な一回路、または一勤務帯に絞り、事前に合否の基準を決めて現地で試験します。負荷変動時の出力、電源の切替時間、水素消費量を記録し、設備部門と購買部門が同じデータをもとに導入範囲を判断できます。</p></article>
+
+</div>
+
+<div class="why-bottom"><a class="why-about why-more" href="/jp/about/#why-chonex">6つの強みを詳しく見る <span aria-hidden="true">→</span></a><a href="/jp/about/#story" class="why-about">ものづくりの原点 <span aria-hidden="true">→</span></a><a class="btn btn-primary" href="/jp/applications/#pilot">現地試験と検収の流れ <span aria-hidden="true">↗</span></a></div></div></div></section>
+
+</main>
+
+</div></div><div class="book-foot"><div class="book-context"><a href="/jp/technology/#monitor">水素ボンベの交換時期を試算 ↗</a><a href="/jp/contact/">お問い合わせ ↗</a></div><div class="book-flip">
+
+ <a href="#contents" class="book-back" data-caption="目次へ戻る">←　目次へ戻る</a><span class="book-counter"></span>
+
+ <a href="/jp/contact/#inquiry" class="book-next" data-end="見積もり相談"><small>次へ</small> <span></span>　→</a></div>
+
+ <div class="book-links"><a href="/jp/news/">ニュース</a><a href="/jp/privacy/">プライバシー</a></div></div></div><script>
+
+  // 導覽列捲動後顯示細分隔線（唯一互動；首屏無任何輪播或切換）
+
+  const h = document.querySelector('.site-header');
+
+  addEventListener('scroll', () => h.classList.toggle('scrolled', scrollY > 8), {passive:true});
+
+</script>
+
+<!-- site-footer:start -->
+
+<footer class="site-footer" data-book-original="">
+
+  <div class="f-wrap">
+
+    <div class="f-top">
+
+      <div>
+
+        <div class="f-logo"><a href="/jp/" aria-label="CHONEX ホーム"><img src="/assets/v2/img/chonex-cream.svg" alt="CHONEX Power Systems" width="1800" height="566" loading="lazy"></a></div>
+
+        <p class="f-about">CHONEX は台湾・台南を拠点に、現場の仮設電源、移動式充電、水素ドローン、工場の非常用電源を手がけています。</p>
+
+        <div class="f-contact">
+
+          <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>
+
+          <span>台湾・台南　UTC+8　日本語 / English / 中文</span>
+
+          <a href="https://line.me/ti/p/eM1nKwsBaR" rel="noopener">LINE でお問い合わせ ↗</a>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <h2>製品（中国語）</h2>
+
+        <ul>
+
+          <li><a href="/products/fc-6000/" hreflang="zh-Hant" title="中国語（繁体字）">FC-6000 水素ドローン</a></li>
+
+          <li><a href="/products/h2-5000/" hreflang="zh-Hant" title="中国語（繁体字）">H2-5000 可搬型発電機</a></li>
+
+          <li><a href="/products/hc-5000/" hreflang="zh-Hant" title="中国語（繁体字）">HC-5000 移動式充電器</a></li>
+
+          <li><a href="/products/h2-80k/" hreflang="zh-Hant" title="中国語（繁体字）">H2-80K 産業用発電設備</a></li>
+
+          <li><a href="/motor/" hreflang="zh-Hant" title="中国語（繁体字）">ブラシレスモーター</a></li>
+
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h2>ソリューション</h2>
+
+        <ul>
+
+          <li><a href="/jp/applications/">用途別提案</a></li>
+
+          <li><a href="/jp/applications/#pilot">機器レンタル</a></li>
+
+          <li><a href="/jp/technology/#technology-hybrid">マイクログリッド</a></li>
+
+          <li><a href="/jp/technology/">技術情報</a></li><li><a href="/jp/manufacturing/">OEM・ODM製造</a></li>
+
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h2>会社案内</h2>
+
+        <ul>
+
+          <li><a href="/jp/about/">企業情報</a></li>
+
+          <li><a href="/news/" hreflang="zh-Hant" title="中国語（繁体字）">お知らせ</a></li>
+
+          <li><a href="/jp/contact/">お問い合わせ</a></li>
+
+          <li><a href="https://hipradv.com/" rel="noopener">HiPrime Advanced ↗</a></li>
+
+          <li><a href="/privacy/" hreflang="zh-Hant" title="中国語（繁体字）">プライバシー</a></li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+    <div class="f-bottom">
+
+      <span>© 2026 CHONEX Power Systems</span>
+
+      <i>Hydrogen Power. Engineered for the Real World.</i>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- site-footer:end -->
+
+<!-- mobile-nav:start --><script>
+
+// 手機與平板選單：複製桌機導覽列的連結，不必在每頁重寫一份
+
+(function () {
+
+  var wrap = document.querySelector('.site-header .wrap');
+
+  var nav = wrap && wrap.querySelector('.nav');
+
+  if (!nav) return;
+
+
+
+  var btn = document.createElement('button');
+
+  btn.type = 'button';
+
+  btn.className = 'menu-btn';
+
+  btn.setAttribute('aria-expanded', 'false');
+
+  btn.setAttribute('aria-controls', 'm-menu');
+
+  btn.setAttribute('aria-label', 'メニューを開く');
+
+  btn.innerHTML =
+
+    '<svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+
+    '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  wrap.appendChild(btn);
+
+
+
+  var menu = document.createElement('nav');
+
+  menu.id = 'm-menu';
+
+  menu.className = 'm-menu';
+
+  menu.setAttribute('aria-label', 'メインメニュー');
+
+  menu.hidden = true;
+
+  nav.querySelectorAll('a').forEach(function (a) {
+
+    var l = a.cloneNode(true);
+
+    l.className = 'm-link';
+
+    menu.appendChild(l);
+
+  });
+
+  var cta = wrap.querySelector('.btn-primary');
+
+  if (cta) {
+
+    var c = document.createElement('a');
+
+    c.className = 'm-cta';
+
+    c.href = cta.getAttribute('href');
+
+    c.textContent = cta.textContent;
+
+    menu.appendChild(c);
+
+  }
+
+  var note = document.createElement('p');
+
+  note.className = 'm-note';
+
+  note.textContent = '台湾・台南　日本語 / English / 中文';
+
+  menu.appendChild(note);
+
+  document.body.appendChild(menu);
+
+
+
+  function setOpen(open) {
+
+    menu.hidden = !open;
+
+    btn.setAttribute('aria-expanded', String(open));
+
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+
+    document.body.classList.toggle('menu-open', open);
+
+  }
+
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+
+  document.addEventListener('keydown', function (e) {
+
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+
+  });
+
+  window.matchMedia('(min-width:1081px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+
+})();
+
+</script><!-- mobile-nav:end -->
+
+<script src="/assets/catalog-book.js?v=549d7d011f"></script></body>
+
+</html>

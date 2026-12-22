@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff9ed"><title>水素発電機・水素ドローン・移動式EV充電器の選定｜CHONEX</title><meta name="description" content="水素ドローン、可搬型発電機、移動式EV充電器の仕様と用途をご紹介します。アンモニア分解による水素製造、SOFCの常用発電、PEMFCの非常用電源、計画中のH2-80Kもご相談いただけます。">
+
+
+
+
+<meta property="og:type" content="website">
+
+
+<meta property="og:image" content="https://cnxpwr.com/assets/cnx-web/fc-6000-x8.webp">
+<meta property="og:image:alt" content="FC-6000の正面。8基のローターと水素容器2本を搭載">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<meta name="twitter:image" content="https://cnxpwr.com/assets/cnx-web/fc-6000-x8.webp">
+<meta name="twitter:image:alt" content="FC-6000の正面。8基のローターと水素容器2本を搭載">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/cnx-web/chonex-battery.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/cnx-web/chonex-battery.png"><link rel="stylesheet" href="/assets/cnx-web/e3a3d0407cfafb.css?v=e3a3d0407c"><link rel="stylesheet" href="/assets/catalog-book.css?v=c0c72f5c12">
+<style>
+/* Only the three project entries open chapters. Model and service links keep their own routes. */
+.book-shell #contents {
+  --gutter:clamp(1rem,1.65vw,2rem);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  align-content:safe center;
+  gap:clamp(1rem,2.75dvh,2.3rem);
+  width:min(100%,max(61rem,166dvh));
+  margin-inline:auto;
+  padding-block:clamp(.85rem,2.2dvh,2rem);
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#afc4b5 transparent;
+}
+.book-shell #contents .book-heading {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.book-shell #contents .product-group {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-content:start;
+  gap:var(--gutter);
+  border:0;
+  min-width:0;
+}
+.book-shell #contents .related-equipment {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.book-shell #contents .product-group a {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:clamp(.55rem,1.25vh,.95rem);
+  border:0;
+  background:none;
+  padding:0;
+  color:var(--ink);
+  font-size:clamp(1rem,1.13vw,1.25rem);
+  line-height:1.4;
+  font-weight:500;
+  overflow-wrap:normal;
+}
+.book-shell #contents .product-group a span {
+  transform:none;
+  transition:none;
+  overflow-wrap:normal;
+}
+.book-shell #contents .product-photo {
+  display:block;
+  width:100%;
+  aspect-ratio:1.72;
+  border-radius:6px;
+  background:#e6eae1;
+  overflow:hidden;
+}
+.book-shell #contents img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .32s ease;
+}
+.book-shell #contents .generator img {object-position:center 76%}
+.book-shell #contents .planned img {object-position:left 83%;transform-origin:left 77%;transform:scale(1.52)}
+.book-shell #contents .rental img {object-position:68% 76%}
+.book-shell #contents .product-label {display:grid;gap:.15rem}
+.book-shell #contents .product-label strong {
+  font-size:clamp(1.2rem,1.59vw,1.75rem);
+  line-height:1.3;
+  font-weight:700;
+  color:var(--pine);
+  letter-spacing:.01em;
+}
+.book-shell #contents .product-label small {
+  font-weight:550;
+  font-size:max(.875rem,.72em);
+  white-space:nowrap;
+  vertical-align:.07em;
+}
+.book-shell #contents .related-equipment strong {font-size:clamp(1.1rem,1.39vw,1.55rem)}
+.book-shell #contents .product-group a:focus-visible {outline:3px solid var(--leaf);outline-offset:-1px;border-radius:6px}
+.book-shell #contents a:is(:hover,:focus-visible) strong {color:var(--leaf)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .book-shell #contents a:hover img {transform:scale(1.032)}
+  .book-shell #contents .planned:hover img {transform:scale(1.565)}
+}
+@media(max-width:950px) {
+  .book-shell #contents {gap:var(--gutter);padding-block:1.15rem}
+  .book-shell #contents .equipment-models {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  .book-shell #contents {--gutter:clamp(.75rem,3.4vw,1.1rem);gap:1rem;padding-block:.9rem}
+  .book-shell #contents .product-group {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1rem}
+  .book-shell #contents .product-group a {gap:.5rem;font-size:1rem}
+  .book-shell #contents .product-label strong {font-size:clamp(1.0625rem,4.6vw,1.25rem)}
+  .book-shell #contents .product-label small {font-size:.875rem}
+  .book-shell #contents .related-equipment strong {font-size:1rem}
+}
+@media(max-width:350px) {
+  .book-shell #contents .product-group {grid-template-columns:minmax(0,1fr)}
+}
+/* Each project has its own destination and named next-page control. */
+.book-shell #contents .energy-projects {min-width:0;background:none;border:none;padding:0}
+.book-shell #contents .energy-bar {
+  display:flex;align-items:center;gap:1rem;margin-bottom:clamp(.55rem,1.4dvh,1.1rem)
+}
+.book-shell #contents .energy-bar h2 {font-size:clamp(1.06rem,1.36vw,1.5rem);font-weight:700;color:var(--ink)}
+.book-shell #contents .energy-bar::after {content:"";height:1px;flex:1;background:#bacbc0}
+.book-shell #contents .energy-bar span {font-weight:550;color:#43675e;font-size:.92rem;order:1}
+.book-shell #contents .energy-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+.book-shell #contents .energy-options a {position:relative;gap:.5rem}
+.book-shell #contents .energy-options .product-photo {aspect-ratio:2.4}
+.book-shell #contents .energy-options .product-label {display:flex;gap:.68rem;align-items:baseline;padding-right:1.5rem}
+.book-shell #contents .energy-options i {position:absolute;right:0;bottom:.13rem;font:1.23rem/1.2 Arial,sans-serif;color:var(--pine)}
+.book-shell #contents .related-equipment {border-top:1px solid #bacbc0;padding-top:clamp(.8rem,2.2dvh,1.8rem)}
+.book-shell #contents .related-equipment a {
+  display:grid;grid-template-columns:27% minmax(0,1fr);align-items:center;gap:clamp(.75rem,1.25vw,1.6rem)
+}
+.book-shell #contents .related-equipment .product-photo {aspect-ratio:1.7}
+.book-shell #contents .related-equipment strong {font-size:clamp(1rem,1.25vw,1.4rem)}
+.book-shell #contents .related-equipment .rental img {object-position:60% 88%}
+@media(min-width:951px) and (max-height:760px) {
+  .book-shell #contents {gap:1rem;padding-block:.75rem}
+  .book-shell #contents .energy-options .product-photo {aspect-ratio:2.68}
+  .book-shell #contents .equipment-models .product-photo {aspect-ratio:1.88}
+}
+@media(min-width:681px) and (max-width:950px){
+  .book-shell #contents .energy-options .product-label {display:grid;gap:0;padding-right:0}
+  .book-shell #contents .energy-options .product-photo {aspect-ratio:1.55}
+  .book-shell #contents .energy-options i {display:none}
+  .book-shell #contents .related-equipment a {grid-template-columns:28% minmax(0,1fr);gap:.5rem}
+  .book-shell #contents .related-equipment .product-photo {aspect-ratio:1.1}
+}
+@media(max-width:680px) {
+  .book-shell #contents {gap:1rem}
+  .book-shell #contents .equipment-models {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .book-shell #contents .energy-projects {padding:0}
+  .book-shell #contents .energy-bar {gap:.7rem;margin-bottom:.65rem}
+  .book-shell #contents .energy-bar span {font-size:.87rem}
+  .book-shell #contents :is(.energy-options,.related-equipment) {grid-template-columns:1fr;gap:.75rem}
+  .book-shell #contents .energy-options a,
+  .book-shell #contents .related-equipment a {grid-column:auto;display:grid;align-items:center;grid-template-columns:32% 1fr;gap:.85rem}
+  .book-shell #contents .energy-options .product-photo,
+  .book-shell #contents .related-equipment .product-photo {aspect-ratio:1.62}
+  .book-shell #contents .energy-options .product-label {display:grid;gap:.06rem;padding-right:1.1rem}
+  .book-shell #contents .energy-options i {top:50%;transform:translateY(-50%);bottom:auto}
+  .book-shell #contents .related-equipment {padding-top:.9rem}
+}
+@media(max-width:365px){
+  .book-shell #contents .energy-options .product-label {font-size:.94rem;padding:0}
+  .book-shell #contents .energy-options i {display:none}
+  .book-shell #contents .equipment-models .product-label {font-size:.94rem}
+  .book-shell #contents .product-label small {font-size:.78rem}
+}
+.book-shell .book-content .energy-detail {
+  width:min(100%,80rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2rem,4vw,5rem);align-items:center;min-height:100%;padding:0;margin:0 auto;
+  font:inherit;color:var(--ink);text-align:left;letter-spacing:normal
+}
+.book-shell .book-content .energy-detail[data-book-on] {min-height:100%!important}
+.book-shell .energy-detail figure {padding:0;margin:0;min-width:0}
+.book-shell .energy-detail img {display:block;width:100%;height:auto;aspect-ratio:1.36;object-fit:cover;border-radius:6px}
+.book-shell .energy-detail figcaption {color:#51675e;font-size:.875rem;text-align:left;margin:.55rem 0 0}
+.book-shell .energy-copy p {max-width:38em;font:inherit;font-size:clamp(1rem,1.18vw,1.25rem);line-height:1.75;margin:0 0 .68em}
+.book-shell .energy-copy .energy-kicker {font-size:.95rem;font-weight:700;color:var(--pine);margin-bottom:.4rem}
+.book-shell .energy-copy h2 {margin:0 0 1.4rem;color:var(--ink);font-family:inherit;font-weight:700;font-size:clamp(1.7rem,2.55vw,2.8rem);line-height:1.25}
+.book-shell .energy-copy .energy-question {font-size:clamp(1.1rem,1.38vw,1.45rem);font-weight:650;color:var(--pine);margin:0 0 .4rem}
+.book-shell .energy-copy .energy-info {border-top:1px solid #bacbc0;padding-top:.75rem;margin-top:1rem}
+.book-shell .energy-info strong {display:block;color:var(--pine);font-weight:680}
+.book-shell .energy-copy .energy-request {display:inline-flex;align-items:center;gap:1.3rem;min-height:44px;background:var(--pine);color:#fff;border:0;border-radius:5px;font-size:1rem;padding:.7rem 1.15rem;line-height:1.45;font-weight:630;text-decoration:none;margin-top:.35rem}
+.book-shell .energy-copy .energy-request:is(:hover,:focus-visible){background:#073f35;outline-offset:3px}
+@media(max-width:850px){
+  .book-shell .book-content .energy-detail {display:flex;flex-direction:column;gap:1rem;align-items:stretch;width:min(100%,35rem)}
+  .book-shell .energy-detail img {aspect-ratio:2.25}
+  .book-shell .energy-detail figcaption {margin-top:.25rem;font-size:.8rem}
+  .book-shell .energy-copy h2 {font-size:1.55rem;margin-bottom:.85rem}
+  .book-shell .energy-copy p {line-height:1.64}
+  .book-shell .energy-copy .energy-kicker {font-size:.88rem}
+}
+@media(max-width:680px){
+  .book-shell .book-content .energy-detail {gap:.65rem}
+  .book-shell .energy-detail img {aspect-ratio:2.48}
+  .book-shell .energy-copy .energy-kicker {margin-bottom:.18rem}
+  .book-shell .energy-copy h2 {margin-bottom:.56rem}
+  .book-shell .energy-copy .energy-info {margin-top:.5rem;padding-top:.5rem;margin-bottom:.4rem}
+}
+
+</style>
+<link rel="stylesheet" href="/assets/product-return.css?v=406b7980f5">
+<link rel="stylesheet" href="/assets/intl-products.css?v=2ffd2ab140"><link rel="stylesheet" href="/assets/intl-layout.css?v=f2f18da50a"><link rel="canonical" href="https://cnxpwr.com/jp/products/">
+<link rel="alternate" hreflang="zh-Hant" href="https://cnxpwr.com/products/">
+<link rel="alternate" hreflang="en" href="https://cnxpwr.com/en/products/">
+<link rel="alternate" hreflang="ja" href="https://cnxpwr.com/jp/products/">
+<link rel="alternate" hreflang="x-default" href="https://cnxpwr.com/products/">
+<meta property="og:title" content="水素発電機・水素ドローン・移動式EV充電器の選定｜CHONEX">
+<meta property="og:description" content="水素ドローン、可搬型発電機、移動式EV充電器の仕様と用途をご紹介します。アンモニア分解による水素製造、SOFCの常用発電、PEMFCの非常用電源、計画中のH2-80Kもご相談いただけます。">
+<meta property="og:url" content="https://cnxpwr.com/jp/products/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="CHONEX Power Systems">
+<meta name="twitter:title" content="水素発電機・水素ドローン・移動式EV充電器の選定｜CHONEX">
+<meta name="twitter:description" content="水素ドローン、可搬型発電機、移動式EV充電器の仕様と用途をご紹介します。アンモニア分解による水素製造、SOFCの常用発電、PEMFCの非常用電源、計画中のH2-80Kもご相談いただけます。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://cnxpwr.com/jp/products/#webpage","url":"https://cnxpwr.com/jp/products/","inLanguage":"ja","name":"水素発電機・水素ドローン・移動式EV充電器の選定","description":"水素ドローン、可搬型発電機、移動式EV充電器の仕様と用途をご紹介します。アンモニア分解による水素製造、SOFCの常用発電、PEMFCの非常用電源、計画中のH2-80Kもご相談いただけます。","isPartOf":{"@id":"https://cnxpwr.com/jp/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://cnxpwr.com/jp/","name":"CHONEX"},{"@type":"ListItem","position":2,"item":"https://cnxpwr.com/jp/products/","name":"水素発電機・水素ドローン・移動式EV充電器の選定"}]}]}</script>
+</head><body id="top">
+
+<header class="site-header" data-book-original="">
+  <div class="wrap">
+    <a class="logo" href="/jp/" aria-label="CHONEX Power Systems トップページ"><img src="/assets/cnx-web/chonex-cream.svg" alt="CHONEX Power Systems" width="1800" height="566"></a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="/jp/products/" aria-current="page">製品</a>
+      <a href="/jp/motor/">ブラシレスモーター</a>
+      <a href="/jp/applications/">用途別提案</a>
+      <a href="/jp/technology/">技術</a>
+      <a href="/jp/manufacturing/">受託製造</a><a href="/jp/about/">会社案内</a>
+      <a href="/jp/news/">お知らせ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/jp/contact/?product=other&amp;purpose=evaluation#inquiry">見積もり相談 ↗</a>
+  </div>
+</header>
+
+<div class="book-shell has-previous" data-type="products" data-parent="/jp/" data-quote="/jp/contact/?purpose=evaluation#inquiry" data-heading="製品" data-view="menu" data-group="contents"><div class="book-top" role="banner"><a class="book-logo" href="/jp/" aria-label="CHONEX ホーム"><img src="/assets/cnx-web/chonex-cream.svg" alt="CHONEX"></a>
+<div class="book-returns" data-product-returns><a class="book-previous" href="/jp/">戻る</a><a class="book-all-apps" href="/jp/applications/" title="18の用途を一覧で見る"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 1h6v6H1z M9 1h6v6H9z M1 9h6v6H1z M9 9h6v6H9z"></path></svg>用途別一覧</a></div><div class="book-nav"><a href="/jp/products/" aria-current="page">製品</a><a href="/jp/applications/">用途別提案</a><a href="/jp/technology/">技術</a><a href="/jp/manufacturing/">受託製造</a><a href="/jp/about/">会社案内</a><a href="/jp/news/" class="book-mobile-link">お知らせ</a><a href="/jp/privacy/" class="book-mobile-link">プライバシー</a></div><div class="book-langs"><a href="/products/" lang="zh-Hant" hreflang="zh-Hant">繁中</a><a href="/en/products/" lang="en" hreflang="en">EN</a><a href="/jp/products/" lang="ja" hreflang="ja" aria-current="page">日本語</a></div>
+<a class="book-rfq-link" href="/jp/contact/?purpose=evaluation#inquiry">お問い合わせ <span aria-hidden="true">↗</span></a><button class="book-drawer" type="button" aria-expanded="false" aria-label="メニュー"><span></span><span></span></button></div>
+<div class="book-menu" id="contents" role="main" aria-labelledby="products-title">
+  <div class="book-heading"><h1 id="products-title">製品</h1><p></p></div>
+  <div class="product-group equipment-models">
+    <a href="/jp/products/fc-6000/" aria-labelledby="equipment-1">
+      <span class="product-photo"><img src="/assets/cnx-web/fc-6000-x8.webp" width="2200" height="1200" alt="FC-6000の正面。8基のローターと水素容器2本を搭載" fetchpriority="high" decoding="async" srcset="/assets/cnx-web/fc-6000-x8-webp-480.webp 480w, /assets/cnx-web/fc-6000-x8-webp-840.webp 840w, /assets/cnx-web/fc-6000-x8-webp-1240.webp 1240w, /assets/cnx-web/fc-6000-x8.webp 2200w" sizes="(max-width:350px) 94vw, (max-width:950px) 46vw, 22vw"></span>
+      <span class="product-label" id="equipment-1"><strong>FC-6000</strong> <span>大型水素ドローン</span></span>
+    </a>
+    <a href="/jp/products/h2-5000/" class="generator" aria-labelledby="equipment-2">
+      <span class="product-photo"><img src="/assets/cnx-web/h2-5000.jpg" width="1600" height="1198" alt="H2-5000可搬型発電機と操作パネル" decoding="async" srcset="/assets/cnx-web/h2-5000-jpg-480.webp 480w, /assets/cnx-web/h2-5000-jpg-840.webp 840w, /assets/cnx-web/h2-5000-jpg-1240.webp 1240w, /assets/cnx-web/h2-5000.jpg 1600w" sizes="(max-width:350px) 94vw, (max-width:950px) 46vw, 22vw"></span>
+      <span class="product-label" id="equipment-2"><strong>H2-5000</strong> <span>可搬型水素発電機</span></span>
+    </a>
+    <a href="/jp/products/hc-5000/" aria-labelledby="equipment-3">
+      <span class="product-photo"><img src="/assets/cnx-web/hc-5000.jpg" width="1600" height="900" alt="HC-5000移動式EV充電器と充電コネクター" decoding="async" srcset="/assets/cnx-web/hc-5000-jpg-480.webp 480w, /assets/cnx-web/hc-5000-jpg-840.webp 840w, /assets/cnx-web/hc-5000-jpg-1240.webp 1240w, /assets/cnx-web/hc-5000.jpg 1600w" sizes="(max-width:350px) 94vw, (max-width:950px) 46vw, 22vw"></span>
+      <span class="product-label" id="equipment-3"><strong>HC-5000</strong> <span>移動式EV充電器</span></span>
+    </a>
+    <a href="/jp/products/h2-80k/" class="planned" aria-labelledby="equipment-4">
+      <span class="product-photo"><img src="/assets/cnx-web/h2-80k-cropped.jpg" width="1312" height="984" alt="計画中のH2-80Kを工事現場に設置したイメージ" decoding="async" srcset="/assets/cnx-web/h2-80k-cropped-jpg-480.webp 480w, /assets/cnx-web/h2-80k-cropped-jpg-840.webp 840w, /assets/cnx-web/h2-80k-cropped.jpg 1312w" sizes="(max-width:350px) 145vw, (max-width:950px) 70vw, 34vw"></span>
+      <span class="product-label" id="equipment-4"><strong>H2-80K<small>（計画中）</small></strong> <span>水素発電機</span></span>
+    </a>
+  </div>
+  <section class="energy-projects" aria-labelledby="energy-heading">
+    <div class="energy-bar"><h2 id="energy-heading">アンモニア・燃料電池</h2><span>導入検討</span></div>
+    <div class="book-rows product-group energy-options" data-book-list="contents">
+      <a href="#ammonia" aria-labelledby="label-ammonia">
+        <picture class="product-photo"><img src="/assets/chonex-technology/ammonia.webp" width="1672" height="941" alt="港湾の貯蔵タンク、配管、荷役岸壁" decoding="async"></picture>
+        <span class="product-label" id="label-ammonia"><strong>NH₃</strong> <span>アンモニア分解・水素製造</span></span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a href="#sofc" aria-labelledby="label-sofc">
+        <picture class="product-photo"><img src="/assets/chonex-technology/sofc.webp" width="1672" height="941" alt="試験台の燃料電池スタックと手に持ったセラミックセル" decoding="async"></picture>
+        <span class="product-label" id="label-sofc"><strong>SOFC</strong> <span>固体酸化物形燃料電池</span></span>
+        <i aria-hidden="true">→</i>
+      </a>
+      <a href="#pemfc" aria-labelledby="label-pemfc">
+        <picture class="product-photo"><img src="/assets/chonex-technology/pem.webp" width="1672" height="941" alt="セパレーター、ガス拡散層、膜電極接合体" decoding="async"></picture>
+        <span class="product-label" id="label-pemfc"><strong>PEMFC</strong> <span>固体高分子形燃料電池</span></span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </section>
+  <div class="product-group related-equipment">
+    <a href="/jp/motor/" aria-labelledby="equipment-5">
+      <span class="product-photo"><img src="/assets/cnx-web/motor-8718-tray.jpg" width="1600" height="900" alt="製造ラインのトレーに並ぶドローン用ブラシレスモーター" decoding="async" srcset="/assets/cnx-web/motor-8718-tray-jpg-480.webp 480w, /assets/cnx-web/motor-8718-tray-jpg-840.webp 840w, /assets/cnx-web/motor-8718-tray-jpg-1240.webp 1240w, /assets/cnx-web/motor-8718-tray.jpg 1600w" sizes="(max-width:350px) 94vw, (max-width:680px) 46vw, 30vw"></span>
+      <span class="product-label" id="equipment-5"><strong>ドローン用モーター</strong></span>
+    </a>
+    <a href="/jp/microgrid/" aria-labelledby="equipment-6">
+      <span class="product-photo"><img src="/assets/cnx-web/hydrogen-microgrid-cabinet.webp" width="1536" height="1024" alt="水素マイクログリッドの屋外盤の設置イメージ" decoding="async" srcset="/assets/cnx-web/hydrogen-microgrid-cabinet-webp-480.webp 480w, /assets/cnx-web/hydrogen-microgrid-cabinet-webp-840.webp 840w, /assets/cnx-web/hydrogen-microgrid-cabinet-webp-1240.webp 1240w, /assets/cnx-web/hydrogen-microgrid-cabinet.webp 1536w" sizes="(max-width:350px) 94vw, (max-width:680px) 46vw, 30vw"></span>
+      <span class="product-label" id="equipment-6"><strong>水素マイクログリッド</strong></span>
+    </a>
+    <a href="/jp/rental/" class="rental" aria-labelledby="equipment-7">
+      <span class="product-photo"><img src="/assets/cnx-web/04.webp" width="960" height="540" alt="H2-5000を屋外イベントで使用するイメージ" decoding="async" srcset="/assets/cnx-web/04-webp-480.webp 480w, /assets/cnx-web/04-webp-840.webp 840w, /assets/cnx-web/04.webp 960w" sizes="(max-width:350px) 94vw, (max-width:680px) 46vw, 30vw"></span>
+      <span class="product-label" id="equipment-7"><strong>発電機レンタル</strong></span>
+    </a>
+  </div>
+  <div class="book-pager" hidden=""><button type="button" data-prev="" aria-label="前のグループ">←</button><span></span><button type="button" data-next="" aria-label="次のグループ">→</button></div>
+</div>
+<div class="book-stage"><div class="book-breadcrumb"><b>水素機器の選定</b><span></span></div><div class="book-content" tabindex="-1"><main>
+  <article class="energy-detail" id="ammonia" data-book-part="ammonia" aria-labelledby="title-ammonia">
+    <figure><img src="/assets/chonex-technology/ammonia.webp" width="1672" height="941" alt="港湾の貯蔵タンク、配管、荷役岸壁" decoding="async"><figcaption>港湾の貯蔵・荷役設備のイメージ</figcaption></figure>
+    <div class="energy-copy">
+      <p class="energy-kicker">NH₃　／　導入検討</p>
+      <h2 id="title-ammonia">アンモニア分解による水素製造</h2>
+      <p class="energy-question">構内のアンモニアを発電に使えますか？</p>
+      <p>構内で確保できるアンモニアの量と電力需要をもとに、現地でのアンモニア分解と水素精製が可能かを検討します。</p>
+      <p>PEMFCに供給する場合は残留アンモニアを除去し、水素の品質がスタックの仕様を満たすか確認します。アンモニアを直接供給する場合は、メーカーが対応を明示したSOFCシステムが必要です。</p>
+      <p class="energy-info"><strong>ご相談時にお知らせください</strong>アンモニアの仕様、1時間あたりの供給可能量、電力が必要な時間帯</p>
+      <a class="energy-request" href="/jp/contact/?product=ammonia&amp;purpose=evaluation#inquiry">アンモニア分解について相談する <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <article class="energy-detail" id="sofc" data-book-part="sofc" aria-labelledby="title-sofc">
+    <figure><img src="/assets/chonex-technology/sofc.webp" width="1672" height="941" alt="試験台の燃料電池スタックと手に持ったセラミックセル" decoding="async"><figcaption>SOFCスタックと単セルのイメージ</figcaption></figure>
+    <div class="energy-copy">
+      <p class="energy-kicker">SOFC　／　導入検討</p>
+      <h2 id="title-sofc">固体酸化物形燃料電池</h2>
+      <p class="energy-question">工場やデータセンターの常用電源に使えますか？</p>
+      <p>工場やデータセンターの負荷曲線から、昼夜を通じて常に必要な電力を把握し、SOFCの発電容量を検討します。</p>
+      <p>燃料の調達方法、起動・停止の頻度、排熱の利用先も確認します。アンモニアを直接供給するには、対応する専用システムが必要です。</p>
+      <p class="energy-info"><strong>ご相談時にお知らせください</strong>1日の負荷曲線、年間稼働時間、利用可能な燃料</p>
+      <a class="energy-request" href="/jp/contact/?product=sofc&amp;purpose=evaluation#inquiry">SOFCの導入を相談する <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <article class="energy-detail" id="pemfc" data-book-part="pemfc" aria-labelledby="title-pemfc">
+    <figure><img src="/assets/chonex-technology/pem.webp" width="1672" height="941" alt="セパレーター、ガス拡散層、膜電極接合体" decoding="async"><figcaption>PEMFCの構成部品のイメージ</figcaption></figure>
+    <div class="energy-copy">
+      <p class="energy-kicker">PEMFC　／　導入検討</p>
+      <h2 id="title-pemfc">固体高分子形燃料電池</h2>
+      <p class="energy-question">停電時にどの設備を何時間動かしますか？</p>
+      <p>停電時に必要な負荷と運転時間に合わせて、PEMFCと蓄電池の組み合わせや、構内の水素供給設備との接続方法を検討します。</p>
+      <p>アンモニア分解由来の水素を使う場合は精製後に残留アンモニアなどの不純物を確認し、スタックの入口仕様と照合します。</p>
+      <p class="energy-info"><strong>ご相談時にお知らせください</strong>重要負荷、必要なバックアップ時間、許容停電時間、水素の供給元</p>
+      <a class="energy-request" href="/jp/contact/?product=pemfc&amp;purpose=evaluation#inquiry">PEMFCの導入を相談する <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <div class="wrap">
+    <nav class="crumb" aria-label="ページ内メニュー"><a href="/jp/">ホーム</a><span>/jp/</span>製品</nav>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">PRODUCTS</p>
+      <h2 id="page-title" class="book-old-h1">水素発電機・ドローン・EV充電器<br><em>用途別に選べる4つのシステム</em></h2>
+      <p class="lead">空撮点検、工事用仮設電源、車両の補充電など、稼働時間や負荷、水素の調達条件を伺って機種選定をお手伝いします。産業用の非常用電源には、計画中のH2-80Kも検討できます。仕様や供給時期は未定です。</p>
+    </section>
+  </div>
+
+
+  <nav class="subnav" aria-label="用途別に選べる4つのシステム">
+    <div class="wrap">
+      <ul>
+        <li><a href="#system-fc-6000"><b>FC-6000</b><span>大型水素ドローン</span></a></li>
+        <li><a href="#system-h2-5000"><b>H2-5000</b><span>可搬型水素発電機</span></a></li>
+        <li><a href="#system-mobile-5kw"><b>HC-5000</b><span>移動式EV充電器</span></a></li>
+        <li><a href="#system-h2-80k"><b>H2-80K（計画中）</b><span>産業用非常用電源</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="systems" aria-label="用途別に選べる4つのシステム">
+    <div class="wrap">
+
+      <article class="system" id="system-fc-6000" data-book-part="system-fc-6000">
+        <figure class="media x8"><img class="x8-photo" src="/assets/cnx-web/fc-6000-x8.webp" width="2200" height="1200" alt="6 kW級燃料電池を搭載した大型水素ドローン CHONEX FC-6000（8ローター）" decoding="async" loading="eager" fetchpriority="high" sizes="(max-width: 920px) 93vw, (max-width: 1400px) 46vw, 644px" srcset="/assets/cnx-web/fc-6000-x8-webp-480.webp 480w, /assets/cnx-web/fc-6000-x8-webp-840.webp 840w, /assets/cnx-web/fc-6000-x8-webp-1240.webp 1240w, /assets/cnx-web/fc-6000-x8.webp 2200w"></figure>
+        <div>
+          <p class="idx"><i>01</i> / SYSTEM</p>
+          <p class="tagline">地形測量・エネルギー設備点検</p>
+          <h2><span class="model">FC-6000</span> <span class="model-sub">6 kW級・8ローター水素ドローン</span></h2>
+          <p class="desc">FC-6000は6 kW級の空冷式燃料電池スタックを搭載した同軸8ローター機です。測量範囲とカメラの重量に合わせて試験飛行を計画し、実際の飛行時間、使用できる画像の割合、帰還時の余力を確認します。</p>
+          <div class="specs"><div><b>6 kW級</b><span>空冷式燃料電池スタック</span></div><div><b>X8</b><span>同軸8ローター</span></div><div><b>2本</b><span>炭素繊維製水素容器</span></div></div>
+          <ul class="points"><li>6 kW級空冷式スタックを搭載し、実際の搭載物と飛行ルートで飛行時間を確認します。</li><li>同軸8ローター（X8）機にカメラやセンサーを取り付け、離陸重量と重心位置を確認します。</li><li>水素容器2本からステンレス配管を通じて燃料を供給します。飛行回数と現場での補給時間から作業計画を立てます。</li></ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/jp/products/fc-6000/">FC-6000の仕様・よくあるご質問 →</a>
+            <a class="btn btn-secondary" href="/jp/contact/?product=fc-6000&amp;purpose=evaluation#inquiry">FC-6000について相談する ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system flip" id="system-h2-5000" data-book-part="system-h2-5000">
+        <figure class="media"><img src="/assets/cnx-web/h2-5000.jpg" alt="CHONEX H2-5000 5 kW可搬型水素燃料電池発電機" decoding="async" width="1600" height="1198" data-intrinsic="" loading="lazy" sizes="(max-width: 920px) 93vw, (max-width: 1400px) 46vw, 644px" srcset="/assets/cnx-web/h2-5000-jpg-480.webp 480w, /assets/cnx-web/h2-5000-jpg-840.webp 840w, /assets/cnx-web/h2-5000-jpg-1240.webp 1240w, /assets/cnx-web/h2-5000.jpg 1600w"></figure>
+        <div>
+          <p class="idx"><i>02</i> / SYSTEM</p>
+          <p class="tagline">屋外の仮設電源・非常用電源</p>
+          <h2><span class="model">H2-5000</span> <span class="model-sub">5 kW可搬型水素発電機</span></h2>
+          <p class="desc">H2-5000は定格出力5 kWの可搬型発電機です。照明、監視機器、ロケ現場の作業機器などを対象に、同時使用時の負荷や始動電力、補給時間を確認し、現場の担当者と設置・接続条件を検討します。</p>
+          <div class="specs"><div><b>5 kW</b><span>定格出力</span></div><div><b>キャスター付き</b><span>産業用保護筐体</span></div><div><b>デジタル表示</b><span>運転状態の確認</span></div></div>
+          <ul class="points"><li>始動電流、連続負荷、許容停電時間を確認し、切替時に蓄電池が必要か検討します。</li><li>同じ測定点で暗騒音を記録し、負荷運転中のファンや補機の音を測定します。</li><li>使用可能な水素量と各シフトの消費実績から、運転可能時間と次回の補給時刻を見積もります。</li></ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/jp/products/h2-5000/">H2-5000の仕様・よくあるご質問 →</a>
+            <a class="btn btn-secondary" href="/jp/contact/?product=h2-5000&amp;purpose=evaluation#inquiry">H2-5000について相談する ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system" id="system-mobile-5kw" data-book-part="system-mobile-5kw">
+        <figure class="media"><img src="/assets/cnx-web/hc-5000.jpg" alt="CHONEX HC-5000 5 kW水素燃料電池式移動充電器" decoding="async" width="1600" height="900" data-intrinsic="" loading="lazy" sizes="(max-width: 920px) 93vw, (max-width: 1400px) 46vw, 644px" srcset="/assets/cnx-web/hc-5000-jpg-480.webp 480w, /assets/cnx-web/hc-5000-jpg-840.webp 840w, /assets/cnx-web/hc-5000-jpg-1240.webp 1240w, /assets/cnx-web/hc-5000.jpg 1600w"></figure>
+        <div>
+          <p class="idx"><i>03</i> / SYSTEM</p>
+          <p class="tagline">社用車の補充電・ロードサービスでの試験充電</p>
+          <h2><span class="model">HC-5000</span> <span class="model-sub">5 kW移動式EV充電器</span></h2>
+          <p class="desc">HC-5000は水素燃料電池、蓄電池、充電制御を組み合わせた移動式EV充電器です。車両基地やロードサービスでの利用を想定し、車両の状態、コネクター、通信方式、作業場所を確認してから試験充電を行います。</p>
+          <div class="specs"><div><b>5 kW</b><span>充電出力</span></div><div><b>2本</b><span>水素容器の圧力監視</span></div><div><b>移動式</b><span>車種ごとの試験充電</span></div></div>
+          <ul class="points"><li>操作パネルで水素容器2本の圧力を確認し、消費実績と照合して補給計画を立てます。</li><li>充電コネクター、通信規格、車両側の受入可能電力を照合した上で実車試験を行います。</li><li>車両が受け取った電力量、現場での作業時間、利用可能な充電ステーションまでの距離から、補充電かレッカー搬送かを判断します。</li></ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/jp/products/hc-5000/">HC-5000の仕様・よくあるご質問 →</a>
+            <a class="btn btn-secondary" href="/jp/contact/?product=charging&amp;purpose=evaluation#inquiry">HC-5000について相談する ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="system flip" id="system-h2-80k" data-book-part="system-h2-80k">
+        <figure class="media cn-h80"><img src="/assets/cnx-web/h2-80k-cropped.jpg" alt="計画中の80 kW級CHONEX H2-80Kを工事現場に設置したイメージ" decoding="async" width="1312" height="984" data-intrinsic="" loading="lazy" sizes="(max-width: 920px) 93vw, (max-width: 1400px) 46vw, 644px" srcset="/assets/cnx-web/h2-80k-cropped-jpg-480.webp 480w, /assets/cnx-web/h2-80k-cropped-jpg-840.webp 840w, /assets/cnx-web/h2-80k-cropped.jpg 1312w"><figcaption class="cn-h80-note">工事現場での使用イメージ・機種は計画段階</figcaption></figure>
+        <div>
+          <p class="idx"><i>04</i> / SYSTEM</p>
+          <p class="tagline">産業用非常用電源・常用発電の検討</p>
+          <h2><span class="model">H2-80K</span> <span class="model-sub">80 kW級水素発電機（計画中）</span></h2>
+          <p class="desc">H2-80Kは計画段階の機種です。工場やデータセンターの負荷曲線をもとに、非常用にはPEMFC、常用にはSOFCの適用を検討します。仕様、供給可否、納期は未定です。</p>
+          <div class="specs"><div><b>80 kW級</b><span>1台あたりの目標</span></div><div><b>MW級</b><span>並列運転の検討</span></div><div><b>2方式</b><span>PEMFCまたはSOFC</span></div></div>
+          <ul class="points"><li>単機80 kW級を目標に、接続点で必要な正味出力に合わせて複数台の並列運転を検討します。</li><li>非常用はUPSの保持時間と発電機の起動・切替時間、常用は負荷曲線と燃料の供給条件を確認します。</li><li>設備担当者と設計者で、設置スペース、燃料供給、配電、保護協調、負荷試験の日程を確認します。</li></ul>
+          <div class="sys-actions">
+            <a class="btn btn-primary" href="/jp/products/h2-80k/">H2-80Kの導入検討 →</a>
+            <a class="btn btn-secondary" href="/jp/contact/?product=h2-80k&amp;purpose=evaluation#inquiry">システム構成を相談する ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <p class="eyebrow">LET’S ENGINEER WHAT’S NEXT</p>
+          <h2 id="cta-title">まずは1回路、1シフトから。<br>現場に合う機種を検討します</h2>
+        </div>
+        <div>
+          <p>使用する設備と現場の状況をお知らせください。技術担当が無償で初期検討を行います。</p>
+          <a class="btn btn-primary" href="/jp/contact/?product=other&amp;purpose=evaluation#inquiry">技術相談を申し込む ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+</div></div><div class="book-foot"><div class="book-context"><a href="/jp/">← ホーム</a></div><div class="book-flip">
+ <a href="#contents" class="book-back" data-caption="製品一覧">← 製品一覧</a><span class="book-counter"></span>
+ <a href="/jp/contact/#inquiry" class="book-next" data-end="見積もり相談"><small>次へ</small> <span></span>　→</a></div>
+ <div class="book-links"><a href="/jp/news/">お知らせ</a><a href="/jp/privacy/">プライバシーポリシー</a></div></div></div><footer class="site-footer" data-book-original="">
+  <div class="f-wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo"><a href="/jp/" aria-label="CHONEX ホーム"><img src="/assets/cnx-web/chonex-cream.svg" alt="CHONEX Power Systems" width="1800" height="566" loading="lazy"></a></div>
+        <p class="f-about">台湾で16年にわたり培った精密製造技術を生かし、6 kW級の水素ドローン、5 kWの可搬型発電機、移動式EV充電器を開発しています。産業用非常用電源の導入検討も承ります。</p>
+        <div class="f-contact">
+          <a href="mailto:benson@worldwidetw.com">benson@worldwidetw.com</a>
+          <span>台湾・台南（UTC+8）　中国語・英語・日本語対応</span>
+          <a href="https://line.me/ti/p/eM1nKwsBaR" target="_blank" rel="noopener noreferrer">LINE公式アカウント ↗</a>
+        </div>
+      </div>
+      <div>
+        <h2>製品</h2>
+        <ul>
+          <li><a href="/jp/products/fc-6000/">FC-6000 水素ドローン</a></li>
+          <li><a href="/jp/products/h2-5000/">H2-5000 可搬型水素発電機</a></li>
+          <li><a href="/jp/products/hc-5000/">HC-5000 移動式EV充電器</a></li>
+          <li><a href="/jp/products/h2-80k/">H2-80K 産業用非常用発電機（計画中）</a></li>
+          <li><a href="/jp/motor/">ドローン用モーター</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>ソリューション</h2>
+        <ul>
+          <li><a href="/jp/applications/">用途別提案</a></li>
+          <li><a href="/jp/rental/">水素機器レンタル</a></li>
+          <li><a href="/jp/microgrid/">マイクログリッド・個別設計</a></li>
+          <li><a href="/jp/technology/">技術</a></li><li><a href="/jp/manufacturing/">受託製造</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>企業情報</h2>
+        <ul>
+          <li><a href="/jp/about/">会社案内</a></li>
+          <li><a href="/jp/news/">お知らせ</a></li>
+          <li><a href="/jp/contact/?product=other&amp;purpose=evaluation#inquiry">見積もり相談</a></li>
+          <li><a href="https://hipradv.com/" target="_blank" rel="noopener noreferrer">親会社 HiPrime Advanced ↗</a></li>
+          <li><a href="/jp/privacy/">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 CHONEX Power Systems. All rights reserved.</span>
+      <i><a href="#top">ページ上部へ ↑</a></i>
+    </div>
+  </div>
+</footer><script src="/assets/catalog-book.js?v=549d7d011f"></script></body></html>

@@ -1,0 +1,106 @@
+/* One self-contained solution. Full technical chapters stay in the private source. */
+.book-shell[data-brief-page] :is(.book-menu,.book-next,.book-counter,.book-context,.book-links,[data-brief-omitted]){display:none!important}
+html:not(.book-ready) .book-shell[data-brief-page] main>:is(.crumbs,.layout,.related){display:none!important}
+html:not(.book-ready) .book-shell[data-brief-page] #inquiry:not(:target){display:none!important}
+html:not(.book-ready) .book-shell[data-brief-page]{padding-inline:clamp(18px,5vw,96px)}
+html:not(.book-ready) .book-shell[data-brief-page] .book-top{min-height:68px}
+@media(max-width:760px){
+ html:not(.book-ready) .book-shell[data-brief-page] .book-top{min-height:105px}
+}
+.book-shell[data-brief-page] .book-stage{grid-template-columns:minmax(0,1fr);gap:0}
+.book-shell[data-brief-page] .book-content{grid-column:1;scrollbar-gutter:auto}
+.book-shell[data-brief-page] .book-breadcrumb>span{display:none}
+.book-ready .book-shell[data-brief-page][data-part="overview"]{grid-template-rows:clamp(66px,9dvh,92px) minmax(0,1fr)}
+.book-shell[data-brief-page]:not([data-part="inquiry"]) :is(.book-foot,.book-breadcrumb){display:none!important}
+.book-shell[data-brief-page][data-part="overview"] .book-stage{grid-template-rows:minmax(0,1fr)}
+.book-shell[data-brief-page][data-part="overview"] .book-content{
+ grid-row:1;min-height:0;width:100%;padding:0;display:flex;align-items:stretch;flex-direction:column;overflow-y:auto
+}
+.book-shell[data-brief-page] #overview.solution-brief{
+ margin:auto!important;width:100%;min-width:0;max-width:1600px;flex:none;display:grid;align-items:center;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);gap:clamp(40px,5vw,106px);padding:clamp(24px,4.2dvh,68px) 0!important;
+ border:0;background:none;color:#112f2f;box-sizing:border-box
+}
+.book-shell[data-brief-page] #overview .solution-copy{min-width:0;margin:0;padding:0}
+.book-shell[data-brief-page] #overview .solution-field{
+ display:flex;align-items:center;gap:13px;color:#006752;font-size:clamp(14px,1.08vw,18px);
+ font-weight:700;line-height:1.45;letter-spacing:.04em;margin:0 0 clamp(16px,2.5dvh,32px)
+}
+.book-shell[data-brief-page] #overview .solution-field:before{content:"";width:33px;border-top:2px solid currentColor;flex:none}
+.book-shell[data-brief-page] #overview h1{
+ font:inherit;font-size:clamp(32px,min(3.05vw,5.55dvh),60px);font-weight:750;line-height:1.26;
+ letter-spacing:-.022em;margin:0 0 clamp(16px,2.5dvh,30px);color:#102e2f;text-wrap:balance;max-width:none
+}
+.book-shell[data-brief-page] #overview h1>span{display:inline-block}
+.book-shell[data-brief-page] #overview h1:focus{outline:0}
+.book-shell[data-brief-page] #overview p.solution-lead{
+ font:inherit;color:#354c49;font-size:clamp(17px,min(1.34vw,2.36dvh),23px);line-height:1.78;
+ font-weight:430;letter-spacing:.005em;margin:0;padding:0;max-width:none;text-wrap:pretty
+}
+.book-shell[data-brief-page] #overview .solution-docs{margin:clamp(22px,3.3dvh,38px) 0 0;padding:clamp(14px,2.35dvh,27px) 0 0;border-top:1px solid #b9cdbf}
+.book-shell[data-brief-page] #overview .solution-docs h2{
+ margin:0 0 10px;font:inherit;font-size:clamp(16px,1.25vw,22px);font-weight:730;line-height:1.38;color:#112f2f;letter-spacing:0
+}
+.book-shell[data-brief-page] #overview .solution-docs ul{
+ display:flex;flex-wrap:wrap;gap:8px 1.24em;list-style:none;margin:0;padding:0;line-height:1.5;
+ font-size:clamp(15px,1.2vw,20px);font-weight:530;color:#23413c
+}
+.book-shell[data-brief-page] #overview .solution-docs li{
+ display:flex;align-items:baseline;gap:.42em;border:0;background:none;padding:0;list-style:none;margin:0;font:inherit;color:inherit
+}
+.book-shell[data-brief-page] #overview .solution-docs li:before{display:none}
+.book-shell[data-brief-page] #overview .solution-docs svg{width:1.02em;height:1.02em;align-self:center;flex:none;color:#007458}
+.book-shell[data-brief-page] #overview .solution-ask{
+ display:inline-flex;align-items:center;justify-content:center;gap:1.3em;width:auto;padding:.88em 1.45em;min-height:48px;
+ font:inherit;font-size:clamp(16px,1.19vw,20px);font-weight:700;line-height:1.4;color:white;background:#005746;border-radius:6px;
+ border:none;margin:clamp(26px,4.3dvh,48px) 0 0;text-decoration:none;transition:background .15s
+}
+.book-shell[data-brief-page] #overview .solution-ask:hover{background:#00735c}
+.book-shell[data-brief-page] #overview .solution-ask svg{transition:transform .2s}
+.book-shell[data-brief-page] #overview .solution-ask:hover svg{transform:translateX(4px)}
+.book-shell[data-brief-page] #overview figure{min-width:0;max-width:none;margin:0;width:100%;padding:0;border:0;background:none}
+.book-shell[data-brief-page] #overview figure .zoom{
+ display:block;cursor:zoom-in;position:relative;border:0;padding:0;width:100%;margin:0;border-radius:10px;overflow:hidden;background:#e6eee7
+}
+.book-shell[data-brief-page] #overview figure img{
+ display:block;width:100%;height:auto;aspect-ratio:1.54;max-height:64dvh;object-fit:cover;object-position:center;border-radius:0
+}
+.book-shell[data-brief-page] #overview figcaption{
+ font-size:clamp(13px,1vw,16px);line-height:1.45;font-weight:450;letter-spacing:.01em;color:#516b61;margin:10px 0 0;padding:0;display:block
+}
+.book-shell[data-brief-page] #overview figcaption:before{display:none}
+.book-shell[data-brief-page][data-part="inquiry"] .book-foot .book-flip{display:flex;justify-content:flex-start}
+@media(min-width:951px) and (max-height:760px){
+ .book-shell[data-brief-page] #overview.solution-brief{padding:24px 0!important}
+ .book-shell[data-brief-page] #overview .solution-field{margin-bottom:12px}
+ .book-shell[data-brief-page] #overview p.solution-lead{line-height:1.65}
+ .book-shell[data-brief-page] #overview .solution-docs{margin-top:18px;padding-top:15px}
+ .book-shell[data-brief-page] #overview .solution-ask{margin-top:21px}
+}
+@media(max-width:950px){
+ .book-shell[data-brief-page] #overview.solution-brief{grid-template-columns:1fr;gap:28px;max-width:680px;padding-block:26px 30px!important}
+ .book-shell[data-brief-page] #overview figure img{aspect-ratio:16/9;max-height:40dvh}
+ .book-shell[data-brief-page] #overview .solution-ask{margin-top:22px}
+}
+@media(max-width:760px){
+ .book-ready .book-shell[data-brief-page][data-part="overview"]{grid-template-rows:105px minmax(0,1fr)}
+}
+@media(max-width:310px){
+ .book-ready .book-shell[data-brief-page][data-part="overview"]{grid-template-rows:139px minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .book-shell[data-brief-page] #overview.solution-brief{gap:21px;padding:22px 0!important}
+ .book-shell[data-brief-page] #overview .solution-field{margin-bottom:11px;font-size:13px}
+ .book-shell[data-brief-page] #overview h1{font-size:clamp(26px,7.05vw,34px);margin-bottom:12px;line-height:1.29}
+ .book-shell[data-brief-page] #overview p.solution-lead{font-size:16px;line-height:1.64}
+ .book-shell[data-brief-page] #overview .solution-docs{margin-top:16px;padding-top:12px}
+ .book-shell[data-brief-page] #overview .solution-docs h2{font-size:15px;margin-bottom:8px}
+ .book-shell[data-brief-page] #overview .solution-docs ul{gap:5px 14px;font-size:14px}
+ .book-shell[data-brief-page] #overview .solution-docs li{gap:4px}
+ .book-shell[data-brief-page] #overview .solution-ask{margin-top:16px;padding:11px 19px;font-size:15px;min-height:44px}
+ .book-shell[data-brief-page] #overview figure .zoom{border-radius:6px}
+ .book-shell[data-brief-page] #overview figcaption{margin-top:6px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .book-shell[data-brief-page] #overview .solution-ask svg{transition:none;transform:none}
+}

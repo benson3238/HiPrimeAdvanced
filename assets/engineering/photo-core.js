@@ -2,7 +2,7 @@
 'use strict';
 const one=(sel,root=document)=>root.querySelector(sel),all=(sel,root=document)=>[...root.querySelectorAll(sel)];
 const core=one('#cnx-core'),overview=one('#overview'),sections=all('.detail',core),dialog=one('dialog',core),panel=one('.large',core);
-const lang=['zh-Hant','en','ja'].indexOf(document.documentElement.lang);
+const lang=/^ja\b/i.test(document.documentElement.lang)?2:/^en\b/i.test(document.documentElement.lang)?1:0;
 const h2Words=JSON.parse(one('#h2-labels').textContent);
 const model={onhand:25,threshold:30,rate:0.5,lead:3};
 let sim=null;
@@ -53,6 +53,34 @@ function mountMeter(){
  '<section class="meter-options"><div class="opts-head"><h3>'+w('settings')+'</h3>'+control('reset','reset-sim')+'</div>'+
  slider('onhand',0,100,1)+slider('threshold',5,95,1)+slider('rate',0.1,2,0.1)+slider('lead',1,12,1)+'<p class="hint">'+w('restart')+'</p></section></div>'+
  '<details class="meter-conditions"><summary>'+w('model')+'</summary><p>'+w('basis')+'</p><p>'+w('logic')+'</p><h3>'+w('real')+'</h3><p>'+w('realBody')+'</p></details><p class="meter-caution">'+w('caution')+'</p>';
+ // A summary contains only simulated readings. It never leaves the browser automatically.
+ if(lang && h2Words.report){
+   const destination=(lang===2?'/jp':'/en')+'/applications/';
+   host.setAttribute('aria-label',w('title'));
+   host.insertAdjacentHTML('beforeend','<div class="sim-actions"><button class="sim-act" id="meter-copy" type="button">'+w('copy')+'</button>'+
+     '<a class="sim-act main-act" id="meter-send" href="'+destination+'?purpose=supply&amp;source=monitor#inquiry">'+w('send')+' ↗</a></div>'+
+     '<p class="meter-caution" id="meter-feedback" role="status" aria-live="polite"></p><textarea id="meter-text" hidden readonly rows="6" style="width:100%" aria-label="'+w('report')+'"></textarea>');
+   const get=id=>one('#'+id,host),field=get('meter-text'),feedback=get('meter-feedback');
+   const summary=()=>{
+     const txt=id=>get(id).textContent.trim();
+     const row=(key,id)=>w(key)+(lang===2?'：':' — ')+txt(id);
+     return [w('report'),...['onhand','threshold','rate','lead'].map(key=>row(key,'out-'+key)),
+       txt('sim-clock')+' · '+txt('sim-state'),sim.live?row('remaining','h-kg'):'',sim.live?row('duration','val-duration'):'',
+       txt('val-deadline')==='—'?'':row('deadline','val-deadline')].filter(Boolean).join('\n');
+   };
+   const manual=value=>{field.hidden=false;field.value=value;field.focus();field.select();feedback.textContent=w('manual')};
+   get('meter-copy').onclick=async()=>{
+     const value=summary();
+     try{await navigator.clipboard.writeText(value);if(value===summary()){feedback.textContent=w('copied');field.hidden=true}}
+     catch{if(value===summary())manual(value)}
+   };
+   get('meter-send').onclick=e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+     const value=summary(),key='chonex.meter.v1';
+     try{sessionStorage.setItem(key,JSON.stringify({value,to:destination,expires:Date.now()+60000}))}
+     catch{if(field.hidden){e.preventDefault();manual(value)}}
+   };
+ }
  for(let el of all('[data-param]',host))el.oninput=()=>{begin({...sim.cfg,[el.dataset.param]:+el.value});paintMeter()};
  for(let el of all('[data-act]',host))el.onclick=()=>act(el.dataset.act);
  paintMeter()
@@ -60,6 +88,8 @@ function mountMeter(){
 function paintMeter(){
  const {cfg,tm,live,task:j,closed:c}=sim,w=word,host=one('#monitor');
  const set=(q,t)=>one(q,host).textContent=t,btn=k=>one('[data-act="'+k+'"]',host);
+ const field=one('#meter-text',host);
+ if(field){field.hidden=true;field.value='';set('#meter-feedback','')}
  const now=fmtTime(tm),due=j&&tm>=j.due,late=j&&tm>j.due;
  const state= !live?'offline':c?'done':!sim.kg?'exhaust':late?'later':due?'due':j?.ack?'accepted':j?(j.reason==='reasonLow'?'ready':'early'):'normal';
  const urgent=due||!sim.kg;
@@ -106,7 +136,7 @@ function showSection(move){
   active=index;
   sections.forEach((s,j)=>s.hidden=(index!==j));
   overview.hidden=index!==-1;
-  if(index===1&&one('#monitor')&&!one('#sim-clock'))mountMeter();
+  if(one('#monitor')&&!one('#sim-clock')&&(fragment==='monitor'||section?.contains(one('#monitor'))))mountMeter();
   for(const a of all('.locales a'))a.hash=target&&core.contains(target)?fragment:'';
   if(!move&&!fragment)return;
   if(section&&(target===section||target.classList.contains('legacy-top'))){

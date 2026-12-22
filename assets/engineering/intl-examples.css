@@ -1,0 +1,26 @@
+/* Scoped to the equipment examples on the international engineering pages. */
+.book-ready #cnx-core .detail-nav,.book-ready #cnx-core .end-nav{display:none!important}
+#cnx-core .eng-example{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+ gap:clamp(20px,3vw,42px);max-width:1140px;margin-inline:auto;
+ font-family:inherit;color:#14332f;text-align:left
+}
+#cnx-core .detail>.eng-example{padding-bottom:28px;border-bottom:1px solid #c6d6cd}
+#cnx-core .eng-example .ex-overline{font-weight:700;letter-spacing:.09em;color:#006353;font-size:.82rem}
+#cnx-core .eng-example h2{font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.26;letter-spacing:-.02em;margin:.52em 0;color:#14332f;text-wrap:balance}
+#cnx-core .eng-example p{font-size:clamp(.98rem,1.1vw,1.11rem);line-height:1.67;margin:.8em 0;color:#2a4944;max-width:66ch}
+#cnx-core .eng-example figure{display:block;margin:0;padding:0}
+#cnx-core .eng-example figure[hidden]{display:none!important}
+#cnx-core .eng-example img{display:block;width:100%;height:clamp(220px,34vh,340px);object-fit:contain}
+#cnx-core .eng-example figcaption{margin:.65em 0 .25em;color:#455f57;font-size:.87rem;line-height:1.55;text-align:center}
+#cnx-core .ex-tabs,#cnx-core .ex-links{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+#cnx-core .ex-tabs{justify-content:center;margin-top:12px}
+#cnx-core .ex-tabs button{color:#005048;font-weight:600;font-size:.89rem;line-height:1.25;background:transparent;border:1px solid #347d70;padding:.5em .8em;min-height:42px;border-radius:5px}
+#cnx-core .ex-tabs button[aria-pressed="true"]{color:#fff;background:#005448}
+#cnx-core .ex-links{margin-top:1.25em}
+#cnx-core .ex-links a{font-weight:650;font-size:.95rem;color:#005448;text-decoration:underline;text-underline-offset:.3em}
+#cnx-core .ex-links a:hover,#cnx-core .ex-links a:focus{color:#007963}
+@media (max-width:1040px){
+ #cnx-core .eng-example{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ #cnx-core .eng-example img{height:clamp(205px,51vw,300px)}
+}

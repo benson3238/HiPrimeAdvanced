@@ -1,0 +1,14 @@
+/* Localized product catalog */
+.book-shell .book-content .pd-hero .actions { gap: .6rem }
+.book-shell .book-content .pd-hero .models { margin: 1.1rem 0 0; line-height: 1.55 }
+.book-shell .book-content .pd-hero .models a { text-decoration: underline; text-underline-offset: .15em }
+.book-shell .book-content .pd-hero + .figs { margin-top: 1rem }
+.book-shell :is(.energy-copy, .pd-hero) :is(h2,.energy-question) { text-wrap:balance }
+@media(max-width:760px) {
+  .book-shell #contents .energy-options .product-label {padding-right:1.45rem; text-wrap:balance}
+  .book-shell #contents .energy-options .product-label span {font-size:.95rem}
+}
+@media(max-width:380px) {
+  .book-shell #contents .energy-options .product-label {padding-right:0}
+  .book-shell #contents .energy-options i {display:none}
+}

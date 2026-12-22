@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const q=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)],nav=q('.nav'),menu=q('.hamb'),viewer=q('.viewer');
-const reset=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')};
+const reset=()=>{if(!menu||!nav)return;menu.setAttribute('aria-expanded','false');nav.classList.remove('open')};
 const slides=all('.feature');let slide=0;
 function show(n){slide=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.hidden=i!==slide});all('[data-show]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===slide)));q('.shifter span').textContent=String(slide+1).padStart(2,'0')+' / 06'}
 const select=q('.model');let cat='all';
@@ -17,7 +17,7 @@ function filter(){
 }
 select?.addEventListener('change',filter);
 function resetFilter(){cat='all';select.value='';filter()}
-const images=all('.zoom');let position=0;
+const images=all('.zoom').filter(b=>!b.closest('[data-brief-omitted]'));let position=0;
 function expand(n){
  position=(n+images.length)%images.length;
  const pic=q('img',images[position]),big=q('img',viewer);
@@ -38,7 +38,7 @@ function reveal(){
 }
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button,a');
- if(t===menu){let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));return}reset();
+ if(menu&&nav&&t===menu){let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));return}reset();
  if(ev.target===viewer)viewer.close();
  if(!t)return;
  let d=t.dataset;
@@ -46,12 +46,12 @@ document.addEventListener('click',ev=>{
  if(t.matches('[data-show]'))show(Number(d.show));
  if(d.cat){cat=d.cat;filter()}
  if(t.hasAttribute('data-reset'))resetFilter();
- if(t.matches('.zoom'))expand(images.indexOf(t));
+ if(t.matches('.zoom')&&images.includes(t))expand(images.indexOf(t));
  if(t.hasAttribute('data-exit'))viewer.close();
  if(d.move)expand(position+Number(d.move));
  if(t.getAttribute('href')==='#inquiry'){q('.brief details').open=true;if(d.purpose){const x=q('.brief [name="purpose"]');x.value=d.purpose;x.dispatchEvent(new Event('change',{bubbles:true}))}}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')reset();if(viewer.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();expand(position+(e.key==='ArrowRight'?1:-1))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')reset();if(viewer?.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();expand(position+(e.key==='ArrowRight'?1:-1))}});
 window.addEventListener('hashchange',reveal);
 window.addEventListener('scroll',mark,{passive:true});reveal();mark()
 })();
@@ -117,14 +117,14 @@ window.addEventListener('scroll',mark,{passive:true});reveal();mark()
     });
     calc();
   });
-})({"zh":{"title":"供電需求試算","intro":"輸入同一時段的用電與現場可用電力，先看需要補多少電。資料只在這台裝置上計算。","fields":["持續負載","現場可用電力","每天運轉時數","使用天數","啟動時總功率","實測淨發電耗氫率"],"optional":"選填","units":["kW","kW","小時","天","kW","kg/kWh"],"hint":"離網時可用電力填 0。啟動功率請填當下所有設備合計值。耗氫率須來自相近負載下、以交付端淨電量計算的實測紀錄。","results":"需補充的電力","labels":["持續功率缺口","啟動功率缺口","全期需補電量","預估運轉耗氫量"],"note":"假設每天負載和可用電力固定，電量不含啟動瞬間。耗氫量按持續缺口全由氫能發電估算，未計啟停、備用量或額外儲能損失。機型與供電能力須另行驗證。","copy":"複製試算結果","inquiry":"帶入詢價","copied":"已複製試算結果","manual":"請選取下方文字並複製。","invalid":"請確認負載、啟動總功率和耗氫率大於 0，可用電力不小於 0。每天運轉時數須大於 0 且不超過 24，天數須為正整數。","missing":"填妥前四欄即可試算","ready":"已按輸入條件估算","empty":"未提供","report":"供電需求初估"},"en":{"title":"Estimate your power needs","intro":"Enter demand and available supply for the same period. Calculations run on your device.","fields":["Running load","Available site power","Operating hours per day","Operating days","Total load at startup","Measured hydrogen use per net kWh"],"optional":"Optional","units":["kW","kW","h","days","kW","kg/kWh"],"hint":"Enter 0 for an off-grid site. Include all simultaneous loads at startup. Use a hydrogen consumption rate measured at a similar load, based on net electricity delivered.","results":"Supplemental power","labels":["Running shortfall","Startup shortfall","Energy for the full period","Estimated hydrogen use"],"note":"Assumes constant demand and supply each day. Energy excludes startup peaks. Fuel assumes hydrogen generation covers the full running shortfall, excluding starts, shutdowns, reserves and extra storage losses. Verify equipment ratings separately.","copy":"Copy results","inquiry":"Use in inquiry","copied":"Results copied","manual":"Select and copy the text below.","invalid":"Use positive values for load, startup power and fuel rate. Supply can be zero. Enter more than 0 and up to 24 hours per day and a whole number of days above 0.","missing":"Fill in the first four fields to begin","ready":"Estimate based on your inputs","empty":"Not supplied","report":"Preliminary power estimate"},"ja":{"title":"必要な電力を試算","intro":"同じ時間帯の負荷と使用可能な電力から、不足分を見積もります。計算はお使いの端末内で行います。","fields":["連続負荷","現地で使える電力","1日あたりの運転時間","運転日数","始動時の合計電力","正味発電量あたりの水素消費量（実測）"],"optional":"任意","units":["kW","kW","時間","日","kW","kg/kWh"],"hint":"独立電源のみで賄う場合、現地で使える電力は0としてください。始動時は同時に動く機器の合計電力を、水素消費量は同等の負荷で需要端の正味電力量に基づく実測値を入力してください。","results":"補うべき電力","labels":["連続運転時の不足電力","始動時の不足電力","全期間の不足電力量","水素消費量の目安"],"note":"負荷と供給余力が毎日一定と仮定し、始動時のピークは電力量に含めません。水素消費量は連続運転時の不足分をすべて水素で賄う場合の概算です。起動・停止時の消費、予備分、追加の蓄電損失を除きます。機器の適合性は別途確認が必要です。","copy":"結果をコピー","inquiry":"問い合わせに反映","copied":"結果をコピーしました","manual":"下の文章を選択し、コピーしてください。","invalid":"連続負荷、始動時の合計電力、水素消費量は正の数、供給電力は0以上としてください。1日の運転時間は0を超え24以下、日数は1以上の整数で入力してください。","missing":"最初の4項目を入力してください","ready":"入力条件による試算値","empty":"未入力","report":"電力需要の概算"}});
+})({"zh":{"title":"供電需求試算","intro":"輸入同一時段的用電與現場可用電力，先看需要補多少電。資料只在這台裝置上計算。","fields":["持續負載","現場可用電力","每天運轉時數","使用天數","啟動時總功率","實測淨發電耗氫率"],"optional":"選填","units":["kW","kW","小時","天","kW","kg/kWh"],"hint":"離網時可用電力填 0。啟動功率請填當下所有設備合計值。耗氫率須來自相近負載下、以交付端淨電量計算的實測紀錄。","results":"需補充的電力","labels":["持續功率缺口","啟動功率缺口","全期需補電量","預估運轉耗氫量"],"note":"假設每天負載和可用電力固定，電量不含啟動瞬間。耗氫量按持續缺口全由氫能發電估算，未計啟停、備用量或額外儲能損失。機型與供電能力須另行驗證。","copy":"複製試算結果","inquiry":"帶入詢價","copied":"已複製試算結果","manual":"請選取下方文字並複製。","invalid":"請確認負載、啟動總功率和耗氫率大於 0，可用電力不小於 0。每天運轉時數須大於 0 且不超過 24，天數須為正整數。","missing":"填妥前四欄即可試算","ready":"已按輸入條件估算","empty":"未提供","report":"供電需求初估"},"en":{"title":"How much extra power do you need?","intro":"Compare your load with the power available at the site during the same hours.","fields":["Running load","Available site power","Hours per day","Number of days","Total startup load","Hydrogen use per net kWh"],"optional":"Optional","units":["kW","kW","h","days","kW","kg/kWh"],"hint":"Enter 0 if the site has no power. For startup, include everything running at the same time. Use a measured hydrogen consumption rate for a similar load.","results":"Additional power and energy","labels":["Running power gap","Startup power gap","Total energy gap","Estimated hydrogen use"],"note":"This estimate assumes a steady load and supply each day. It excludes startup peaks from energy use. Hydrogen use assumes fuel cells cover the full running power gap. It excludes startup and shutdown fuel, reserves and extra storage losses. Check equipment ratings separately.","copy":"Copy results","inquiry":"Add to inquiry","copied":"Results copied.","manual":"Copy the selected text below.","invalid":"Use positive values for load, startup power and fuel rate. Supply can be zero. Enter more than 0 and up to 24 hours per day and a whole number of days above 0.","missing":"Enter the first four values to see your estimate.","ready":"Estimate based on your entries.","empty":"Not supplied","report":"Preliminary power estimate"},"ja":{"title":"必要な電力を試算する","intro":"同じ時間帯の消費電力と、現場で確保できる電力を入力してください。","fields":["運転時の消費電力","現場で確保できる電力","1日あたりの運転時間","運転日数","起動時の合計消費電力","正味発電量1kWhあたりの水素消費量"],"optional":"任意","units":["kW","kW","時間","日","kW","kg/kWh"],"hint":"現場に電源がない場合は、確保できる電力に「0」を入力してください。起動時は同時に動く機器の電力を合計します。水素消費量は同程度の負荷での実測値をお使いください。","results":"不足する電力と必要な水素量","labels":["運転時の不足電力","起動時の不足電力","期間中の不足電力量","水素消費量の目安"],"note":"毎日の負荷と供給電力が一定と仮定し、起動時のピークを除いて電力量を求めます。水素消費量は運転時の不足分をすべて燃料電池で補う場合の概算です。起動・停止時の消費量、予備分、保管による追加損失は含みません。機器の定格は別途ご確認ください。","copy":"結果をコピー","inquiry":"結果を問い合わせに追加","copied":"試算結果をコピーしました。","manual":"下の文章をコピーしてください。","invalid":"連続負荷、始動時の合計電力、水素消費量は正の数、供給電力は0以上としてください。1日の運転時間は0を超え24以下、日数は1以上の整数で入力してください。","missing":"最初の4項目を入力すると、試算結果が表示されます。","ready":"入力条件に基づく概算です。","empty":"未入力","report":"電力の不足分と水素消費量の試算"}});
 ;
 ;(function activateInquiries(){
   document.querySelectorAll('.brief details[data-brief]').forEach(function(d){
     const f=d.querySelector('form'),root=d.closest('.brief');
     const el=name=>f.elements.namedItem(name);
     const state=f.querySelector('.brief-state'),result=f.querySelector('.brief-result');
-    const t=JSON.parse(f.dataset.text),prompts=JSON.parse(f.dataset.questions),addr=f.querySelector('[data-address]').textContent;
+    const t=JSON.parse(f.dataset.text),prompts=JSON.parse(f.dataset.questions),addr=['benson','worldwidetw.com'].join('@');
     const msg=(s,error=false)=>{state.textContent=s;state.toggleAttribute('data-error',error)};
     const url=new URLSearchParams(location.search),scene=el('scene');
     const setOption=(name,value)=>{
@@ -151,6 +151,9 @@ window.addEventListener('scroll',mark,{passive:true});reveal();mark()
     if(atInquiry()||presetScene||presetProduct||presetPurpose)d.open=true;
     window.addEventListener('hashchange',()=>{if(atInquiry())d.open=true});
     d.addEventListener('toggle',()=>{if(d.open)refresh()});
+    f.noValidate=true;
+    state.id=state.id||'inquiry-feedback';
+    for(const field of f.querySelectorAll('[required]'))field.setAttribute('aria-describedby',state.id);
     const reset=()=>{msg('');result.hidden=true;result.value=''};
     scene.addEventListener('change',()=>{refresh();reset()});
     f.addEventListener('input',ev=>{ev.target.removeAttribute('aria-invalid');reset()});
@@ -163,6 +166,17 @@ window.addEventListener('scroll',mark,{passive:true});reveal();mark()
       reset();msg(t.estimate);
       root.scrollIntoView({block:'start',behavior:'instant'});
     });
+    // Only consume transfers in this tab, for the requested route and language.
+    if(url.get('source')==='monitor' && presetPurpose && el('purpose').value==='supply'){
+      const key='chonex.meter.v1';
+      let data;
+      try{data=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch{}
+      if(data && data.to===location.pathname && typeof data.value==='string' && data.expires>=Date.now()){
+        const notes=el('notes');
+        if(!notes.value.includes(data.value))notes.value=[notes.value.trim(),data.value].filter(Boolean).join('\n\n');
+        msg(t.estimate);
+      }else if(!el('notes').value)msg(t.missing,true);
+    }
     function prepare(){
       refresh();reset();
       for(const field of f.querySelectorAll('[required]')){
@@ -173,19 +187,24 @@ window.addEventListener('scroll',mark,{passive:true});reveal();mark()
         }
       }
       const value=key=>el(key).value.trim(),label=key=>el(key).closest('label').querySelector('span').firstChild.textContent;
-      const rows=['scene','product','purpose','company','contact','country','email'].map(k=>{
+      const sep=/^ja\b/i.test(document.documentElement.lang)?'：':' — ';
+      const rows=['scene','product','purpose','company','contact','country','email','phone','when','qty'].filter(k=>el(k)&&value(k)).map(k=>{
         const field=el(k);
-        return label(k)+' — '+(field.selectedOptions?field.selectedOptions[0].textContent:value(k));
+        return label(k).trim()+sep+(field.selectedOptions?field.selectedOptions[0].textContent:value(k));
       });
       questions.forEach((q,k)=>{const answer=value('answer'+(k+1));if(answer)rows.push('',q.textContent,answer)});
       if(value('notes'))rows.push('',t.notes,value('notes'));
-      const subject=[t.subject,value('company'),scene.selectedOptions[0].textContent].join(' | ').replace(/[\r\n]/g,' ');
+      const subject=[t.subject,value('company'),value('product')!=='other'?el('product').selectedOptions[0].textContent:scene.value?scene.selectedOptions[0].textContent:''].filter(Boolean).join(' | ').replace(/[\r\n]/g,' ');
       return {subject,body:rows.join('\r\n')};
     }
     f.addEventListener('submit',ev=>{
       ev.preventDefault();
       const draft=prepare();if(!draft)return;
       const path='mailto:'+addr+'?subject='+encodeURIComponent(draft.subject)+'&body='+encodeURIComponent(draft.body);
+      if(path.length>1950){
+        result.value=draft.subject+'\r\n\r\n'+draft.body;
+        result.hidden=false;result.focus();result.select();msg(t.long);return;
+      }
       msg(t.sent);
       location.href=path;
     });

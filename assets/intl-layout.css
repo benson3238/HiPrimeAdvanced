@@ -1,0 +1,32 @@
+/* Keep the localized menu, the language switch and both return actions reachable at intermediate widths. */
+:where(html:lang(en),html:lang(ja)) .book-shell .book-top :is(.book-langs,.book-returns,.book-rfq-link,.book-logo){flex-shrink:0}
+:where(html:lang(en),html:lang(ja)) .book-shell .book-top .book-rfq-link{white-space:nowrap}
+:where(html:lang(en),html:lang(ja)) .book-shell[data-type=about] .narrative h1{font-size:clamp(2.1rem,4.5vw,4.7rem);text-wrap:balance}
+html:lang(en) .book-shell[data-type=about] .narrative :is(h1,h2,p){letter-spacing:normal;word-break:normal;overflow-wrap:break-word}
+html:lang(en) .book-shell[data-type=about] .narrative p{line-height:1.6}
+html:lang(ja) .tri-rows a span,html:lang(ja) .solution-brief h1{text-wrap:balance}
+html:lang(en) .solution-brief .solution-ask{text-align:left;line-height:1.35}
+@media(min-width:1091px) and (max-width:1540px){
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top{gap:clamp(9px,1vw,15px)}
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top .book-logo img{width:clamp(122px,11vw,166px)}
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top .book-nav{gap:1.15vw}
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top .book-langs{gap:10px}
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top :is(.book-nav a,.book-returns a,.book-rfq-link){font-size:clamp(14px,1.15vw,16px)}
+ html:is(:lang(en),:lang(ja)) .book-shell.has-previous .book-top :is(.book-returns a,.book-rfq-link){padding-inline:10px}
+}
+@media(max-width:430px){
+ html:lang(en) .book-shell.has-previous .book-top .book-returns .book-all-apps svg{display:none}
+ html:lang(en) .book-shell.has-previous .book-top .book-returns :is(.book-all-apps,.book-previous){padding-inline:9px;font-size:14px;gap:5px}
+ html:lang(en) .book-shell.has-previous .book-top .book-langs{gap:8px;font-size:13px}
+}
+@media(max-width:360px){
+ html:lang(en) .book-shell.has-previous .book-top .book-returns :is(.book-all-apps,.book-previous){padding-inline:6px;font-size:13px;gap:3px}
+ html:lang(en) .book-shell.has-previous .book-top .book-returns{gap:4px}
+}
+
+@media(min-width:350px){.jp-gas{white-space:nowrap}}
+
+@media(min-width:901px){
+ html:is(:lang(en),:lang(ja)) .book-shell[data-entry][data-type=manufacturing] .tri-rows a{font-size:clamp(14px,1.1vw,16px);min-height:clamp(35px,5.23vh,48px);padding-block:6px;line-height:1.24}
+ html:is(:lang(en),:lang(ja)) .book-shell[data-entry][data-type=technology] .tri-rows a{min-height:clamp(41px,6.5vh,64px);line-height:1.25;padding-block:8px}
+}

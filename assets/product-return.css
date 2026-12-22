@@ -1,0 +1,6 @@
+/* Use the same two return actions on products as on solutions. */
+@import url("/assets/solution-return.css");
+/* The localized home page also hosts the product catalog. Leave its landing menu alone. */
+.book-shell[data-type="home"]:not([data-view="chapter"][data-part="products"]) .book-top .book-returns .book-all-apps{display:none}
+.book-shell[data-type="home"]:not(.has-previous) .book-top .book-returns{display:none}
+.book-shell[data-type="home"]:not([data-view="chapter"][data-part="products"]) .book-top .book-returns{gap:0}

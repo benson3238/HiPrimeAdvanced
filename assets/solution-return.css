@@ -1,0 +1,100 @@
+/* Keep the two return destinations together even when the chapter scrolls. */
+.book-shell .book-top .book-returns {
+  display:flex; align-items:center; flex:none; gap:8px; margin-right:auto;
+}
+.book-shell.has-previous .book-top .book-returns .book-previous {
+  position:static; margin-right:0;
+}
+.book-shell .book-top .book-returns .book-all-apps {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:44px; padding:0 14px; gap:8px;
+  border:1px solid var(--pine); border-radius:6px;
+  font:inherit; font-size:1rem; line-height:1.25; white-space:nowrap;
+  background:var(--pine); color:#fff; touch-action:manipulation;
+}
+.book-shell .book-returns svg {display:block; width:16px; height:16px; fill:currentColor}
+.book-shell .book-top .book-returns .book-all-apps:is(:hover,:focus-visible) {
+  background:#073f35; border-color:#073f35;
+}
+.book-shell .book-top .book-returns .book-all-apps:focus-visible {
+  outline:3px solid var(--leaf); outline-offset:3px;
+}
+/* The overview is already visible on this one menu, including #contents. */
+.book-shell[data-type="applications"][data-view="menu"][data-group="contents"] .book-top .book-returns .book-all-apps {
+  display:none;
+}
+@media(min-width:1091px) and (max-width:1420px) {
+  .book-shell.has-previous .book-top {gap:1.12vw}
+  .book-shell.has-previous .book-top .book-nav {gap:1.22vw}
+  .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    padding-inline:11px; font-size:.9375rem;
+  }
+}
+@media(min-width:1091px) and (max-width:1219px) {
+  .book-shell.has-previous .book-top {gap:.88vw}
+  .book-shell.has-previous .book-top .book-logo img {width:10.5vw}
+  .book-shell.has-previous .book-top .book-langs {gap:9px}
+  .book-shell.has-previous .book-top .book-nav {gap:1.04vw}
+  .book-shell.has-previous .book-top .book-rfq-link {padding-inline:11px}
+  .book-shell .book-returns svg {display:none}
+}
+@media(min-width:761px) and (max-width:880px) {
+  .book-shell.has-previous .book-top {gap:1.4vw}
+  .book-shell.has-previous .book-top .book-logo img {width:14.4vw}
+  .book-shell.has-previous .book-top .book-rfq-link {padding-inline:10px}
+  .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    padding-inline:10px; font-size:.9375rem;
+  }
+}
+@media(max-width:760px) {
+  .book-ready .book-shell.has-previous {grid-template-rows:105px minmax(0,1fr) auto}
+  .book-shell.has-previous .book-top {padding-bottom:48px}
+  .book-shell.has-previous .book-top .book-logo {margin-right:auto}
+  .book-shell.has-previous .book-top .book-returns {position:absolute;left:0;bottom:5px}
+  .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    padding-inline:12px; font-size:.9375rem;
+  }
+  .book-shell.has-previous .book-top .book-langs {
+    position:absolute; right:0; bottom:5px; gap:12px; min-height:44px; font-size:.875rem;
+  }
+  .book-shell.has-previous .book-top .book-langs a {padding-block:9px}
+  .book-shell.has-previous.nav-open .book-top .book-nav {max-height:calc(100dvh - 106px)}
+}
+@media(max-width:435px) {
+  .book-shell .book-returns svg {display:none}
+  .book-shell.has-previous .book-top .book-returns {gap:6px}
+  .book-shell.has-previous .book-top .book-langs {gap:9px}
+  .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    padding-inline:10px;
+  }
+}
+@media(max-width:368px) {
+  .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    gap:6px; padding-inline:8px; font-size:.875rem;
+  }
+  .book-shell.has-previous .book-top .book-langs {font-size:.8125rem;gap:7px}
+}
+@media(max-width:310px) {
+  .book-ready .book-shell.has-previous {grid-template-rows:139px minmax(0,1fr) auto}
+  .book-shell.has-previous .book-top {padding-bottom:83px}
+  .book-shell.has-previous .book-top .book-returns {bottom:39px}
+  .book-shell.has-previous .book-top .book-langs {left:0;bottom:0;min-height:35px}
+  .book-shell.has-previous.nav-open .book-top .book-nav {max-height:calc(100dvh - 140px)}
+}
+/* Longer English labels keep the whole quote button on one line. */
+@media(min-width:1091px) {
+  html:lang(en) .book-shell.has-previous .book-top {gap:1.16vw}
+  html:lang(en) .book-shell.has-previous .book-top .book-nav {gap:1.22vw}
+  html:lang(en) .book-shell.has-previous .book-top .book-rfq-link {flex:none}
+}
+@media(min-width:1091px) and (max-width:1279px) {
+  html:lang(en) .book-shell.has-previous .book-top {gap:.8vw}
+  html:lang(en) .book-shell.has-previous .book-top .book-logo img {width:10.3vw}
+  html:lang(en) .book-shell.has-previous .book-top .book-nav {gap:.94vw}
+  html:lang(en) .book-shell.has-previous .book-top .book-rfq-link {padding-inline:10px}
+  html:lang(en) .book-shell .book-returns svg,
+  html:lang(en) .book-shell .book-rfq-link span {display:none}
+  html:lang(en) .book-shell.has-previous .book-top .book-returns :is(.book-previous,.book-all-apps) {
+    padding-inline:9px;font-size:.875rem;
+  }
+}
