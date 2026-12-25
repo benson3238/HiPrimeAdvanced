@@ -112,7 +112,7 @@ function cover(src) {
  const img=$('.book-image img');
  if(!img||!src||src===img.getAttribute('src'))return;
  const id=++flash, temp=new Image();
- temp.onload=()=>{if(flash===id){img.src=src;img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap')}};
+ temp.onload=()=>{if(flash===id){img.removeAttribute('srcset');img.src=src;img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap')}};
  temp.src=src;
 }
 function showGroup(group, chosen) {

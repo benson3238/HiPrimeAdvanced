@@ -11,6 +11,7 @@ GitHub Pages 發布 main 分支根目錄。 `_config.yml` 排除 `_build/`、`im
 - 兩個舊址 `charging/`、`uav-power/` 分別轉向同語系的 HC-5000、FC-6000。轉向頁的 canonical 與即時更新網址使用相同的完整正式網址，不加 `noindex`，讓搜尋引擎跟著轉到新頁。
 - 選購說明區塊（`.bg-*`）和首頁快速連結（`.book-quick`）的樣式放在 `assets/buyer-guide.css`。耗氫量、供電時間和續航里程都是一般估算，更新數字時要同步三種語言。
 - 18 個應用方案頁（`applications/<名稱>/`，三語共 54 頁）先顯示一頁簡介，按「看完整說明」（`.solution-details`，連到 `#details`）才在同一網址展開全文。全文是帶有 `data-brief-omitted` 的各段落，樣式和切換寫在 `assets/solution-brief.css`、`assets/solution-brief.js`。從別頁連到其中一段（例如 `#faq`、`#comparison`）會直接打開全文並捲到那一段。新增段落時加上 `data-brief-omitted=""`，並在 `.toc` 補上連結。
+- 超過 60 KB 的照片都有縮小版，放在 `assets/cnx-web/`，檔名是「原檔名-原格式-寬度.webp」（480、840、1240），寫在 `<img>` 的 `srcset`，原圖留給放大檢視。新增大照片時一起產生縮小版。開頁時看不到的照片一律加 `loading="lazy"`，不要加 `fetchpriority`。
 - 三個 404 頁保留 `noindex` 且不轉向。
 
 ## 在儲存庫根目錄建置與驗收

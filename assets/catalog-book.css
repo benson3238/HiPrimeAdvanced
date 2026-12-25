@@ -492,3 +492,5 @@ html.book-ready,html.book-ready body{margin:0!important;padding:0!important;heig
  .book-shell[data-entry] .book-foot .book-next{gap:.38rem;font-size:14px}
  .book-shell[data-entry] .book-foot .book-flip{gap:8px}
 }
+/* Pages that open on their own text never need the menu picture up front. */
+@media(scripting:enabled){html:not(.book-ready) .book-shell[data-entry] .book-image>img{display:none}}
