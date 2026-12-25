@@ -53,7 +53,7 @@ function saveEntry(data){
 }
 let previousLocation=location.href, usingParent=false;
 function sectionRoot(s){
- if(s.dataset.part==='inquiry')return '#overview';
+ if(s.dataset.part==='inquiry'||s.dataset.part==='details')return '#overview';
  if(s.hasAttribute("data-entry"))return s.dataset.up;
  if(s.dataset.view==='chapter')return $('.book-back',s).getAttribute('href');
  if(s.dataset.group!=='contents')return '#contents';
@@ -75,8 +75,8 @@ function updatePrevious(s){
 }
 function returnOne(){
  const s=shell();
- if(s.dataset.part==='inquiry'){
-   // Reuse the overview entry so a second Back cannot reopen the form.
+ if(s.dataset.part==='inquiry'||s.dataset.part==='details'){
+   // Reuse the overview entry so a second Back cannot reopen the form or the write-up.
    if(history.state?.cnxView?.fromBrief && inSiteHistory())history.back();
    else location.replace('#overview');
    return;
@@ -156,12 +156,69 @@ function showGroup(group, chosen) {
  s.dataset.view='menu';
  draw();cover(group.dataset.cover||menu.dataset.cover);
 }
+// The whole write-up on one scrolling page, opened by the button on the
+// overview or by any fragment that points inside it, such as #faq.
+const inWriteUp=id=>id==='details'||!!(id&&get(id)?.closest('[data-brief-omitted]'));
+const besidePrevious=()=>previousLocation!==location.href &&
+ new URL(previousLocation).pathname===location.pathname && !history.state?.cnxView;
+function openWriteUp(id){
+ const s=shell(),content=$('.book-content',s),target=id==='details'?null:get(id);
+ const spot=history.state?.cnxView?.spot,arrived=s.dataset.part!=='details';
+ s.classList.remove('nav-open');$('.book-drawer',s).setAttribute('aria-expanded','false');
+ s.dataset.activeKey=id;s.dataset.view='chapter';s.dataset.part='details';
+ window.chonexPart='details';
+ for(const el of all('[data-book-path],[data-book-on]',s)){el.removeAttribute('data-book-path');el.removeAttribute('data-book-on')}
+ for(const el of all('.toc,[data-brief-omitted]',content)){
+  el.setAttribute('data-book-on','');
+  for(let parent=el.parentElement;parent&&parent!==content;parent=parent.parentElement)parent.setAttribute('data-book-path','');
+ }
+ for(const note of all('[data-brief-omitted] details[data-read-now]',s))note.open=true;
+ const next=$('.book-next',s);
+ next.setAttribute('href','#inquiry');$('span',next).textContent=$('.solution-ask',s).textContent.trim();
+ $('.book-counter',s).textContent='';$('.book-breadcrumb span',s).textContent='';
+ const steps=$('.book-steps',s);
+ if(steps){steps.hidden=true;$('.book-breadcrumb',s).classList.remove('has-steps')}
+ const fromBrief=besidePrevious();
+ updatePrevious(s);
+ if(fromBrief)saveEntry({fromBrief:true});
+ triDisplay(s,{id:'details'});
+ if(arrived){content.scrollTop=0;content.scrollLeft=0}
+ const settle=()=>{
+  if(s.dataset.part!=='details')return;
+  if(target)content.scrollTop+=target.getBoundingClientRect().top-content.getBoundingClientRect().top-writeUpOffset(s);
+  markWriteUp();bookSteps();
+ };
+ requestAnimationFrame(settle);
+ restorePosition(s,spot);
+ document.documentElement.scrollTop=0;document.body.scrollTop=0;s.scrollTop=0;
+}
+// On phones the section links stay above the text as one sliding row.
+function writeUpOffset(s){
+ const toc=$('.toc',s),content=$('.book-content',s);
+ return toc&&toc.offsetWidth>content.clientWidth*.6?toc.offsetHeight-1:0;
+}
+function markWriteUp(){
+ const s=shell(),toc=$('.toc',s);
+ if(s.dataset.part!=='details'||!toc)return;
+ const content=$('.book-content',s),edge=content.getBoundingClientRect().top+writeUpOffset(s)+40;
+ const links=all('a[href^="#"]',toc).map(a=>[a,get(a.hash.slice(1))]).filter(([,el])=>el);
+ let now=links[0]?.[0];
+ for(const [a,el] of links)if(el.getBoundingClientRect().top<=edge)now=a;
+ if(content.scrollTop>=content.scrollHeight-content.clientHeight-2)now=links.at(-1)?.[0];
+ for(const [a] of links){
+  const on=a===now;
+  if(on===a.classList.contains('now'))continue;
+  a.classList.toggle('now',on);
+  if(on){a.setAttribute('aria-current','true');toc.scrollLeft=a.offsetLeft-toc.offsetLeft-16}else a.removeAttribute('aria-current');
+ }
+}
 function open(id,replace=false){
  const s=shell();
  if(!s)return;
- // Each solution has just one public reading view. Historical fragments
- // resolve here, including links from products, search and other languages.
+ // The overview is the public landing view. The inquiry form and the full
+ // write-up open from it, or from a fragment on another page.
  const directQuote=!id&&/(?:purpose|product|scene|source)=/.test(location.search);
+ if(id!=='inquiry'&&!directQuote&&inWriteUp(id)){openWriteUp(id);return}
  id=(id==='inquiry'||directQuote)?'inquiry':'overview';
  let target=get(id),content=$('.book-content',s),kind=s.dataset.type;
  if(replace&&id&&id!==location.hash.slice(1))history.replaceState(history.state,'','#'+id);
@@ -249,7 +306,7 @@ function open(id,replace=false){
 let lastFrame=0;
 function bookSteps(){
  const s=shell(),b=$('.book-breadcrumb',s),c=$('.book-content',s);
- if(!c||s.dataset.view!=='chapter'||s.dataset.part==='overview')return;
+ if(!c||s.dataset.view!=='chapter'||s.dataset.part==='overview'||s.dataset.part==='details')return;
  let group=$('.book-steps',b);
  const zh=document.documentElement.lang.startsWith('zh'),jp=document.documentElement.lang==='ja';
  if(!group){
@@ -273,6 +330,7 @@ function bookSteps(){
  up.disabled=c.scrollTop<2;down.disabled=c.scrollTop>=gap-2;
  $('i',group).textContent=(zh?'本節 ':jp?'本文 ':'Part ')+at+' / '+n;
 }
+$('.book-content').addEventListener('scroll',()=>{if(shell().dataset.part==='details')requestAnimationFrame(markWriteUp)},{passive:true});
 document.addEventListener('toggle',()=>requestAnimationFrame(bookSteps),true);
 document.addEventListener('input',()=>requestAnimationFrame(bookSteps));
 document.addEventListener('load',e=>{if(e.target.matches?.('img'))requestAnimationFrame(bookSteps)},true);
@@ -300,6 +358,8 @@ function triDisplay(s,part){
  if(part?.id==='inquiry') {
    const title=$('h2',part);
    if(title){title.setAttribute('tabindex','-1');title.focus({preventScroll:true})}
+ } else if(part?.id==='details') {
+   if(document.activeElement?.closest('#overview,#inquiry'))$('.book-content',s).focus({preventScroll:true});
  } else if (document.activeElement?.closest('#inquiry,.book-foot')) {
    $('#headline',s).focus({preventScroll:true});
  }
@@ -324,15 +384,21 @@ document.addEventListener('click',e=>{
   const b=$('.book-drawer',s);b.setAttribute('aria-expanded',String(s.classList.toggle('nav-open')));return
  }
  if(e.target.closest('.book-previous') ||
-  (s.dataset.part==='inquiry' && e.target.closest('.book-back') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey)){
+  (['inquiry','details'].includes(s.dataset.part) && e.target.closest('.book-back') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey)){
   e.preventDefault();returnOne();return;
  }
  if(!a)return;
  if(a.origin===location.origin && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && a.target!=='_blank' && a.href!==location.href)rememberPosition(a);
  if(a.closest('.book-nav'))s.classList.remove('nav-open');
+ // Moving between sections reuses one history entry, so Back returns to the overview.
+ if(a.closest('.toc')&&a.getAttribute('href').startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();
+  saveEntry({spot:null});history.replaceState(history.state,'',a.hash);previousLocation=location.href;
+  openWriteUp(a.hash.slice(1));return;
+ }
  if(a.closest('.book-top')&&a.matches('[hreflang]')&&s.dataset.type!=='manufacturing'&&s.dataset.view==='chapter' && a.pathname!==location.pathname){
    if(['contact','applications','solution'].includes(s.dataset.type)&&window.chonexPart==='inquiry')a.hash='inquiry';
-   else if(s.dataset.type==='solution')a.hash='';
+   else if(s.dataset.type==='solution')a.hash=window.chonexPart==='details'?'details':'';
  }
  if(a.getAttribute('href')?.startsWith('#')&&!a.hasAttribute('data-lang')){
    let dest=a.hash.slice(1);
@@ -355,7 +421,7 @@ document.addEventListener('keydown',e=>{
 });
 let gesture=null;
 document.addEventListener('touchstart',e=>{
- if(e.touches.length!==1||e.target.closest('input,button,textarea,select,a,dialog,table,.matrix,.calc,details,.schedule'))return;
+ if(e.touches.length!==1||e.target.closest('input,button,textarea,select,a,dialog,table,.matrix,.calc,details,.schedule,.toc'))return;
  gesture=[e.touches[0].clientX,e.touches[0].clientY];
 },{passive:true});
 document.addEventListener('touchend',e=>{

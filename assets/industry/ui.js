@@ -17,7 +17,9 @@ function filter(){
 }
 select?.addEventListener('change',filter);
 function resetFilter(){cat='all';select.value='';filter()}
-const images=all('.zoom').filter(b=>!b.closest('[data-brief-omitted]'));let position=0;
+// Pictures of the view on screen: the overview, or the full write-up.
+let images=[],position=0;
+const album=b=>all('.zoom').filter(x=>!x.closest('[data-brief-omitted]')===!b.closest('[data-brief-omitted]'));
 function expand(n){
  position=(n+images.length)%images.length;
  const pic=q('img',images[position]),big=q('img',viewer);
@@ -46,7 +48,7 @@ document.addEventListener('click',ev=>{
  if(t.matches('[data-show]'))show(Number(d.show));
  if(d.cat){cat=d.cat;filter()}
  if(t.hasAttribute('data-reset'))resetFilter();
- if(t.matches('.zoom')&&images.includes(t))expand(images.indexOf(t));
+ if(t.matches('.zoom')){images=album(t);expand(images.indexOf(t))}
  if(t.hasAttribute('data-exit'))viewer.close();
  if(d.move)expand(position+Number(d.move));
  if(t.getAttribute('href')==='#inquiry'){q('.brief details').open=true;if(d.purpose){const x=q('.brief [name="purpose"]');x.value=d.purpose;x.dispatchEvent(new Event('change',{bubbles:true}))}}

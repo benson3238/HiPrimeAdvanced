@@ -1,5 +1,6 @@
-/* One self-contained solution. Full technical chapters stay in the private source. */
-.book-shell[data-brief-page] :is(.book-menu,.book-next,.book-counter,.book-context,.book-links,[data-brief-omitted]){display:none!important}
+/* One overview per solution. Its button opens the full write-up as a single scrolling page. */
+.book-shell[data-brief-page] :is(.book-menu,.book-counter,.book-context,.book-links){display:none!important}
+.book-shell[data-brief-page]:not([data-part="details"]) :is(.book-next,[data-brief-omitted]){display:none!important}
 html:not(.book-ready) .book-shell[data-brief-page] main>:is(.crumbs,.layout,.related){display:none!important}
 html:not(.book-ready) .book-shell[data-brief-page] #inquiry:not(:target){display:none!important}
 html:not(.book-ready) .book-shell[data-brief-page]{padding-inline:clamp(18px,5vw,96px)}
@@ -11,7 +12,7 @@ html:not(.book-ready) .book-shell[data-brief-page] .book-top{min-height:68px}
 .book-shell[data-brief-page] .book-content{grid-column:1;scrollbar-gutter:auto}
 .book-shell[data-brief-page] .book-breadcrumb>span{display:none}
 .book-ready .book-shell[data-brief-page][data-part="overview"]{grid-template-rows:clamp(66px,9dvh,92px) minmax(0,1fr)}
-.book-shell[data-brief-page]:not([data-part="inquiry"]) :is(.book-foot,.book-breadcrumb){display:none!important}
+.book-shell[data-brief-page]:not([data-part="inquiry"],[data-part="details"]) :is(.book-foot,.book-breadcrumb){display:none!important}
 .book-shell[data-brief-page][data-part="overview"] .book-stage{grid-template-rows:minmax(0,1fr)}
 .book-shell[data-brief-page][data-part="overview"] .book-content{
  grid-row:1;min-height:0;width:100%;padding:0;display:flex;align-items:stretch;flex-direction:column;overflow-y:auto
@@ -103,4 +104,61 @@ html:not(.book-ready) .book-shell[data-brief-page] .book-top{min-height:68px}
 }
 @media(prefers-reduced-motion:reduce){
  .book-shell[data-brief-page] #overview .solution-ask svg{transition:none;transform:none}
+}
+
+/* Second button on the overview */
+.book-shell[data-brief-page] #overview .solution-details{
+ display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:.88em 1.25em;min-height:48px;box-sizing:border-box;
+ font:inherit;font-size:clamp(16px,1.19vw,20px);font-weight:700;line-height:1.4;color:#005746;background:none;border:1.5px solid #005746;border-radius:6px;
+ margin:clamp(26px,4.3dvh,48px) 14px 0 0;text-decoration:none;transition:background .15s
+}
+.book-shell[data-brief-page] #overview .solution-details:focus-visible{background:#e1eee3}
+.book-shell[data-brief-page] #overview .solution-ask{margin-inline:0 14px}
+
+/* Full write-up */
+.book-shell[data-brief-page][data-part="details"] .book-content{
+ display:grid;grid-template-columns:minmax(178px,14.5vw) minmax(0,1fr);grid-auto-rows:max-content;column-gap:clamp(32px,4.4vw,84px);align-content:start;
+ padding-block:0 clamp(24px,5dvh,60px);scrollbar-gutter:stable
+}
+.book-ready .book-shell[data-brief-page][data-part="details"] .book-content .toc{
+ display:block!important;grid-column:1;grid-row:1/span 40;position:sticky;top:0;align-self:start;width:100%;max-height:100%;overflow:auto;
+ margin:0!important;padding:clamp(20px,3.4dvh,36px) 0 20px!important;border:0
+}
+.book-shell[data-brief-page][data-part="details"] .toc b{display:none}
+.book-shell[data-brief-page][data-part="details"] .toc a{
+ display:flex;align-items:center;min-height:46px;padding:6px 14px;margin:0;border:0;border-top:1px solid #c3d3c6;box-shadow:none;
+ font-size:clamp(15px,1.05vw,17px);font-weight:600;line-height:1.4;color:#23413c
+}
+.book-shell[data-brief-page][data-part="details"] .toc a.now{background:#005746;color:#fff;border-radius:4px;border-color:transparent}
+.book-shell[data-brief-page][data-part="details"] .toc a.back{display:none}
+.book-ready .book-shell[data-brief-page][data-part="details"] .book-content [data-brief-omitted]{
+ grid-column:2;width:100%;max-width:1040px;margin:0!important;padding-block:clamp(22px,3.6dvh,40px) clamp(26px,4.4dvh,48px)!important;border:0;border-bottom:1px solid #c3d3c6
+}
+.book-ready .book-shell[data-brief-page][data-part="details"] .book-content .related{border-bottom:0}
+.book-ready .book-shell[data-brief-page][data-part="details"] .book-content .matrix+.insight{margin-top:18px}
+.book-shell[data-brief-page][data-part="details"] :is(.equip a,.related .kicker>span){white-space:nowrap}
+.book-shell[data-brief-page][data-part="details"] .related .kicker>span{flex:none}
+.book-shell[data-brief-page][data-part="details"] .equip a{display:inline-flex;align-items:center}
+.book-shell[data-brief-page][data-part="details"] .book-foot .book-flip{display:flex;justify-content:space-between;align-items:center}
+.book-shell[data-brief-page][data-part="details"] .book-foot .book-next small{display:none}
+@media(max-width:950px){
+ .book-shell[data-brief-page][data-part="details"] .book-content{display:block;padding-block:0 28px}
+ .book-ready .book-shell[data-brief-page][data-part="details"] .book-content .toc{
+  display:flex!important;flex-wrap:nowrap;gap:8px;z-index:3;max-height:none;overflow:auto hidden;scrollbar-width:none;
+  padding:9px 0!important;background:#fffaf0;border-bottom:1px solid #c3d3c6
+ }
+ .book-shell[data-brief-page][data-part="details"] .toc a{flex:none;min-height:44px;padding:4px 14px;border:1px solid #b9cbbd;border-radius:22px;font-size:15px;white-space:nowrap}
+ .book-shell[data-brief-page][data-part="details"] .toc a.now{border-radius:22px;border-color:#005746}
+}
+@media(max-width:700px){
+ .book-shell[data-brief-page] #overview :is(.solution-ask,.solution-details){margin-top:14px;padding:10px 15px;font-size:15px;min-height:46px}
+ .book-shell[data-brief-page] #overview .solution-ask{gap:.7em;margin-right:8px}
+ .book-shell[data-brief-page] #overview .solution-details{gap:.6em;margin-right:0}
+}
+@media(hover:hover){
+ .book-shell[data-brief-page] #overview .solution-details:hover{background:#e1eee3}
+ .book-shell[data-brief-page][data-part="details"] .toc a:not(.now):hover{background:#e6f0e6;color:#005746}
+}
+@media(scripting:none){
+ html:not(.book-ready) .book-shell[data-brief-page] main>:is(.layout,.related),html:not(.book-ready) .book-shell[data-brief-page] [data-brief-omitted]{display:block!important}
 }
