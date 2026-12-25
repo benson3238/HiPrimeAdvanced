@@ -1,0 +1,139 @@
+/* Buyer guides: the generator page and the selection notes on product pages.
+   Everything is scoped to .bg-* inside the catalogue reading view. */
+.book-shell .book-content .bg-part{width:min(100%,1120px);margin-inline:auto;color:#304744;font-size:clamp(16px,1.14vw,18px);line-height:1.78;text-align:left}
+.book-shell .book-content .bg-part :where(h1,h2,h3,p,ul,ol,li,table,dl,dt,dd){margin:0;padding:0}
+.book-shell .book-content .bg-part :where(ul,ol){list-style:none}
+.book-shell .book-content .bg-part h2{font-size:clamp(23px,2.1vw,34px);line-height:1.34;font-weight:740;color:var(--ink);letter-spacing:-.01em;margin-bottom:.45em;text-wrap:balance}
+.book-shell .book-content .bg-part h3{font-size:clamp(18px,1.36vw,21px);line-height:1.45;font-weight:720;color:var(--ink);margin:1.5em 0 .35em}
+.book-shell .book-content .bg-part p{max-width:46em}
+.book-shell .book-content .bg-part :where(p+p){margin-top:.75em}
+.book-shell .book-content .bg-part :is(p,li,td,figcaption) a:not(.btn){color:var(--pine);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.book-shell .book-content .bg-part :is(p,li,td) a:not(.btn):hover{color:var(--leaf)}
+
+/* Opening screen */
+.book-shell .book-content .bg-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,3.4vw,60px);align-items:center}
+.book-shell .book-content .bg-hero h1{font-size:clamp(34px,3.5vw,58px);line-height:1.2;font-weight:780;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.book-shell .book-content .bg-hero .bg-lead{font-size:clamp(17px,1.36vw,22px);line-height:1.55;font-weight:650;color:var(--pine);margin:.7em 0 .9em}
+.book-shell .book-content .bg-hero figure{margin:0}
+.book-shell .book-content .bg-hero figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.book-shell .book-content .bg-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.35em}
+.book-shell .book-content .bg-actions .btn{white-space:normal;height:auto;min-height:48px;padding-block:.6em;line-height:1.4;text-align:center}
+.book-shell .book-content .bg-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;border-top:1px solid var(--line);margin-top:1.5em;padding-top:1em}
+.book-shell .book-content .bg-facts dt{font-size:clamp(19px,1.62vw,26px);line-height:1.25;font-weight:760;color:var(--ink)}
+.book-shell .book-content .bg-facts dd{font-size:.875rem;line-height:1.5;margin-top:.3em;color:#51675e}
+
+/* Numbered sequence with one small drawing per step */
+.book-shell .book-content .bg-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.6rem;border-top:2px solid var(--pine);margin-top:1.5em}
+.book-shell .book-content .bg-flow li{position:relative;padding-top:1.15em}
+.book-shell .book-content .bg-flow svg{display:block;width:46px;height:46px;color:var(--pine);margin-bottom:.55em}
+.book-shell .book-content .bg-flow b{display:block;font-size:1.1em;line-height:1.4;font-weight:730;color:var(--ink)}
+.book-shell .book-content .bg-flow span{display:block;font-size:.95em;line-height:1.7;margin-top:.3em}
+.book-shell .book-content .bg-flow li:not(:last-child)::after{content:"";position:absolute;top:2.35em;right:-.35rem;width:.55em;height:.55em;border:solid #86a598;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+/* Tables: real tables on wide screens, one card per row on phones */
+.book-shell .book-content .bg-table{width:100%;border-collapse:collapse;margin-top:1.15em;font-size:clamp(15px,1.05vw,17px);line-height:1.55}
+.book-shell .book-content .bg-table caption{text-align:left;font-size:.875rem;color:#51675e;padding-bottom:.5em}
+.book-shell .book-content .bg-table :is(th,td){padding:.7em 1.1em .7em 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:450;background:none}
+.book-shell .book-content .bg-table thead th{border-bottom:2px solid var(--pine);color:var(--pine);font-weight:700;padding-top:0}
+.book-shell .book-content .bg-table tbody th{font-weight:700;color:var(--ink)}
+.book-shell .book-content .bg-table td b{white-space:nowrap}
+.book-shell .book-content .bg-table.bg-num{max-width:40rem}
+.book-shell .book-content .bg-table.bg-num td{font-variant-numeric:tabular-nums}
+
+/* Side by side text blocks */
+.book-shell .book-content .bg-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem clamp(28px,3.6vw,64px);align-items:start}
+.book-shell .book-content .bg-cols>div>h3:first-child{margin-top:0}
+.book-shell .book-content .bg-items{border-top:1px solid var(--line);margin-top:1.1em}
+.book-shell .book-content .bg-items li{padding:.68em 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:1em;line-height:1.62}
+.book-shell .book-content .bg-items b{font-weight:720;color:var(--ink)}
+.book-shell .book-content .bg-ticks{margin-top:.5em}
+.book-shell .book-content .bg-ticks li{position:relative;padding:.3em 0 .3em 1.55em;line-height:1.62}
+.book-shell .book-content .bg-ticks li::before{content:"";position:absolute;left:.12em;top:.82em;width:.72em;height:.36em;border:solid var(--leaf);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.book-shell .book-content .bg-note{border-left:3px solid var(--leaf);padding-left:1.05em;margin-top:1.25em;font-size:.95em;line-height:1.7}
+.book-shell .book-content .bg-source{font-size:.875rem;margin-top:1em;color:#51675e}
+.book-shell .book-content .bg-links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7em}
+.book-shell .book-content .bg-links a{display:inline-flex;align-items:center;min-height:44px;padding:.35em .95em;border:1px solid #b9cbbd;border-radius:5px;color:var(--pine);font-size:.95rem;font-weight:620;line-height:1.4;text-decoration:none;background:#fffdf7}
+.book-shell .book-content .bg-links a:is(:hover,:focus-visible){background:#e6f0e6;border-color:var(--pine)}
+
+/* Questions: the answers stay open, as on the product pages */
+.book-shell .book-content .bg-faq{border-top:1px solid var(--line);margin-top:.9em}
+.book-shell .book-content .bg-faq details{border-bottom:1px solid var(--line);padding:.8em 0 .95em}
+.book-shell .book-content .bg-faq summary{list-style:none;cursor:pointer;font-weight:710;color:var(--ink);line-height:1.5;font-size:1.05em;padding:0}
+.book-shell .book-content .bg-faq summary::-webkit-details-marker{display:none}
+.book-shell .book-content .bg-faq summary::after{display:none}
+.book-shell .book-content .bg-faq p{margin-top:.3em;padding:0;max-width:52em;font-size:1em;line-height:1.75;color:inherit}
+
+/* Diagram: scrolls sideways on phones so its labels stay readable */
+.book-shell .book-content .bg-diagram{margin:1.2em 0 0;padding:0}
+.book-shell .book-content .bg-diagram .bg-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#f7f9fa;scrollbar-width:thin}
+.book-shell .book-content .bg-diagram img{display:block;width:100%;height:auto;max-width:none}
+.book-shell .book-content .bg-diagram figcaption{font-size:.875rem;line-height:1.55;color:#51675e;margin-top:.55em}
+.book-shell .book-content .bg-hint{display:none}
+.book-shell .book-content .bg-side{margin:0}
+.book-shell .book-content .bg-side img{display:block;width:100%;height:auto;border-radius:8px}
+.book-shell .book-content .bg-side figcaption{font-size:.875rem;line-height:1.5;color:#51675e;margin-top:.5em}
+.book-shell .book-content .bg-steps{counter-reset:bg;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:.6em 0 1em}
+.book-shell .book-content .bg-steps li{counter-increment:bg;border-top:2px solid var(--pine);padding-top:.6em;font-weight:620;color:var(--ink);line-height:1.5}
+.book-shell .book-content .bg-steps li::before{content:counter(bg);display:block;font:650 .9rem/1.4 Arial,sans-serif;color:var(--leaf)}
+
+/* Links added to existing product sections */
+.book-shell .book-content .bg-more{margin:1.1rem 0 0;font-size:.97rem;line-height:1.6}
+.book-shell .book-content :is(.bg-more,.spec td) a{color:var(--pine);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.book-shell .book-content :is(.bg-more,.spec td) a:hover{color:var(--leaf)}
+.book-shell .book-content .bg-nb{white-space:nowrap}
+.book-shell .book-content .solution-more{display:inline-flex;align-items:center;min-height:48px;margin:clamp(20px,3.4dvh,48px) 0 0;color:var(--pine);font-size:clamp(15px,1.1vw,18px);font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.book-shell .book-content .solution-more:hover{color:var(--leaf)}
+.book-shell[data-brief-page] #overview .solution-ask{margin-right:1.3em}
+
+/* Home: direct links to the equipment people look for */
+.book-shell .book-side .book-quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(.9rem,2.1dvh,1.5rem)}
+.book-shell .book-side .book-quick b{flex:1 0 100%;font-size:.875rem;font-weight:650;color:#51675e}
+.book-shell .book-side .book-quick a{display:inline-flex;align-items:center;min-height:40px;padding:.3em .85em;border:1px solid #b9cbbd;border-radius:5px;background:#fffdf7;color:var(--pine);font-size:.95rem;font-weight:620;line-height:1.35}
+.book-shell .book-side .book-quick a:is(:hover,:focus-visible){background:#e6f0e6;border-color:var(--pine)}
+
+@media(min-width:761px) and (max-height:900px){
+ .book-shell[data-type="home"] .book-side:has(.book-quick) .book-rows a{padding-block:clamp(5px,1.18vh,12px)}
+ .book-shell[data-type="home"] .book-side:has(.book-quick) .book-heading{margin-bottom:clamp(9px,1.7vh,16px)}
+ .book-shell .book-side .book-quick{gap:.42rem;margin-top:.75rem}
+ .book-shell .book-side .book-quick a{min-height:35px;font-size:.9rem;padding:.2em .75em}
+}
+@media(min-width:1051px) and (max-height:860px){
+ .book-shell .book-content .bg-part{line-height:1.68}
+ .book-shell .book-content .bg-table :is(th,td){padding-block:.56em}
+ .book-shell .book-content .bg-hero h1{font-size:clamp(34px,3.1vw,46px)}
+}
+@media(max-width:900px){
+ .book-shell .book-content .bg-hero{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+ .book-shell .book-content .bg-hero figure{order:-1}
+ .book-shell .book-content .bg-hero figure img{aspect-ratio:1.6}
+ .book-shell .book-content .bg-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.8rem}
+ .book-shell .book-content .bg-cols{grid-template-columns:minmax(0,1fr)}
+ .book-shell .book-content .bg-cols>div>h3:first-child{margin-top:1.5em}
+ .book-shell .book-content .bg-cols>div:first-child>h3:first-child{margin-top:0}
+ .book-shell .book-content .bg-side{margin-top:1.2rem;max-width:30rem}
+ .book-shell .book-content .bg-flow li:nth-child(2)::after{display:none}
+}
+@media(max-width:680px){
+ .book-shell .book-content .bg-diagram img{width:760px}
+ .book-shell .book-content .solution-more{margin:.35rem 0 0;display:flex}
+ .book-shell .book-content .bg-hint{display:block;color:var(--pine);font-weight:600}
+ .book-shell .book-content .bg-steps{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .book-shell .book-side .book-quick a{min-height:44px}
+ .book-shell .book-content .bg-flow{grid-template-columns:minmax(0,1fr);gap:0}
+ .book-shell .book-content .bg-flow li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:1rem;padding:1em 0;border-bottom:1px solid var(--line)}
+ .book-shell .book-content .bg-flow svg{grid-row:1/3;margin:0}
+ .book-shell .book-content .bg-flow li:not(:last-child)::after{display:none}
+ .book-shell .book-content .bg-actions .btn{flex:1 1 100%}
+ .book-shell .book-content .bg-facts{gap:.9rem}
+ .book-shell .book-content .bg-facts dt{font-size:18px}
+ .book-shell .book-content .bg-items li{grid-template-columns:minmax(0,1fr);gap:.1em}
+ .book-shell .book-content .bg-table:not(.bg-num){display:block;border-top:2px solid var(--pine)}
+ .book-shell .book-content .bg-table:not(.bg-num) :is(tbody,tr,th,td){display:block;width:auto}
+ .book-shell .book-content .bg-table:not(.bg-num) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .book-shell .book-content .bg-table:not(.bg-num) tr{padding:.85em 0;border-bottom:1px solid var(--line)}
+ .book-shell .book-content .bg-table:not(.bg-num) :is(th,td){border:0;padding:.14em 0}
+ .book-shell .book-content .bg-table:not(.bg-num) tbody th{font-size:1.08em;padding-bottom:.25em}
+ .book-shell .book-content .bg-table:not(.bg-num) td{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.8em}
+ .book-shell .book-content .bg-table:not(.bg-num) td::before{content:attr(data-label);color:#51675e;font-size:.93em}
+ .book-shell .book-content .bg-table:not(.bg-num) td>span{min-width:0}
+}

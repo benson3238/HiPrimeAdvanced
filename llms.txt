@@ -1,0 +1,49 @@
+# CHONEX Power Systems（崇瀚動能科技股份有限公司）
+
+> CHONEX develops hydrogen fuel cell equipment in Tainan, Taiwan: a portable 5 kW generator, a 6 kW-class hydrogen drone, a 5 kW mobile EV charger and brushless drone motors. The company also takes on OEM and ODM work with its parent company, HiPrime Advanced (上元先進), which provides precision machining and inspection.
+
+- Languages: Traditional Chinese (default), English under /en/, Japanese under /jp/
+- Contact: benson@worldwidetw.com
+- Location: Tainan, Taiwan (UTC+8)
+- Status: the H2-5000 generator, HC-5000 charger and FC-6000 drone are open for quotes and trials. The H2-80K generator is in planning. The 500 kW microgrid is a planning scale, not a production model.
+- Hydrogen consumption, runtime and driving range figures on the guide pages are general estimates, not guaranteed product specifications.
+
+## Hydrogen generators
+- [Hydrogen fuel cell generators](https://cnxpwr.com/en/generator/): how they work, sizes, hydrogen use per hour, comparison with diesel and batteries, what drives the price, FAQ
+- [H2-5000 portable generator](https://cnxpwr.com/en/products/h2-5000/): 5 kW rated output, with example loads
+- [H2-80K](https://cnxpwr.com/en/products/h2-80k/): 80 kW class, in planning
+- [Generator rentals](https://cnxpwr.com/en/rental/): rental options, process and what goes into the price
+- [Hydrogen microgrids](https://cnxpwr.com/en/microgrid/): architecture and what happens during an outage
+
+## Drones, motors and EV charging
+- [FC-6000 hydrogen drone](https://cnxpwr.com/en/products/fc-6000/): 6 kW-class air-cooled fuel cell, coaxial X8 rotors
+- [Brushless drone motors](https://cnxpwr.com/en/motor/): six models from 2810 to 8718, with a selection guide
+- [HC-5000 mobile EV charger](https://cnxpwr.com/en/products/hc-5000/): 5 kW charging output powered by a hydrogen fuel cell
+
+## Applications and engineering
+- [18 applications in six industries](https://cnxpwr.com/en/applications/)
+- [Fuel cell engineering and system integration](https://cnxpwr.com/en/technology/)
+- [Hydrogen equipment OEM and ODM](https://cnxpwr.com/en/manufacturing/)
+
+## Company
+- [About CHONEX](https://cnxpwr.com/en/about/)
+- [News](https://cnxpwr.com/en/news/)
+- [Request a quote](https://cnxpwr.com/en/contact/)
+
+## 繁體中文
+- [氫能發電機](https://cnxpwr.com/generator/)：原理、機型、每小時耗氫量、與柴油及電池比較、價格與租賃
+- [H2-5000 可攜式氫能發電機](https://cnxpwr.com/products/h2-5000/)
+- [FC-6000 氫能無人機](https://cnxpwr.com/products/fc-6000/)
+- [HC-5000 移動式充電樁](https://cnxpwr.com/products/hc-5000/)
+- [無人機馬達選型](https://cnxpwr.com/motor/)
+- [氫能發電機租賃](https://cnxpwr.com/rental/)
+- [微電網](https://cnxpwr.com/microgrid/)
+- [氫能設備代工](https://cnxpwr.com/manufacturing/)
+- [技術詢價](https://cnxpwr.com/contact/)
+
+## 日本語
+- [水素発電機](https://cnxpwr.com/jp/generator/)
+- [H2-5000 可搬型水素発電機](https://cnxpwr.com/jp/products/h2-5000/)
+- [FC-6000 水素ドローン](https://cnxpwr.com/jp/products/fc-6000/)
+- [水素機器の受託開発・製造](https://cnxpwr.com/jp/manufacturing/)
+- [お見積もり](https://cnxpwr.com/jp/contact/)

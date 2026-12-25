@@ -27,13 +27,13 @@ SHARED = {"/", "/about/", "/technology/", "/contact/", "/applications/", "/manuf
 SHARED.update(f"/applications/{slug}/" for slug in APPLICATIONS)
 SHARED.update({
     "/products/", "/products/fc-6000/", "/products/h2-5000/", "/products/hc-5000/",
-    "/products/h2-80k/", "/microgrid/", "/motor/", "/rental/", "/news/", "/privacy/",
+    "/products/h2-80k/", "/generator/", "/microgrid/", "/motor/", "/rental/", "/news/", "/privacy/",
 })
 LANGS = {"zh-Hant": "", "en": "/en", "ja": "/jp"}
 ROUTES = {prefix + route: lang for lang, prefix in LANGS.items() for route in SHARED}
 REDIRECTS = {
     prefix + old: prefix + new for prefix in LANGS.values()
-    for old, new in {"/generator/": "/products/", "/charging/": "/products/hc-5000/",
+    for old, new in {"/charging/": "/products/hc-5000/",
                      "/uav-power/": "/products/fc-6000/"}.items()
 }
 ERROR_PAGES = {prefix.lstrip("/") + ("/" if prefix else "") + "404.html": lang
@@ -174,7 +174,7 @@ def plan(root):
     output = {name: source / name for name in GENERATED}
     google = {p.name for p in root.glob("google*.html") if re.fullmatch(r"google[0-9a-f]+\.html", p.name)}
     require(google, "Missing Google verification HTML")
-    for name in {"CNAME", "robots.txt"} | google:
+    for name in {"CNAME", "robots.txt", "llms.txt"} | google:
         file = root / name
         require(stat.S_ISREG(regular(file).st_mode), f"Invalid root file: {name}")
         text = file.read_text(encoding="utf-8-sig").strip()
@@ -184,6 +184,10 @@ def plan(root):
             require("Sitemap: " + ORIGIN + "/sitemap.xml" in text and
                     not re.search(r"(?im)^\s*disallow\s*:\s*/\s*(?:#.*)?$", text),
                     "Check sitemap and indexing rules in robots.txt")
+        elif name == "llms.txt":
+            linked = set(re.findall(r"\((" + re.escape(ORIGIN) + r"[^)#]*)", text))
+            require(text.startswith("# ") and linked and linked <= {ORIGIN + r for r in ROUTES},
+                    "llms.txt must link to canonical pages only")
         else:
             require(text == "google-site-verification: " + name, f"Invalid verification file: {name}")
         output[name] = file
